@@ -1,0 +1,486 @@
+{
+  "items": {
+    "bicycle": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "1台あたりの料金です。電動自転車は粗大ごみ受付センターへお問い合わせください。"
+    },
+    "mattress": {
+      "fees": [
+        {
+          "condition": "スプリング入り",
+          "fee": 1000
+        },
+        {
+          "condition": "スプリングなし(スポンジ・ウレタン・畳・い草など)",
+          "fee": 500
+        },
+        {
+          "condition": "スプリングなしで、70×70×140cm以下に束ねられるもの",
+          "fee": 300
+        }
+      ]
+    },
+    "sofa": {
+      "fees": [
+        {
+          "condition": "1人用",
+          "fee": 500
+        },
+        {
+          "condition": "2人以上用",
+          "fee": 1000
+        },
+        {
+          "condition": "ソファーベッド(スプリングなし)",
+          "fee": 500
+        },
+        {
+          "condition": "ソファーベッド(スプリングあり)",
+          "fee": 1000
+        },
+        {
+          "condition": "オットマン",
+          "fee": 300
+        }
+      ]
+    },
+    "bed": {
+      "fees": [
+        {
+          "condition": "枠のみ",
+          "fee": 500
+        },
+        {
+          "condition": "マットと一体型(スプリングなし)",
+          "fee": 500
+        },
+        {
+          "condition": "マットと一体型(スプリングあり)",
+          "fee": 1000
+        },
+        {
+          "condition": "2段ベッド・ハイベッドの枠",
+          "fee": 1000
+        }
+      ]
+    },
+    "desk": {
+      "fees": [
+        {
+          "condition": "両袖机",
+          "fee": 1000
+        },
+        {
+          "condition": "両袖机以外",
+          "fee": 500
+        }
+      ],
+      "note": "イスは別料金です。"
+    },
+    "chair": {
+      "fees": [
+        {
+          "condition": "1人用(ソファータイプ以外)",
+          "fee": 300
+        },
+        {
+          "condition": "2人以上用(ソファータイプ以外)",
+          "fee": 500
+        },
+        {
+          "condition": "ベビーチェアー・ベビーラック",
+          "fee": 300
+        },
+        {
+          "condition": "屋外用ベンチ",
+          "fee": 1000
+        }
+      ]
+    },
+    "table": {
+      "fees": [
+        {
+          "condition": "高さ50cm未満・天板の長辺1m未満",
+          "fee": 300
+        },
+        {
+          "condition": "高さ50cm未満・天板の長辺1m以上",
+          "fee": 500
+        },
+        {
+          "condition": "高さ50cm以上・天板の長辺1m未満",
+          "fee": 500
+        },
+        {
+          "condition": "高さ50cm以上・天板の長辺1m以上",
+          "fee": 1000
+        }
+      ],
+      "note": "イスは別料金です。"
+    },
+    "chest": {
+      "fees": [
+        {
+          "condition": "高さ1m未満・横幅1m未満(ローチェスト)",
+          "fee": 300
+        },
+        {
+          "condition": "高さ1m未満・横幅1m以上(ローチェスト)",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m未満",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m以上",
+          "fee": 1000
+        }
+      ]
+    },
+    "bookshelf": {
+      "fees": [
+        {
+          "condition": "高さ1m未満・横幅1m以上",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m未満",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m以上",
+          "fee": 1000
+        }
+      ],
+      "note": "高さ1m未満・横幅1m未満のものは一覧に区分がないため、粗大ごみ受付センターへご確認ください。"
+    },
+    "cupboard": {
+      "fees": [
+        {
+          "condition": "高さ1m未満・横幅1m以上",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m未満",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m以上",
+          "fee": 1000
+        }
+      ],
+      "note": "高さ1m未満・横幅1m未満のものは一覧に区分がないため、粗大ごみ受付センターへご確認ください。"
+    },
+    "color-box": {
+      "unlisted": true
+    },
+    "carpet": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "window-screen": {
+      "unlisted": true
+    },
+    "aluminum-sash": {
+      "unlisted": true
+    },
+    "baby-carriage": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "electric-guitar": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "ケース込みの料金です。"
+    },
+    "audio-rack": {
+      "fees": [
+        {
+          "fee": 500
+        }
+      ]
+    },
+    "oil-heater": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "bathtub-lid": {
+      "unlisted": true
+    },
+    "clothes-storage-case": {
+      "listed_as": "衣装箱",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "プラスチック製で単体のものは、3個をひとくくりにして300円です。"
+    },
+    "child-car-seat": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "electric-carpet": {
+      "listed_as": "ホットカーペット【上敷きを含む】",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "floor-chair": {
+      "fees": [
+        {
+          "condition": "1人用",
+          "fee": 300
+        },
+        {
+          "condition": "2人以上用",
+          "fee": 500
+        }
+      ]
+    },
+    "baby-bed": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "スプリングマットは別料金です。"
+    },
+    "shoe-cabinet": {
+      "listed_as": "げた箱",
+      "fees": [
+        {
+          "condition": "高さ1m未満・横幅1m未満",
+          "fee": 300
+        },
+        {
+          "condition": "高さ1m未満・横幅1m以上",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m未満",
+          "fee": 500
+        },
+        {
+          "condition": "高さ1m以上・横幅1m以上",
+          "fee": 1000
+        }
+      ]
+    },
+    "duckboard": {
+      "listed_as": "すのこマット",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "tricycle": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "sewing-machine": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "イスは別料金です。"
+    },
+    "speaker": {
+      "fees": [
+        {
+          "condition": "長辺が50cm未満(2個で1セット)",
+          "fee": 300
+        },
+        {
+          "condition": "長辺が50cm以上(2個で1セット)",
+          "fee": 500
+        }
+      ]
+    },
+    "kotatsu": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "天板を含む料金です。"
+    },
+    "bamboo-blind": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "1枚あたりの料金です。"
+    },
+    "step-ladder": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "ski-board": {
+      "listed_as": "スキー用品【板、ストック含む】",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "drum-can": {
+      "unlisted": true
+    },
+    "fan-heater": {
+      "listed_as": "ストーブ(ファンヒーター)",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "massage-chair": {
+      "listed_as": "マッサージいす",
+      "fees": [
+        {
+          "fee": 500
+        }
+      ]
+    },
+    "electronic-piano": {
+      "listed_as": "エレクトーン・電子ピアノ",
+      "fees": [
+        {
+          "fee": 1000
+        }
+      ],
+      "note": "イスは別料金です。"
+    },
+    "whiteboard": {
+      "unlisted": true
+    },
+    "microwave": {
+      "fees": [
+        {
+          "fee": 500
+        }
+      ]
+    },
+    "mirror": {
+      "listed_as": "鏡台・姿見",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "姿見・鏡台の料金です。それ以外の鏡は粗大ごみ受付センターへご確認ください。"
+    },
+    "curtain": {
+      "unlisted": true
+    },
+    "humidifier": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "stuffed-toy": {
+      "unlisted": true
+    },
+    "lumber": {
+      "unlisted": true
+    },
+    "amplifier": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "school-backpack": {
+      "unlisted": true
+    },
+    "laundry-pole": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "2本で1セットの料金です。"
+    },
+    "suitcase": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "electric-blanket": {
+      "unlisted": true
+    },
+    "cooler-box": {
+      "unlisted": true
+    },
+    "massage-device": {
+      "unlisted": true
+    },
+    "futon": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ],
+      "note": "70×70×140cm以下に束ねたものの料金です。"
+    },
+    "printer": {
+      "listed_as": "プリンター【パーソナルコンピューター用】",
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "vacuum-cleaner": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    },
+    "electric-fan": {
+      "fees": [
+        {
+          "fee": 300
+        }
+      ]
+    }
+  }
+}

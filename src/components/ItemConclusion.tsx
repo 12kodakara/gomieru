@@ -1,5 +1,6 @@
 "use client";
 
+import BulkyWasteGuide from "./BulkyWasteGuide";
 import ItemLinkGrid from "./ItemLinkGrid";
 import FormattedText from "./FormattedText";
 import { useJapanToday } from "./JapanDateProvider";
@@ -109,23 +110,13 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
           )}
         </div>
 
-        {ruleRefs.includes("bulkyWaste") && municipalityRules?.bulkyWaste && (
-          <div>
-            <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">
-              {municipality.name}の粗大ごみ共通の出し方
-            </h2>
-            <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
-              {municipalityRules.bulkyWaste.steps.map((step, index) => (
-                <li key={index}>{step}</li>
-              ))}
-            </ol>
-            {municipalityRules.bulkyWaste.notes && (
-              <FormattedText
-                text={municipalityRules.bulkyWaste.notes}
-                className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700"
-              />
-            )}
-          </div>
+        {municipalityRules?.bulkyWaste && (item.bulky_fee || ruleRefs.includes("bulkyWaste")) && (
+          <BulkyWasteGuide
+            rule={municipalityRules.bulkyWaste}
+            fee={item.bulky_fee}
+            municipalityName={municipality.name}
+            conditional={item.category !== "sodai"}
+          />
         )}
 
         {ruleRefs.includes("homeApplianceRecycling") && municipalityRules?.homeApplianceRecycling && (
@@ -193,6 +184,20 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
               </a>
               <span className="sr-only">(外部サイトが新しいタブで開きます)</span>
             </p>
+            {item.related_links?.map((link) => (
+              <p key={link.url} className="mt-2 text-sm">
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-green-700 underline underline-offset-2 hover:text-green-800"
+                >
+                  {link.title}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+                <span className="sr-only">(外部サイトが新しいタブで開きます)</span>
+              </p>
+            ))}
           </div>
         )}
 

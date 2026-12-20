@@ -62,10 +62,30 @@ export interface DisposalCondition {
  */
 export interface BulkyWasteRule {
   steps: string[];
+  /** 収集品目一覧にない品目(電話受付のみ)向けの手順 */
+  phone_steps?: string[];
   notes?: string;
   source_title?: string;
   source_url?: string;
   source_checked_at?: string;
+  phone?: string;
+  phone_hours?: string;
+  apply_url?: string;
+  line_url?: string;
+  fee_list_url?: string;
+  ticket_shop_url?: string;
+}
+
+/**
+ * 品目別の粗大ごみ処理手数料。data/bulky-waste-fees/<municipality_id>.json で品目idごとに管理する。
+ * 公式の収集品目一覧で確認できた金額だけを書くこと。載っていない品目は unlisted にする(類似品目から流用しない)。
+ */
+export interface BulkyWasteFee {
+  fees?: { condition?: string; fee: number }[];
+  unlisted?: true;
+  /** 一覧での区分名が品目名と異なる場合の、公式の表記 */
+  listed_as?: string;
+  note?: string;
 }
 
 export interface HomeApplianceRecyclingRule {
@@ -165,6 +185,9 @@ export interface WasteItem {
   source_excerpt?: string;
   data_status: DataStatus;
   rule_change?: RuleChange;
+  bulky_fee?: BulkyWasteFee;
+  /** 回収場所の検索など、source_url とは別に案内する公式ページ */
+  related_links?: { title: string; url: string }[];
   /**
    * data_status: "draft" の品目が、なぜverifiedにできていないかの短い理由。
    * `npm run list:drafts` で一覧表示するために使う。verified品目では通常不要。

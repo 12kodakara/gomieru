@@ -167,6 +167,7 @@ export interface WasteItem {
   municipality_rule_refs?: MunicipalityRuleKey[];
   municipality_id: string;
   description: string;
+  /** 品目固有の注意点。公式根拠のある情報がなければ空文字にする（空なら「注意点」欄を表示しない）。 */
   notes: string;
   alternatives?: string;
   steps?: string[];

@@ -149,10 +149,12 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
           </div>
         )}
 
-        <div>
-          <h2 className="border-l-2 border-amber-500 pl-2 text-base font-bold text-gray-900">注意点</h2>
-          <FormattedText text={item.notes} className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700" />
-        </div>
+        {item.notes && (
+          <div>
+            <h2 className="border-l-2 border-amber-500 pl-2 text-base font-bold text-gray-900">注意点</h2>
+            <FormattedText text={item.notes} className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700" />
+          </div>
+        )}
 
         {change?.kind === "changed" && municipalityRules?.plasticSorting && (
           <PlasticSortingGuide rule={municipalityRules.plasticSorting} effectiveFrom={change.effective_from} />

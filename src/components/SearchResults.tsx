@@ -64,6 +64,14 @@ export default function SearchResults() {
                 />
               ))}
             </ul>
+            {/* 部分一致の候補だけを並べるため、探している種類が載っていない場合があることを示す。 */}
+            <p className="mt-3 text-xs text-gray-500">
+              探している種類の品目がない場合は、別の呼び方で検索するか、
+              <Link href="/fukuoka/fukuoka-city/list/" className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                福岡市の品目一覧
+              </Link>
+              から探してください。
+            </p>
           </>
         ) : (
           <div className="border-t border-gray-200 pt-5">

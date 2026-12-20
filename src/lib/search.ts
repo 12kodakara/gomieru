@@ -55,13 +55,19 @@ function isMatch(item: WasteItem, query: string): boolean {
  * 無関係な品目への誤誘導を防ぐための個別ケース限定の除外リスト。
  * 例:「デスク」は机のaliasだが、パソコンのalias「デスクトップパソコン」にも
  * 部分一致してしまうため、この検索語(完全一致)に限りパソコンを除外する。
- * 部分一致ロジック自体(isMatch)は変更せず、この4語だけに影響する局所的な調整。
+ * 部分一致ロジック自体(isMatch)は変更せず、ここに挙げた検索語だけに影響する局所的な調整。
  */
 const SEARCH_DISAMBIGUATION_EXCLUDE_IDS: Record<string, string[]> = {
   [normalizeQuery("デスク")]: ["pc"],
   [normalizeQuery("デスクトップパソコン")]: ["desk"],
   [normalizeQuery("ノート")]: ["pc"],
   [normalizeQuery("ノートパソコン")]: ["notebook"],
+  // 「ラップ」は食品用ラップ等を探す語で、パソコンのalias「ラップトップ」への部分一致は誤誘導になる。
+  [normalizeQuery("ラップ")]: ["pc"],
+  // 1文字の正式品目「鏡」の検索で、メガネのalias「眼鏡」に部分一致させない。
+  [normalizeQuery("鏡")]: ["glasses"],
+  // 「サングラス」がコップのalias「グラス」に部分一致しないようにする(サングラスの公式品目はない)。
+  [normalizeQuery("サングラス")]: ["cup"],
   [normalizeQuery("衣類")]: ["washing-machine", "iron"],
   [normalizeQuery("ホットプレート")]: ["plate"],
   [normalizeQuery("プレート")]: ["hot-plate"],

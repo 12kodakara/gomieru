@@ -76,6 +76,23 @@ export function validateItems(items: WasteItem[]): ValidationIssue[] {
       });
     }
 
+    const change = item.rule_change;
+    if (change) {
+      const addIssue = (message: string) =>
+        issues.push({ municipalityId: item.municipality_id, itemId: item.id, message: `[${label}] ${message}` });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(change.effective_from)) addIssue("rule_change.effective_from の形式が不正です");
+      if (change.kind === "changed" && (isBlank(change.before) || isBlank(change.after) || !change.patch)) {
+        addIssue("rule_change(changed) には before / after / patch が必要です");
+      }
+      if (change.kind !== "changed" && (change.patch || isBlank(change.note))) {
+        addIssue("rule_change(changed以外) は note が必要で、patch は指定できません");
+      }
+      const nextCategory = change.patch?.category;
+      if (nextCategory && !municipality?.categories.some((c) => c.id === nextCategory)) {
+        addIssue(`rule_change.patch.category "${nextCategory}" が定義されていません`);
+      }
+    }
+
     if (item.municipality_rule_refs && item.municipality_rule_refs.length > 0) {
       const rules = getMunicipalityRules(item.municipality_id);
       for (const ref of item.municipality_rule_refs) {

@@ -22,5 +22,18 @@
     "source_title": "小型家電｜福岡市ごみと資源の分け方・出し方情報サイト",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/division:6",
     "source_checked_at": "2026-09-12"
+  },
+  "plasticSorting": {
+    "steps": [
+      "固形物が残らない程度に汚れを拭き取るか、軽く水ですすぐ(チューブ類は中身を使い切るだけでよい)",
+      "福岡市指定の「プラスチック用」袋(水色)に入れ、口をしっかり結ぶ(小袋に入れる二重袋にはしない)",
+      "週1回の収集日の日没から夜12時までに、一戸建ては家の前、集合住宅は「燃えるごみ」の置き場に出す(集合住宅によって異なる場合があります)"
+    ],
+    "notes": "対象は、プラスチックだけでできた一辺50cm未満のものです。金属やゴムなど他の素材を含むもの、5mm以上の厚みがあって固いもの、汚れがひどいもの、小さく飛散する可能性があるもの、ペットボトルは出せません。指定袋は1枚あたり大45Lが22円、小25Lが12円です。問い合わせ先はプラスチック分別特設コールセンター(0120-547-029)です。",
+    "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+    "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+    "rulebook_title": "福岡市 家庭ごみルールブック(PDF)",
+    "rulebook_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+    "source_checked_at": "2026-12-20"
   }
 }

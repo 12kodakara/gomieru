@@ -1,13 +1,27 @@
 import fukuokaCityItems from "@/data/items/fukuoka-city.json";
-import type { Municipality, WasteItem } from "./types";
+import fukuokaCityRuleChanges from "@/data/rule-changes/fukuoka-city.json";
+import { resolveItem } from "./ruleChange";
+import type { Municipality, RuleChange, WasteItem } from "./types";
 import { validateItems } from "./validateItems";
+
+interface RuleChangeFile {
+  effective_from: string;
+  items: Record<string, Omit<RuleChange, "effective_from">>;
+}
+
+function attachRuleChanges(items: WasteItem[], file: RuleChangeFile): WasteItem[] {
+  return items.map((item) => {
+    const change = file.items[item.id];
+    return change ? { ...item, rule_change: { ...change, effective_from: file.effective_from } } : item;
+  });
+}
 
 /**
  * 自治体ごとの品目データレジストリ。
  * 新しい自治体を追加する際は data/items/<municipality_id>.json を作成し、ここに登録する。
  */
 const itemsByMunicipality: Record<string, WasteItem[]> = {
-  "fukuoka-city": fukuokaCityItems as WasteItem[],
+  "fukuoka-city": attachRuleChanges(fukuokaCityItems as WasteItem[], fukuokaCityRuleChanges as RuleChangeFile),
 };
 
 const allItemsRaw: WasteItem[] = Object.values(itemsByMunicipality).flat();
@@ -48,6 +62,18 @@ export function getItemsByMunicipality(municipalityId: string): WasteItem[] {
 
 export function getItemsByCategory(municipalityId: string, categoryId: string): WasteItem[] {
   return getItemsByMunicipality(municipalityId).filter((item) => item.category === categoryId);
+}
+
+/** その日に有効な分別(制度変更を反映)でカテゴリ別に絞り込む。一覧表示用。 */
+export function getItemsByCategoryOn(municipalityId: string, categoryId: string, today: string): WasteItem[] {
+  return getItemsByMunicipality(municipalityId)
+    .map((item) => resolveItem(item, today))
+    .filter((item) => item.category === categoryId);
+}
+
+/** 制度変更で分別が変わる品目。 */
+export function getChangedItems(municipalityId: string): WasteItem[] {
+  return getItemsByMunicipality(municipalityId).filter((item) => item.rule_change?.kind === "changed");
 }
 
 /**

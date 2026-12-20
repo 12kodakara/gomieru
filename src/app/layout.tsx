@@ -3,6 +3,8 @@ import { BIZ_UDPGothic } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { JapanDateProvider } from "@/components/JapanDateProvider";
+import { todayInJapan } from "@/lib/ruleChange";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 // 自治体の生活情報冊子のような可読性・信頼感を優先し、UDフォントを採用。
@@ -62,7 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-full flex-col bg-white font-sans text-gray-900 antialiased">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <JapanDateProvider buildDate={todayInJapan()}>{children}</JapanDateProvider>
+        </main>
         <Footer />
       </body>
     </html>

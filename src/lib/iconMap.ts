@@ -29,6 +29,7 @@ export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
  */
 export const categoryIconComponents: Record<string, IconComponent> = {
   moeru: FlameIcon,
+  plastic: RecycleIcon,
   moenai: TrashBagIcon,
   recycle: BottleIcon,
   sodai: SofaIcon,

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import ItemConclusion from "./ItemConclusion";
 import ItemRow from "./ItemRow";
+import { useJapanToday } from "./JapanDateProvider";
 import SearchBox from "./SearchBox";
 import { getMunicipalityById } from "@/lib/municipality";
 import { searchItems } from "@/lib/search";
@@ -16,8 +17,9 @@ import { searchItems } from "@/lib/search";
  */
 export default function SearchResults() {
   const searchParams = useSearchParams();
+  const today = useJapanToday();
   const query = (searchParams.get("q") ?? "").trim();
-  const results = useMemo(() => (query ? searchItems(query) : []), [query]);
+  const results = useMemo(() => (query ? searchItems(query, today) : []), [query, today]);
   const singleResult = results.length === 1 ? results[0] : undefined;
   const singleMunicipality = singleResult ? getMunicipalityById(singleResult.item.municipality_id) : undefined;
 
@@ -36,7 +38,7 @@ export default function SearchResults() {
             <p className="text-sm text-gray-500">{singleMunicipality.name}</p>
             <h2 className="mt-0.5 text-lg font-bold text-gray-900">{singleResult.item.name}</h2>
             <div className="mt-4">
-              <ItemConclusion item={singleResult.item} municipality={singleMunicipality} category={singleResult.category} />
+              <ItemConclusion item={singleResult.item} municipality={singleMunicipality} />
             </div>
             <p className="mt-4 text-sm">
               <Link href={singleResult.href} className="text-green-700 underline underline-offset-2 hover:text-green-800">

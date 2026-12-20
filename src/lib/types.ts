@@ -1,9 +1,11 @@
-export type CategoryColor = "red" | "blue" | "orange" | "green" | "purple" | "gray";
+export type CategoryColor = "red" | "blue" | "orange" | "green" | "purple" | "gray" | "sky";
 
 export interface Category {
   id: string;
   name: string;
   color: CategoryColor;
+  /** 施行日(日本時間 YYYY-MM-DD)。それより前は画面に出さない。未設定なら常に有効。 */
+  effective_from?: string;
 }
 
 export interface Prefecture {
@@ -81,13 +83,42 @@ export interface SmallApplianceBoxRule {
   source_checked_at?: string;
 }
 
+/** 「プラスチック」の共通の出し方と公式情報(2027年2月1日開始)。 */
+export interface PlasticSortingRule {
+  steps: string[];
+  notes: string;
+  source_title: string;
+  source_url: string;
+  rulebook_title: string;
+  rulebook_url: string;
+  source_checked_at: string;
+}
+
 export interface MunicipalityRules {
   bulkyWaste?: BulkyWasteRule;
   homeApplianceRecycling?: HomeApplianceRecyclingRule;
   smallApplianceBox?: SmallApplianceBoxRule;
+  plasticSorting?: PlasticSortingRule;
 }
 
 export type MunicipalityRuleKey = keyof MunicipalityRules;
+
+/**
+ * 施行日つきの制度変更。data/rule-changes/<municipality_id>.json で品目idごとに管理し、
+ * items.ts で品目に結び付ける(品目データ本体は施行日前の内容のまま)。
+ * - changed: 分別が変わる(before/after/patch が必須)
+ * - undetermined: 公式情報で個別の扱いを確認できず、従来の分別のまま案内のみ出す
+ * - excluded: 公式情報で対象外と明記されている。従来の分別のまま案内のみ出す
+ */
+export interface RuleChange {
+  kind: "changed" | "undetermined" | "excluded";
+  effective_from: string;
+  before?: string;
+  after?: string;
+  note?: string;
+  /** 施行日以降に品目へ上書きする内容 */
+  patch?: Partial<Pick<WasteItem, "category" | "disposal_method" | "conditions" | "description" | "steps" | "notes">>;
+}
 
 export interface WasteItem {
   id: string;
@@ -133,6 +164,7 @@ export interface WasteItem {
   source_checked_at?: string;
   source_excerpt?: string;
   data_status: DataStatus;
+  rule_change?: RuleChange;
   /**
    * data_status: "draft" の品目が、なぜverifiedにできていないかの短い理由。
    * `npm run list:drafts` で一覧表示するために使う。verified品目では通常不要。

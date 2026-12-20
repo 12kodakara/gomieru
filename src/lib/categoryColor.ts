@@ -17,5 +17,6 @@ export const categoryColorClasses: Record<CategoryColor, ColorClasses> = {
   orange: { border: "border-orange-300", text: "text-orange-700", dot: "bg-orange-500", iconBg: "bg-orange-50" },
   green: { border: "border-green-300", text: "text-green-700", dot: "bg-green-500", iconBg: "bg-green-50" },
   purple: { border: "border-purple-300", text: "text-purple-700", dot: "bg-purple-500", iconBg: "bg-purple-50" },
+  sky: { border: "border-sky-300", text: "text-sky-700", dot: "bg-sky-500", iconBg: "bg-sky-50" },
   gray: { border: "border-gray-300", text: "text-gray-700", dot: "bg-gray-400", iconBg: "bg-gray-100" },
 };

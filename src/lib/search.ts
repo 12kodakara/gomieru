@@ -1,5 +1,6 @@
 import { getItemPath, getPublishedItems } from "./items";
 import { getMunicipalityById } from "./municipality";
+import { resolveItem } from "./ruleChange";
 import type { Category, WasteItem } from "./types";
 
 export interface SearchResult {
@@ -77,13 +78,15 @@ export function isSearchDisambiguationExcluded(itemId: string, normalizedQuery: 
   return excludeIds ? excludeIds.includes(itemId) : false;
 }
 
-export function searchItems(rawQuery: string): SearchResult[] {
+/** today(日本時間の日付)時点で有効な分別を反映した結果を返す。 */
+export function searchItems(rawQuery: string, today: string): SearchResult[] {
   const query = normalizeQuery(rawQuery);
   if (!query) return [];
 
   return getPublishedItems()
     .filter((item) => isMatch(item, query) && !isSearchDisambiguationExcluded(item.id, query))
-    .map((item) => {
+    .map((rawItem) => {
+      const item = resolveItem(rawItem, today);
       const municipality = getMunicipalityById(item.municipality_id);
       const category = municipality?.categories.find((c) => c.id === item.category);
       return {
@@ -100,8 +103,9 @@ export function searchItems(rawQuery: string): SearchResult[] {
  * name完全一致に近いものを優先して並べる。クライアントに軽量なデータだけ
  * 渡すため、description/notes/steps等は含めない。
  */
-export function getSuggestionIndex(): SearchSuggestion[] {
-  return getPublishedItems().map((item) => {
+export function getSuggestionIndex(today: string): SearchSuggestion[] {
+  return getPublishedItems().map((rawItem) => {
+    const item = resolveItem(rawItem, today);
     const municipality = getMunicipalityById(item.municipality_id);
     const category = municipality ? municipality.categories.find((c) => c.id === item.category) : undefined;
     return {

@@ -6,6 +6,7 @@
     "name_kana": "ふくおかし",
     "categories": [
       { "id": "moeru", "name": "燃えるごみ", "color": "red" },
+      { "id": "plastic", "name": "プラスチック", "color": "sky", "effective_from": "2027-02-01" },
       { "id": "moenai", "name": "燃えないごみ", "color": "blue" },
       { "id": "recycle", "name": "空きびん・ペットボトル", "color": "green" },
       { "id": "sodai", "name": "粗大ごみ", "color": "orange" },

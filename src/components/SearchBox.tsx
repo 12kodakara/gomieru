@@ -1,17 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useJapanToday } from "./JapanDateProvider";
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 import { getSuggestionIndex, isSearchDisambiguationExcluded, normalizeQuery, type SearchSuggestion } from "@/lib/search";
 
 // 品目データは小規模(100件程度)なため、モジュール読み込み時に一度だけ生成して使い回す。
 // レンダー中にrefへ書き込むと react-hooks/refs に抵触するため、ここでキャッシュする。
-let cachedSuggestionIndex: SearchSuggestion[] | null = null;
-function loadSuggestionIndex(): SearchSuggestion[] {
-  if (!cachedSuggestionIndex) {
-    cachedSuggestionIndex = getSuggestionIndex();
+// 制度変更の施行日をまたぐと内容が変わるため、日付が変わったときだけ作り直す。
+let cachedSuggestionIndex: { today: string; suggestions: SearchSuggestion[] } | null = null;
+function loadSuggestionIndex(today: string): SearchSuggestion[] {
+  if (cachedSuggestionIndex?.today !== today) {
+    cachedSuggestionIndex = { today, suggestions: getSuggestionIndex(today) };
   }
-  return cachedSuggestionIndex;
+  return cachedSuggestionIndex.suggestions;
 }
 
 interface SearchBoxProps {
@@ -27,6 +29,7 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
   const [activeIndex, setActiveIndex] = useState(-1);
   const listboxId = useId();
   const router = useRouter();
+  const today = useJapanToday();
 
   const suggestions = useMemo(() => {
     const query = normalizeQuery(value);
@@ -35,7 +38,7 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
     // スコアが低いほど優先表示: 0=name完全一致 1=name前方一致 2=nameに含む
     // 3=aliasに一致 のみ。いずれにも一致しない候補は除外する。
     const matches: { suggestion: SearchSuggestion; score: number }[] = [];
-    for (const suggestion of loadSuggestionIndex()) {
+    for (const suggestion of loadSuggestionIndex(today)) {
       if (isSearchDisambiguationExcluded(suggestion.id, query)) continue;
       const name = normalizeQuery(suggestion.name);
       if (name === query) {
@@ -53,7 +56,7 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
       .sort((a, b) => a.score - b.score)
       .map(({ suggestion }) => suggestion)
       .slice(0, MAX_SUGGESTIONS);
-  }, [value]);
+  }, [value, today]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

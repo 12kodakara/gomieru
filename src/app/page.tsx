@@ -1,9 +1,9 @@
 import Link from "next/link";
-import IconBadge from "@/components/IconBadge";
+import HomeCategoryGrid from "@/components/HomeCategoryGrid";
 import ItemLinkGrid from "@/components/ItemLinkGrid";
 import PageShell from "@/components/PageShell";
+import PlasticSortingBanner from "@/components/PlasticSortingBanner";
 import SearchBox from "@/components/SearchBox";
-import { categoryColorClasses } from "@/lib/categoryColor";
 import { categoryIconComponents, itemIconComponents } from "@/lib/iconMap";
 import { getItemPath, getItemsByMunicipality, getPopularItems } from "@/lib/items";
 import {
@@ -29,6 +29,7 @@ export default function HomePage() {
   const popularItems = getPopularItems(MAX_POPULAR_ITEMS);
   const fukuokaCityItemCount = getItemsByMunicipality("fukuoka-city").length;
   const fukuokaCity = getMunicipalityById("fukuoka-city");
+  const plasticStartDate = fukuokaCity && getCategoryById(fukuokaCity, "plastic")?.effective_from;
 
   // サイト内検索(/search/?q=...)が実際に機能していることを確認したうえで設定する
   // WebSite + SearchAction。Googleのsitelinks検索ボックスの対象になり得る。
@@ -118,30 +119,14 @@ export default function HomePage() {
           </ol>
         </div>
 
+        {plasticStartDate && (
+          <PlasticSortingBanner effectiveFrom={plasticStartDate} href="/fukuoka/fukuoka-city/#plastic-sorting" />
+        )}
+
         {fukuokaCity && (
           <section className="mt-8">
             <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">ごみの種類</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
-              {fukuokaCity.categories.map((category) => {
-                const colors = categoryColorClasses[category.color];
-                const Icon = categoryIconComponents[category.id];
-                return (
-                  <li key={category.id}>
-                    <Link
-                      href={`/fukuoka/fukuoka-city/?category=${category.id}`}
-                      className="flex items-center gap-2.5 text-sm text-gray-700 hover:text-green-700"
-                    >
-                      {Icon ? (
-                        <IconBadge icon={Icon} bgClassName={colors.iconBg} colorClassName={colors.text} />
-                      ) : (
-                        <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${colors.dot}`} />
-                      )}
-                      {category.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <HomeCategoryGrid municipality={fukuokaCity} />
           </section>
         )}
 

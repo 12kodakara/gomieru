@@ -1,14 +1,19 @@
+"use client";
+
 import ItemLinkGrid from "./ItemLinkGrid";
 import FormattedText from "./FormattedText";
+import { useJapanToday } from "./JapanDateProvider";
+import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { getItemCheckedAt, getItemPath, getItemSourceTitle, getItemSourceUrl, getRelatedItems } from "@/lib/items";
+import { getCategoryById } from "@/lib/municipality";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
-import type { Category, Municipality, WasteItem } from "@/lib/types";
+import { formatJapaneseDate, getLastDayBefore, isInEffect, resolveItem } from "@/lib/ruleChange";
+import type { Municipality, WasteItem } from "@/lib/types";
 
 interface ItemConclusionProps {
   item: WasteItem;
   municipality: Municipality;
-  category?: Category;
 }
 
 const MAX_RELATED_ITEMS = 4;
@@ -26,7 +31,18 @@ function getConclusionTextSizeClass(text: string): string {
  * 補足情報として小さな表にまとめ、役割を分けて重複表示を避ける。
  * そのあとに出し方・注意点・捨てる以外の方法・公式情報・関連する品目を続ける。
  */
-export default function ItemConclusion({ item, municipality, category }: ItemConclusionProps) {
+export default function ItemConclusion({ item: rawItem, municipality }: ItemConclusionProps) {
+  const today = useJapanToday();
+  const item = resolveItem(rawItem, today);
+  const category = getCategoryById(municipality, item.category);
+  const change = item.rule_change;
+  // 分別が変わる品目だけ、結論がいつ時点のものかを明記する。
+  const periodLabel =
+    change?.kind !== "changed"
+      ? ""
+      : isInEffect(change.effective_from, today)
+        ? `（${formatJapaneseDate(change.effective_from)}から）`
+        : `（${formatJapaneseDate(getLastDayBefore(change.effective_from))}まで）`;
   const colors = category ? categoryColorClasses[category.color] : undefined;
   const sourceUrl = getItemSourceUrl(item);
   const checkedAt = getItemCheckedAt(item);
@@ -40,7 +56,7 @@ export default function ItemConclusion({ item, municipality, category }: ItemCon
       <div className={`rounded-md border-2 p-4 ${colors?.border ?? "border-gray-300"}`}>
         <p className="flex items-center gap-1.5 text-xs font-semibold text-gray-500">
           <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${colors?.dot ?? "bg-gray-400"}`} />
-          結論
+          結論{periodLabel}
         </p>
         <p className={`mt-1 break-words font-bold ${getConclusionTextSizeClass(conclusionText)} ${colors?.text ?? "text-gray-900"}`}>
           {conclusionText}
@@ -58,6 +74,8 @@ export default function ItemConclusion({ item, municipality, category }: ItemCon
           </div>
         )}
       </div>
+
+      {change && <RuleChangeNotice change={change} rule={municipalityRules?.plasticSorting} />}
 
       <table className="mt-3 w-full border-collapse text-sm">
         <tbody>
@@ -144,6 +162,10 @@ export default function ItemConclusion({ item, municipality, category }: ItemCon
           <h2 className="border-l-2 border-amber-500 pl-2 text-base font-bold text-gray-900">注意点</h2>
           <FormattedText text={item.notes} className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700" />
         </div>
+
+        {change?.kind === "changed" && municipalityRules?.plasticSorting && (
+          <PlasticSortingGuide rule={municipalityRules.plasticSorting} effectiveFrom={change.effective_from} />
+        )}
 
         {item.alternatives && (
           <div>

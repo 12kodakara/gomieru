@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ItemRow from "./ItemRow";
-import { getItemPath, getItemsByCategory, getItemsByMunicipality } from "@/lib/items";
+import { useJapanToday } from "./JapanDateProvider";
+import { getItemPath, getItemsByCategoryOn, getItemsByMunicipality } from "@/lib/items";
 import { getCategoryById } from "@/lib/municipality";
+import { getActiveCategories, resolveItem } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 
 // カテゴリ未指定時の「よく調べる品目」に表示する上限。
@@ -29,13 +31,14 @@ export default function MunicipalityItemsSection({
   municipalityId,
 }: MunicipalityItemsSectionProps) {
   const searchParams = useSearchParams();
+  const today = useJapanToday();
   const categoryId = searchParams.get("category") ?? undefined;
 
   const allItems = getItemsByMunicipality(municipality.id);
-  const selectedCategory = categoryId ? getCategoryById(municipality, categoryId) : undefined;
+  const selectedCategory = getActiveCategories(municipality, today).find((c) => c.id === categoryId);
   const filteredItems = selectedCategory
-    ? getItemsByCategory(municipality.id, selectedCategory.id)
-    : allItems.slice(0, MAX_POPULAR_ITEMS);
+    ? getItemsByCategoryOn(municipality.id, selectedCategory.id, today)
+    : allItems.slice(0, MAX_POPULAR_ITEMS).map((item) => resolveItem(item, today));
 
   return (
     <section id="popular" className="mt-8 scroll-mt-16">

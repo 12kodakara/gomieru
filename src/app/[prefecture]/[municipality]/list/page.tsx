@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ItemLinkGrid from "@/components/ItemLinkGrid";
+import ItemListByCategory from "@/components/ItemListByCategory";
 import PageShell from "@/components/PageShell";
-import { categoryColorClasses } from "@/lib/categoryColor";
-import { getItemPath, getItemsByCategory, getItemsByMunicipality } from "@/lib/items";
+import { getItemsByMunicipality } from "@/lib/items";
 import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
 import { buildOpenGraph } from "@/lib/site";
 
@@ -58,26 +57,7 @@ export default async function ItemListPage({ params }: ItemListPageProps) {
         <p className="mt-2 text-sm text-gray-600">確認できている品目は全{totalCount}件です。カテゴリごとにまとめています。</p>
         <p className="mt-1 text-xs text-gray-400">品目名を選ぶと、捨て方と注意点を確認できます。</p>
 
-        <div className="mt-6 space-y-8">
-          {municipality.categories.map((category) => {
-            const items = getItemsByCategory(municipality.id, category.id);
-            if (items.length === 0) return null;
-            const colors = categoryColorClasses[category.color];
-
-            return (
-              <section key={category.id} id={`cat-${category.id}`} className="scroll-mt-16">
-                <h2 className={`flex items-center gap-2 border-l-2 pl-2 text-sm font-bold text-gray-900 ${colors.border}`}>
-                  <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${colors.dot}`} />
-                  {category.name}
-                  <span className="text-xs font-normal text-gray-400">{items.length}件</span>
-                </h2>
-                <div className="mt-3">
-                  <ItemLinkGrid items={items.map((item) => ({ name: item.name, href: getItemPath(item, municipality) }))} />
-                </div>
-              </section>
-            );
-          })}
-        </div>
+        <ItemListByCategory municipality={municipality} />
       </div>
     </PageShell>
   );

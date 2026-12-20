@@ -6,6 +6,7 @@
  */
 const categoryDescriptions: Record<string, string> = {
   moeru: "生ごみ、紙くず、木くず等",
+  plastic: "プラスチックだけでできた一辺50cm未満のもの（容器包装・製品）",
   moenai: "金属類、陶器・ガラス類、小型の電化製品等",
   recycle: "飲料・酒類・調味料等の空きびん、ペットボトル",
   sodai: "指定袋に入らない大きさ・重さの家具・家電等",

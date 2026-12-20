@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import FormattedText from "./FormattedText";
 import ItemLinkGrid from "./ItemLinkGrid";
 import { useJapanToday } from "./JapanDateProvider";
@@ -21,6 +21,17 @@ const verdictClasses = {
   unknown: "border-amber-400 bg-amber-50",
 } as const;
 
+const subscribeNothing = () => () => {};
+
+/** サーバー描画のHTML(JavaScript初期化前)ではfalse、初期化後はtrue。 */
+function useIsInteractive(): boolean {
+  return useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+}
+
 interface PlasticCheckerProps {
   rule: PlasticSortingRule;
   municipality: Municipality;
@@ -33,6 +44,7 @@ interface PlasticCheckerProps {
  */
 export default function PlasticChecker({ rule, municipality, effectiveFrom }: PlasticCheckerProps) {
   const today = useJapanToday();
+  const interactive = useIsInteractive();
   const [answers, setAnswers] = useState<number[]>([]);
   const focusRef = useRef<HTMLHeadingElement & HTMLLegendElement>(null);
   const answeredOnce = useRef(false);
@@ -95,13 +107,19 @@ export default function PlasticChecker({ rule, municipality, effectiveFrom }: Pl
             質問{steps.length + 1}　{current.text}
           </legend>
           {current.hint && <p className="text-xs leading-relaxed text-gray-500">{current.hint}</p>}
+          {!interactive && (
+            <p role="status" className="mt-2 text-xs font-bold text-gray-600">
+              読み込み中です。ボタンが押せるようになるまでお待ちください。
+            </p>
+          )}
           <div className="mt-3 flex flex-wrap gap-2">
             {current.options.map((option, index) => (
               <button
                 key={option.label}
                 type="button"
+                disabled={!interactive}
                 onClick={() => answer([...answers, index])}
-                className={`${buttonClass} border-gray-300 bg-white text-gray-900 hover:border-green-700 hover:text-green-800`}
+                className={`${buttonClass} border-gray-300 bg-white text-gray-900 hover:border-green-700 hover:text-green-800 disabled:cursor-wait disabled:border-gray-200 disabled:text-gray-400`}
               >
                 {option.label}
               </button>

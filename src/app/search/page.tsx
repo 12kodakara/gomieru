@@ -12,6 +12,9 @@ function SearchFallback() {
   return (
     <div className="py-6">
       <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">検索結果</h1>
+      <p role="status" className="mt-6 text-sm text-gray-500">
+        検索結果を読み込んでいます…
+      </p>
     </div>
   );
 }

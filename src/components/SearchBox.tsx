@@ -95,7 +95,8 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
   const showDropdown = isOpen && suggestions.length > 0;
 
   return (
-    <form onSubmit={handleSubmit} className="relative w-full" role="search">
+    // action・name は JavaScript の初期化前に送信された場合の受け皿(初期化後は handleSubmit が処理する)。
+    <form action="/search/" onSubmit={handleSubmit} className="relative w-full" role="search">
       <div className="flex w-full flex-col gap-2 sm:flex-row">
         <div className="relative w-full">
           <svg
@@ -109,6 +110,7 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
           </svg>
           <input
             type="search"
+            name="q"
             value={value}
             onChange={(event) => {
               setValue(event.target.value);

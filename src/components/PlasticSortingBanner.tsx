@@ -5,7 +5,15 @@ import { useJapanToday } from "./JapanDateProvider";
 import { formatJapaneseDate, isInEffect } from "@/lib/ruleChange";
 
 /** トップページの簡潔な制度変更案内。 */
-export default function PlasticSortingBanner({ effectiveFrom, href }: { effectiveFrom: string; href: string }) {
+export default function PlasticSortingBanner({
+  effectiveFrom,
+  href,
+  checkerHref,
+}: {
+  effectiveFrom: string;
+  href: string;
+  checkerHref: string;
+}) {
   const started = isInEffect(effectiveFrom, useJapanToday());
 
   return (
@@ -14,6 +22,9 @@ export default function PlasticSortingBanner({ effectiveFrom, href }: { effectiv
       {formatJapaneseDate(effectiveFrom)}から「プラスチック」の分別収集が{started ? "始まりました" : "始まります"}。
       <Link href={href} className="ml-1 text-green-700 underline underline-offset-2 hover:text-green-800">
         変わる品目と出し方を見る
+      </Link>
+      <Link href={checkerHref} className="ml-3 text-green-700 underline underline-offset-2 hover:text-green-800">
+        出せるか判定する
       </Link>
     </p>
   );

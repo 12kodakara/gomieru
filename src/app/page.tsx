@@ -120,7 +120,9 @@ export default function HomePage() {
         </div>
 
         {plasticStartDate && (
-          <PlasticSortingBanner effectiveFrom={plasticStartDate} href="/fukuoka/fukuoka-city/#plastic-sorting" />
+          <PlasticSortingBanner effectiveFrom={plasticStartDate} href="/fukuoka/fukuoka-city/#plastic-sorting"
+            checkerHref="/fukuoka/fukuoka-city/#plastic-checker"
+          />
         )}
 
         {fukuokaCity && (

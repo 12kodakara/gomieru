@@ -1,6 +1,7 @@
 "use client";
 
 import ItemLinkGrid from "./ItemLinkGrid";
+import PlasticChecker from "./PlasticChecker";
 import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { getChangedItems, getItemPath } from "@/lib/items";
@@ -32,6 +33,9 @@ export default function PlasticSortingSection({ municipality }: { municipality: 
         rule={rule}
       />
       <div className="mt-5">
+        <PlasticChecker rule={rule} municipality={municipality} effectiveFrom={effectiveFrom} />
+      </div>
+      <div className="mt-6">
         <PlasticSortingGuide rule={rule} effectiveFrom={effectiveFrom} />
       </div>
       <h3 className="mt-5 text-sm font-bold text-gray-900">

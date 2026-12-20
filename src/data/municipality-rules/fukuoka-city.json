@@ -47,6 +47,260 @@
     "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
     "rulebook_title": "福岡市 家庭ごみルールブック(PDF)",
     "rulebook_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+    "source_checked_at": "2026-12-20",
+    "checker": {
+      "start": "battery",
+      "questions": [
+        {
+          "id": "battery",
+          "text": "電池(充電式電池・ボタン電池など)が入っていますか？",
+          "options": [
+            {
+              "label": "入っていない",
+              "next": "pet"
+            },
+            {
+              "label": "入っている",
+              "result": "battery"
+            },
+            {
+              "label": "わからない",
+              "result": "battery-unknown"
+            }
+          ]
+        },
+        {
+          "id": "pet",
+          "text": "ペットマーク(三角形の中に「1」と「PET」)が付いたボトルですか？",
+          "hint": "プラマークに「PET」と書かれた容器は、ペットボトルではありません(「いいえ」を選んでください)。",
+          "options": [
+            {
+              "label": "いいえ",
+              "next": "material"
+            },
+            {
+              "label": "はい",
+              "result": "pet"
+            }
+          ]
+        },
+        {
+          "id": "material",
+          "text": "全体がプラスチックだけでできていますか？",
+          "hint": "金属・ゴム・布・紙などを含むものは「いいえ」です。はがせないラベルやシールは、付いたままで構いません。「PE」「PP」「PS」などの材質表示でも確認できます。",
+          "options": [
+            {
+              "label": "はい",
+              "next": "size"
+            },
+            {
+              "label": "いいえ",
+              "result": "mixed"
+            },
+            {
+              "label": "わからない",
+              "result": "material-unknown"
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "text": "一番長い辺は50cm未満ですか？",
+          "hint": "折りたたんだ状態ではなく、広げた長さで判断します。切断して50cm未満にしたものは「はい」です。",
+          "options": [
+            {
+              "label": "はい",
+              "next": "thick"
+            },
+            {
+              "label": "いいえ",
+              "result": "large"
+            }
+          ]
+        },
+        {
+          "id": "thick",
+          "text": "5mm以上の厚みがあって、固いものですか？",
+          "hint": "まな板やラケットなどが該当します。",
+          "options": [
+            {
+              "label": "いいえ",
+              "next": "scatter"
+            },
+            {
+              "label": "はい",
+              "result": "thick"
+            }
+          ]
+        },
+        {
+          "id": "scatter",
+          "text": "小さくて飛び散りやすいものですか？",
+          "hint": "ビーズクッションの中身などが該当します。",
+          "options": [
+            {
+              "label": "いいえ",
+              "next": "dirt"
+            },
+            {
+              "label": "はい",
+              "result": "scatter"
+            }
+          ]
+        },
+        {
+          "id": "dirt",
+          "text": "固形物が残らない程度に、汚れを拭き取るか軽くすすげますか？",
+          "hint": "少しの汚れは残っていても構いません。チューブ類は中身を使い切るだけで出せます。",
+          "options": [
+            {
+              "label": "はい",
+              "result": "plastic"
+            },
+            {
+              "label": "いいえ",
+              "result": "dirty"
+            }
+          ]
+        }
+      ],
+      "results": {
+        "plastic": {
+          "verdict": "plastic",
+          "title": "「プラスチック」に出せます",
+          "body": [
+            "福岡市指定の「プラスチック用」袋(水色)に入れて出してください。"
+          ]
+        },
+        "battery": {
+          "verdict": "excluded",
+          "title": "「プラスチック」には出せません(電池を含むため)",
+          "body": [
+            "電池を取り外せる場合は外し、電池と本体をそれぞれの分別で出してください。",
+            "充電式電池を取り外せない機器は、ごみ袋に入れず、本体ごと小型家電回収ボックスなどへ出します。下の「電池が入った製品の捨て方」も確認してください。"
+          ],
+          "item_ids": [
+            "rechargeable-battery",
+            "button-battery",
+            "dry-battery",
+            "mobile-battery"
+          ]
+        },
+        "battery-unknown": {
+          "verdict": "unknown",
+          "title": "判定できません(電池の有無が不明)",
+          "body": [
+            "取扱説明書や電池ぶたで、電池が入っているかを確認してください。品目名で検索すると、品目ごとの分別を確認できます。",
+            "わからない場合は、プラスチック分別特設コールセンター(0120-547-029)に問い合わせてください。"
+          ]
+        },
+        "pet": {
+          "verdict": "other",
+          "title": "「空きびん・ペットボトル」に出します",
+          "body": [
+            "キャップとラベルを外し、中を軽くすすいで横につぶして出してください。",
+            "外したキャップとラベルは、2027年1月31日までは「燃えるごみ」、2月1日からは「プラスチック」です。"
+          ],
+          "item_ids": [
+            "pet-bottle"
+          ]
+        },
+        "mixed": {
+          "verdict": "excluded",
+          "title": "「プラスチック」には出せません(他の素材を含むため)",
+          "body": [
+            "これまでどおりの分別で出してください。大部分が金属やガラスなどの燃えない素材なら「燃えないごみ」、そうでなければ「燃えるごみ」です。",
+            "指定袋に入らない大きさ・重さのものは「粗大ごみ」です。品目名で検索すると、品目ごとの分別を確認できます。"
+          ],
+          "item_ids": [
+            "bag"
+          ]
+        },
+        "material-unknown": {
+          "verdict": "other",
+          "title": "判断できない場合は「燃えるごみ」へ",
+          "body": [
+            "公式のQ&Aでは、プラスチックかどうか判断できないものは「燃えるごみ」として出すよう案内されています。",
+            "品目名で検索すると、品目ごとの分別を確認できます。"
+          ]
+        },
+        "large": {
+          "verdict": "excluded",
+          "title": "「プラスチック」には出せません(一辺50cm以上)",
+          "body": [
+            "これまでどおり「燃えるごみ」、指定袋に入らない場合は「粗大ごみ」で出してください。",
+            "折りたたむだけでは対象になりませんが、切断して一辺50cm未満にすれば「プラスチック」に出せます。"
+          ],
+          "item_ids": [
+            "clothes-storage-case",
+            "plastic-bag"
+          ]
+        },
+        "thick": {
+          "verdict": "excluded",
+          "title": "「プラスチック」には出せません(厚みがあって固いもの)",
+          "body": [
+            "5mm以上の厚みがあって固いものは対象外です。これまでどおりの分別で出してください。品目名で検索すると、品目ごとの分別を確認できます。"
+          ]
+        },
+        "scatter": {
+          "verdict": "excluded",
+          "title": "「プラスチック」には出せません(飛び散りやすいもの)",
+          "body": [
+            "小さく飛び散る可能性があるものは対象外です。これまでどおりの分別で出してください。品目名で検索すると、品目ごとの分別を確認できます。"
+          ]
+        },
+        "dirty": {
+          "verdict": "other",
+          "title": "「燃えるごみ」に出してください(汚れが落ちないもの)",
+          "body": [
+            "公式のQ&Aでは、汚れが落ちないプラスチックは「燃えるごみ」として出すよう案内されています。",
+            "生ごみを分けるために使った汚れたビニール袋も、そのまま「燃えるごみ」に出せます。"
+          ],
+          "item_ids": [
+            "plastic-bag"
+          ]
+        }
+      },
+      "source_title": "福岡市 プラスチック分別収集 特設ホームページ(対象・Q&A)",
+      "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+      "source_checked_at": "2026-12-20"
+    }
+  },
+  "batteryDevices": {
+    "rows": [
+      {
+        "condition": "電池を取り外せる",
+        "action": "電池を外し、本体は品目ごとの分別で出します。充電式電池は端子にテープを貼り、小型充電式電池回収ペール缶か資源物回収ボックスへ。乾電池とコイン電池(型式CR・BR)は「燃えないごみ」にも出せます。ボタン電池(型式SR・LR・PR)は電器店などの回収ボックスへ出します。"
+      },
+      {
+        "condition": "充電式電池を取り外せず、回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入る",
+        "action": "分解せずに、本体ごと小型家電回収ボックスか資源物回収ボックスへ出します。"
+      },
+      {
+        "condition": "充電式電池を取り外せず、投入口に入らない(コードレス掃除機など)",
+        "action": "家電量販店の回収サービスか、リネットジャパンリサイクル(株)の宅配回収(有料、1箱1,848円)を利用します。"
+      },
+      {
+        "condition": "電池が膨張・液漏れ・破損している",
+        "action": "資源物回収ボックス(市内9か所、スタッフ常駐)だけで受け付けます。端子にテープを貼り、液漏れのおそれがあればビニール袋に入れて、スタッフに声をかけてください。"
+      },
+      {
+        "condition": "電動自転車のバッテリー、ポータブル電源",
+        "action": "市では回収しません。自転車販売店やメーカー・販売店の回収を利用してください。"
+      }
+    ],
+    "notes": "充電式電池は、収集車やごみ処理施設の火災の原因になります。「燃えないごみ」「燃えるごみ」の袋には入れないでください。",
+    "item_ids": [
+      "mobile-phone",
+      "vacuum-cleaner",
+      "electric-fan",
+      "earphone",
+      "mobile-battery",
+      "rechargeable-battery"
+    ],
+    "source_title": "充電式電池を含む小型電子機器の出し方 - 福岡市",
+    "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html",
     "source_checked_at": "2026-12-20"
   }
 }

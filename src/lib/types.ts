@@ -112,6 +112,43 @@ export interface PlasticSortingRule {
   rulebook_title: string;
   rulebook_url: string;
   source_checked_at: string;
+  checker?: PlasticChecker;
+}
+
+/** プラスチック分別の簡易判定。公式の対象条件・Q&Aにある分岐だけを持つ。 */
+export interface PlasticCheckerQuestion {
+  id: string;
+  text: string;
+  hint?: string;
+  /** next(次の質問)か result(判定結果)のどちらか一方を持つ */
+  options: { label: string; next?: string; result?: string }[];
+}
+
+export interface PlasticCheckerResult {
+  /** plastic: 対象 / excluded: 対象外 / other: 別の分別が公式に示されている / unknown: 判定できない */
+  verdict: "plastic" | "excluded" | "other" | "unknown";
+  title: string;
+  body: string[];
+  item_ids?: string[];
+}
+
+export interface PlasticChecker {
+  start: string;
+  questions: PlasticCheckerQuestion[];
+  results: Record<string, PlasticCheckerResult>;
+  source_title: string;
+  source_url: string;
+  source_checked_at: string;
+}
+
+/** 電池が入った製品の出し方。状態ごとに取るべき行動を示す。 */
+export interface BatteryDevicesRule {
+  rows: { condition: string; action: string }[];
+  notes: string;
+  item_ids: string[];
+  source_title: string;
+  source_url: string;
+  source_checked_at: string;
 }
 
 export interface MunicipalityRules {
@@ -119,6 +156,7 @@ export interface MunicipalityRules {
   homeApplianceRecycling?: HomeApplianceRecyclingRule;
   smallApplianceBox?: SmallApplianceBoxRule;
   plasticSorting?: PlasticSortingRule;
+  batteryDevices?: BatteryDevicesRule;
 }
 
 export type MunicipalityRuleKey = keyof MunicipalityRules;

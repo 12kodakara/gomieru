@@ -6,6 +6,7 @@ import CategoryTable from "@/components/CategoryTable";
 import MunicipalityItemsSection from "@/components/MunicipalityItemsSection";
 import PageShell from "@/components/PageShell";
 import PlasticSortingSection from "@/components/PlasticSortingSection";
+import PracticalGuides from "@/components/PracticalGuides";
 import SearchBox from "@/components/SearchBox";
 import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
@@ -75,6 +76,8 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
         </div>
 
         <PlasticSortingSection municipality={municipality} />
+
+        <PracticalGuides municipality={municipality} />
 
         <section id="categories" className="mt-8 scroll-mt-16">
           <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">ごみの種類</h2>

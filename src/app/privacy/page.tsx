@@ -5,7 +5,7 @@ import PageShell from "@/components/PageShell";
 import { SITE_NAME, buildOpenGraph } from "@/lib/site";
 
 const TITLE = "プライバシーポリシー";
-const DESCRIPTION = `${SITE_NAME}における個人情報の取り扱い、アクセス解析・広告配信の可能性、Cookieの利用等についてご案内します。`;
+const DESCRIPTION = `${SITE_NAME}における個人情報の取り扱い、アクセス解析、Google AdSenseの広告コード、Cookieの利用等についてご案内します。`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,16 +49,43 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-base font-bold text-gray-900">広告配信について</h2>
           <p className="mt-2">
-            当サイトでは、運営維持のため、Google
-            AdSenseなどの第三者配信事業者による広告サービスを利用する場合があります。導入した場合、広告配信事業者は、利用者の興味・関心に応じた広告を表示するために、Cookie等を使用して当サイトや他サイトへのアクセス情報を利用することがあります。
+            当サイトは、Google LLCが提供する広告配信サービス「Google AdSense」を利用するため、各ページに広告コードを設置しています。広告の配信は、Googleによる審査と設定に基づいて行われます。
+          </p>
+          <p className="mt-2">
+            この広告コードを通じて、Googleなどの第三者配信事業者が、利用者のブラウザにCookieを保存したり、保存されたCookieを読み取ったりする場合があります。また、ウェブビーコン、IPアドレス、その他の識別子を利用して情報を収集する場合があります。収集される情報には、当サイトや他のサイトへのアクセス状況などが含まれ、広告の配信や広告効果の測定などのために、Googleやそのパートナーによって利用・共有される場合があります。
+          </p>
+          <p className="mt-2">
+            Googleは、こうした情報をもとに、利用者の興味・関心に合わせた広告（パーソナライズド広告）を表示する場合があります。パーソナライズド広告は、Googleの「広告設定」（My Ad Center）で無効にできます。Googleによる情報の使用については、下記の「Googleの関連ページ」をご確認ください。
           </p>
         </section>
 
         <section>
           <h2 className="text-base font-bold text-gray-900">Cookieについて</h2>
           <p className="mt-2">
-            Cookieとは、利用者のブラウザに保存される情報で、サイトの利用状況を記憶する仕組みです。上記のアクセス解析・広告配信サービスを導入した場合、これらのサービスによってCookieが使用されることがあります。Cookieの利用を望まない場合は、ブラウザの設定によりCookieを無効にすることができます。ただし、その場合、当サイトの一部機能が正しく動作しない可能性があります。
+            Cookieとは、利用者のブラウザに保存される情報で、サイトの利用状況などを記憶する仕組みです。Cookieの保存を望まない場合は、ブラウザの設定でCookieを無効にしたり、保存済みのCookieを削除したりできます。ただし、その場合、当サイトの一部機能が正しく動作しない可能性があります。パーソナライズド広告だけを無効にしたい場合は、Googleの「広告設定」をご利用ください。
           </p>
+        </section>
+
+        <section>
+          <h2 className="text-base font-bold text-gray-900">Googleの関連ページ</h2>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer" className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                Google のサービスを使用するサイトやアプリから収集した情報の Google による使用
+              </a>
+            </li>
+            <li>
+              <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                Google 広告設定（My Ad Center）
+              </a>
+            </li>
+            <li>
+              <a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer" className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                Google プライバシーポリシー
+              </a>
+            </li>
+          </ul>
+          <p className="mt-1 text-xs text-gray-500">いずれもGoogleの外部サイトが新しいタブで開きます。</p>
         </section>
 
         <section>

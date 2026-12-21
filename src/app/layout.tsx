@@ -62,7 +62,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         ></script>
       </head>
-      <body className="flex min-h-full flex-col bg-white font-sans text-gray-900 antialiased">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
+        <div aria-hidden="true" className="site-decor">
+          <span className="d1" />
+          <span className="d2" />
+          <span className="d3" />
+        </div>
         <Header />
         <main className="flex-1">
           <JapanDateProvider buildDate={todayInJapan()}>{children}</JapanDateProvider>

@@ -103,7 +103,7 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
             aria-hidden="true"
             viewBox="0 0 20 20"
             fill="none"
-            className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-gray-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
           >
             <circle cx="9" cy="9" r="6.5" stroke="currentColor" strokeWidth="1.6" />
             <path d="M13.8 13.8 17.5 17.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -131,13 +131,13 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
             aria-autocomplete="list"
             aria-activedescendant={activeIndex >= 0 ? `${listboxId}-${activeIndex}` : undefined}
             autoComplete="off"
-            className="w-full rounded-lg border border-gray-300 bg-white py-3.5 pl-11 pr-4 text-base text-gray-900 outline-none placeholder:text-gray-400 focus:border-green-600 focus:ring-1 focus:ring-green-600"
+            className="h-11 w-full rounded-lg border border-line bg-field pl-10 pr-3 text-base text-gray-900 sm:h-9 sm:text-sm outline-none placeholder:text-gray-500 focus:border-brand-strong focus:bg-surface focus:ring-1 focus:ring-brand-strong"
           />
         </div>
 
         <button
           type="submit"
-          className="shrink-0 rounded-md bg-green-700 px-6 py-3.5 text-base font-bold text-white transition hover:bg-green-800 active:bg-green-900"
+          className="h-11 shrink-0 rounded-lg bg-brand-strong px-4 text-sm font-normal text-white sm:h-9 transition hover:bg-brand-strong-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-strong"
         >
           捨て方を調べる
         </button>

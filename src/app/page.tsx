@@ -26,6 +26,9 @@ const MAX_POPULAR_ITEMS = 8;
 
 export default function HomePage() {
   const prefectures = getPrefectures();
+  const supportedMunicipalities = prefectures.flatMap((prefecture) => getMunicipalitiesByPrefecture(prefecture.id));
+  const regionPrefecture = prefectures[0];
+  const regionMunicipalities = regionPrefecture ? getMunicipalitiesByPrefecture(regionPrefecture.id) : [];
   const popularItems = getPopularItems(MAX_POPULAR_ITEMS);
   const fukuokaCityItemCount = getItemsByMunicipality("fukuoka-city").length;
   const fukuokaCity = getMunicipalityById("fukuoka-city");
@@ -52,72 +55,71 @@ export default function HomePage() {
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <div className="py-6">
-        <div className="rounded-md border border-gray-200 bg-gray-50 p-5 sm:p-6">
-          <h1 className="text-xl font-bold leading-snug text-gray-900 sm:text-2xl md:text-3xl">
-            捨てたいものを入力するだけ。
-            <br />
-            ごみの出し方が、すぐ見える。
+        <div
+          id="guide"
+          className="relative scroll-mt-16 rounded-2xl border border-line bg-surface p-3 shadow-[0_2px_10px_rgba(83,123,71,0.08)]"
+        >
+          <h1 className="text-[15px] font-normal leading-snug text-foreground">
+            <span className="inline-block">捨てたいものを入力するだけ。</span>
+            <span className="inline-block">ごみの出し方が、すぐ見える。</span>
           </h1>
 
-          <section id="regions" className="mt-5 scroll-mt-16">
-            <h2 className="text-xs font-bold text-gray-400">地域を選ぶ</h2>
-            <div className="mt-1.5 divide-y divide-gray-200 border-y border-gray-200">
-              {prefectures.map((prefecture) => {
-                const municipalities = getMunicipalitiesByPrefecture(prefecture.id);
-                return (
-                  <div key={prefecture.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 py-2.5 text-sm">
-                    <Link href={`/${prefecture.id}/`} className="font-bold text-gray-900 hover:text-green-700">
-                      {prefecture.name}
-                    </Link>
-                    {municipalities.map((municipality) => (
-                      <Link
-                        key={municipality.id}
-                        href={getMunicipalityPath(municipality)}
-                        className="text-gray-600 underline decoration-gray-300 underline-offset-2 hover:text-green-700 hover:decoration-green-700"
-                      >
-                        {municipality.name}
-                      </Link>
-                    ))}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <div className="mt-5">
-            <SearchBox />
+          {/* 地域の選択。対応済みの自治体だけを選択肢にする(未対応の自治体は選べない)。 */}
+          <div id="regions" className="mt-1 flex scroll-mt-16 flex-wrap items-center gap-2 text-sm">
+            <span className="font-bold text-foreground">地域</span>
+            <select
+              aria-label="都道府県"
+              defaultValue={regionPrefecture?.id}
+              className="h-[30px] rounded-md border border-line bg-surface px-2 pr-7 text-sm text-gray-900 focus:outline-2 focus:outline-brand-strong"
+            >
+              {prefectures.map((prefecture) => (
+                <option key={prefecture.id} value={prefecture.id}>
+                  {prefecture.name}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="市区町村"
+              defaultValue={regionMunicipalities[0]?.id}
+              className="h-[30px] rounded-md border border-line bg-surface px-2 pr-7 text-sm text-gray-900 focus:outline-2 focus:outline-brand-strong"
+            >
+              {regionMunicipalities.map((municipality) => (
+                <option key={municipality.id} value={municipality.id}>
+                  {municipality.name}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <ol
-            id="guide"
-            className="mt-4 flex scroll-mt-16 flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-gray-600 sm:gap-x-3 sm:text-sm"
-          >
-            <li className="flex items-center gap-1.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gray-400 text-[11px] font-bold text-gray-500">
-                1
-              </span>
-              地域を選ぶ
-            </li>
-            <li aria-hidden="true" className="text-gray-300">
-              →
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gray-400 text-[11px] font-bold text-gray-500">
-                2
-              </span>
-              品目を入力
-            </li>
-            <li aria-hidden="true" className="text-gray-300">
-              →
-            </li>
-            <li className="flex items-center gap-1.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gray-400 text-[11px] font-bold text-gray-500">
-                3
-              </span>
-              答えを見る
-            </li>
-          </ol>
+          <div className="mt-1.5">
+            <SearchBox placeholder="捨てたいものを入力" />
+          </div>
         </div>
+
+        {/* 対応地域の案内。自治体を追加したら、対応自治体の一覧から自動で反映される。 */}
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-sky-300 bg-sky-50 px-4 py-2.5 text-sm leading-relaxed text-gray-700">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="mt-0.5 h-4 w-4 shrink-0 text-sky-700">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M10 9v5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="10" cy="6.2" r="1.1" fill="currentColor" />
+          </svg>
+          <span>
+            現在、このサービスは
+            {supportedMunicipalities.map((municipality, index) => (
+              <span key={municipality.id}>
+                {index > 0 && "・"}「
+                <Link
+                  href={getMunicipalityPath(municipality)}
+                  className="text-brand-strong underline underline-offset-2 hover:text-brand-strong-hover"
+                >
+                  {municipality.name}
+                </Link>
+                」
+              </span>
+            ))}
+            のみ対応しています。
+          </span>
+        </p>
 
         {plasticStartDate && (
           <PlasticSortingBanner effectiveFrom={plasticStartDate} href="/fukuoka/fukuoka-city/#plastic-sorting"

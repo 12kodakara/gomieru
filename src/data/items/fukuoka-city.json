@@ -3133,5 +3133,78 @@
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%9B%BB%E5%8B%95%E3%83%9E%E3%83%83%E3%82%B5%E3%83%BC%E3%82%B8%E5%99%A8",
     "source_checked_at": "2026-09-25",
     "data_status": "verified"
+  },
+  {
+    "id": "cooking-oil",
+    "name": "食用油",
+    "aliases": ["サラダ油"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "使い終わった食用油は、布や紙に染み込ませるか凝固剤で固めて「燃えるごみ」に出してください。サラダ油・菜種油などの植物系食用油は、資源物回収ボックスやスーパーなどの店頭回収でも回収しています。",
+    "steps": [
+      "燃えるごみに出す場合は、液体のまま袋に入れず、布や紙に染み込ませるか凝固剤で固める",
+      "資源物回収ボックスなどに出す場合は、植物系の食用油を空のペットボトルに移し、キャップを閉めて持ち込む"
+    ],
+    "notes": "資源物回収ボックスなどで回収できるのは、サラダ油・菜種油などの植物系食用油だけです。ラードなどの動物系油、エンジンオイル・灯油などの鉱物系油、ドレッシング・ラー油・フレーバーオイルは出せません。液体がごみ袋に入っていると、収集車に積み込むときに飛び散り、汚れや事故の原因になります。",
+    "meta_description": "福岡市では、使い終わった食用油は布や紙に染み込ませるか凝固剤で固めて「燃えるごみ」に出します。サラダ油・菜種油などの植物系食用油は、ペットボトルに移して資源物回収ボックスや店頭回収にも出せます。回収できない油の種類も案内します。",
+    "source_title": "食用油｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%A3%9F%E7%94%A8%E6%B2%B9",
+    "source_checked_at": "2026-12-20",
+    "related_links": [
+      { "title": "使用済み食用油の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/shiyouzumishokuyouabura.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
+    ],
+    "data_status": "verified"
+  },
+  {
+    "id": "heated-tobacco",
+    "name": "加熱式たばこ",
+    "aliases": ["電子たばこ"],
+    "category": "not-collected",
+    "disposal_method": "回収ボックスへ",
+    "municipality_id": "fukuoka-city",
+    "description": "加熱式たばこ・電子たばこの本体は「市で収集しないごみ」です。火災事故の原因となるため、ごみ袋では出さないでください。一般社団法人日本たばこ協会による回収か、市内の家電量販店や公共施設などに設置している乾電池回収ボックスに出してください。",
+    "steps": [
+      "「市で収集しないごみ」のため、燃えるごみ・燃えないごみなどのごみ袋には入れない(火災事故の原因になる)",
+      "一般社団法人日本たばこ協会による回収を利用するか、家電量販店・公共施設などの乾電池回収ボックスに入れる"
+    ],
+    "notes": "ごみ袋に入れて出すと、火災事故の原因になります。",
+    "meta_description": "福岡市では、加熱式たばこ・電子たばこの本体は「市で収集しないごみ」です。火災の原因になるためごみ袋に入れず、日本たばこ協会の回収か乾電池回収ボックスに出します。",
+    "source_title": "加熱式たばこ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E5%8A%A0%E7%86%B1%E5%BC%8F%E3%81%9F%E3%81%B0%E3%81%93",
+    "source_checked_at": "2026-12-20",
+    "related_links": [
+      { "title": "乾電池回収ボックス(蛍光管・乾電池の回収) - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/keikoukankandenchi.html" },
+      { "title": "一般社団法人日本たばこ協会", "url": "https://www.tioj.or.jp/" }
+    ],
+    "data_status": "verified"
+  },
+  {
+    "id": "kerosene-stove",
+    "name": "石油ストーブ",
+    "aliases": [],
+    "category": "sodai",
+    "disposal_method": "粗大ごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入って口が結べる大きさ・重さの場合",
+        "disposal_method": "燃えないごみ"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "石油ストーブは「粗大ごみ」です。出す前に灯油を使い切り、乾電池を取り外してください。指定袋に入って口が結べる大きさで、重さで袋が破れないものは「燃えないごみ」に出せます。",
+    "steps": [
+      "灯油を使い切る(残った灯油は市では収集しないため、販売店などに相談する)",
+      "乾電池を取り外す",
+      "指定袋に入って口が結べる大きさ・重さなら「燃えないごみ」に出す",
+      "袋に入らない場合は、粗大ごみとして申し込む(インターネット受付の品目一覧では「ストーブ(石油ストーブ)」300円)"
+    ],
+    "notes": "灯油を使い切り、乾電池を取り外してから出すことが必要です。取り外した乾電池は、本体とは別に「乾電池」の出し方で出してください。",
+    "meta_description": "福岡市で石油ストーブを捨てる場合は「粗大ごみ」(インターネット受付の品目一覧で300円)です。灯油を使い切り、乾電池を外してから出します。指定袋に入る大きさなら「燃えないごみ」に出せます。",
+    "source_title": "石油ストーブ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%9F%B3%E6%B2%B9%E3%82%B9%E3%83%88%E3%83%BC%E3%83%96",
+    "source_checked_at": "2026-12-20",
+    "data_status": "verified"
   }
 ]

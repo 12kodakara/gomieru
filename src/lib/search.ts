@@ -68,6 +68,13 @@ const SEARCH_DISAMBIGUATION_EXCLUDE_IDS: Record<string, string[]> = {
   [normalizeQuery("鏡")]: ["glasses"],
   // 「サングラス」がコップのalias「グラス」に部分一致しないようにする(サングラスの公式品目はない)。
   [normalizeQuery("サングラス")]: ["cup"],
+  // 「グラスファイバー」も同様(公式ではグラスファイバー製品は燃えないごみだが、コップとは別の品目)。
+  [normalizeQuery("グラスファイバー")]: ["cup"],
+  // 「さら」(皿)と「サラダ油」(食用油)は、ひらがなにそろえると互いに部分一致するため切り分ける。
+  [normalizeQuery("さら")]: ["cooking-oil"],
+  [normalizeQuery("サラダ油")]: ["plate"],
+  // 1文字の正式品目「石」の検索で、「石油ストーブ」を出さない。
+  [normalizeQuery("石")]: ["kerosene-stove"],
   [normalizeQuery("衣類")]: ["washing-machine", "iron"],
   [normalizeQuery("ホットプレート")]: ["plate"],
   [normalizeQuery("プレート")]: ["hot-plate"],

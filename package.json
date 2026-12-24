@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "list:drafts": "node scripts/list-drafts.mjs"
+    "list:drafts": "node scripts/list-drafts.mjs",
+    "test": "node --import ./scripts/test/register.mjs --test \"scripts/test/**/*.test.mjs\"",
+    "test:update-search-baseline": "node --import ./scripts/test/register.mjs scripts/test/municipalities/fukuoka-city/update-search-baseline.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

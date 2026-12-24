@@ -1,0 +1,44 @@
+# 自動テスト
+
+追加ライブラリなしで、Node.js 標準のテストランナー(`node --test`)と TypeScript の型除去を使う。
+
+**Node.js 24 以上が必要**(動作確認: 24.19.0)。GitHub Actions のビルドは Node.js 20 のままで、テストはCIでは実行しない(ローカルで実行する)。
+`src/lib` のモジュールを直接読み込んで検査するため、Next.js のビルドとは独立して実行できる。
+
+## 実行
+
+```sh
+npm run build   # SEOテスト(out/ の検査)に必要。ほかのテストだけならビルド不要
+npm test        # すべてのテスト。最後に件数(tests / pass / fail)が表示される
+```
+
+一部だけ実行する場合: `node --import ./scripts/test/register.mjs --test scripts/test/common/search.test.mjs`
+
+out/ がない場合、SEOテストはスキップされる(skipped に表示)。
+
+## 構成
+
+| ファイル | 対象 |
+| --- | --- |
+| `common/data.test.mjs` | 全自治体: 品目ID・別名の重複、必須項目、分別区分、粗大ごみ料金・制度変更・共通ルールの参照先、出典URL・確認日の形式、関連品目、他自治体データの混在 |
+| `common/search.test.mjs` | 全自治体: 全品目名・別名で見つかること、表記ゆれ、1文字の完全一致ルール、検索結果・候補・ページの一致、下書きが出ないこと、0件 |
+| `common/seo.test.mjs` | out/: sitemap とページの一致、canonical、title・description、noindex、構造化データ、AdSenseコード、ads.txt、robots.txt、リンク切れ |
+| `municipalities/fukuoka-city/search-regression.test.mjs` | 福岡市: 基準データ(`search-baseline.json`)との比較(施行日の前日・当日) |
+| `municipalities/fukuoka-city/search-cases.test.mjs` | 福岡市: 誤ヒット防止・除外条件・0件/1件/複数件の個別ケース |
+| `municipalities/fukuoka-city/rule-change.test.mjs` | 福岡市: 2027年2月1日の切替、日本時間の日付境界、判定保留品目 |
+| `municipalities/fukuoka-city/plastic-checker.test.mjs` | 福岡市: プラスチック分別判定の全経路 |
+
+共通テストは `src/data/municipalities.json` の全自治体を自動で対象にする。自治体固有のテストは `municipalities/<自治体ID>/` に置く。
+
+## 検索回帰の基準データ
+
+`search-baseline.json` は「これまでの検索結果からの変化」を検出するためのもので、内容が正しいことは保証しない(正しさは `search-cases.test.mjs` で確かめる)。
+検索結果を意図して変えたときだけ、次で作り直し、差分をレビューしてからcommitする。
+
+```sh
+npm run test:update-search-baseline
+```
+
+## 対象外(手動確認・作業用スクリプトで実施)
+
+ブラウザでの操作(検索候補・判定画面・低速回線・JavaScript初期化前の操作)、PC・スマートフォン表示、本番サイトの確認。

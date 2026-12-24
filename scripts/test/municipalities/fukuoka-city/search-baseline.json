@@ -1,0 +1,2889 @@
+{
+  "municipality_id": "fukuoka-city",
+  "dates": [
+    "2027-01-31",
+    "2027-02-01"
+  ],
+  "words": {
+    "CD": [
+      [
+        "cd"
+      ],
+      [
+        "cd"
+      ]
+    ],
+    "CD-ROM": [
+      [
+        "cd"
+      ],
+      [
+        "cd"
+      ]
+    ],
+    "DVD": [
+      [
+        "dvd"
+      ],
+      [
+        "dvd"
+      ]
+    ],
+    "DVD-R": [
+      [
+        "dvd"
+      ],
+      [
+        "dvd"
+      ]
+    ],
+    "LEDランプ": [
+      [
+        "led-bulb"
+      ],
+      [
+        "led-bulb"
+      ]
+    ],
+    "LED球": [
+      [
+        "led-bulb"
+      ],
+      [
+        "led-bulb"
+      ]
+    ],
+    "LED電球": [
+      [
+        "light-bulb",
+        "led-bulb"
+      ],
+      [
+        "light-bulb",
+        "led-bulb"
+      ]
+    ],
+    "PC": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "PETボトル": [
+      [
+        "pet-bottle"
+      ],
+      [
+        "pet-bottle"
+      ]
+    ],
+    "TV": [
+      [
+        "tv"
+      ],
+      [
+        "tv"
+      ]
+    ],
+    "USBメモリ": [
+      [
+        "usb-memory"
+      ],
+      [
+        "usb-memory"
+      ]
+    ],
+    "USBメモリー": [
+      [
+        "usb-memory"
+      ],
+      [
+        "usb-memory"
+      ]
+    ],
+    "Wi-Fiルーター": [
+      [
+        "wifi-router"
+      ],
+      [
+        "wifi-router"
+      ]
+    ],
+    "wifi": [
+      [
+        "wifi-router"
+      ],
+      [
+        "wifi-router"
+      ]
+    ],
+    "あみど": [
+      [
+        "window-screen"
+      ],
+      [
+        "window-screen"
+      ]
+    ],
+    "いし": [
+      [
+        "stone"
+      ],
+      [
+        "stone"
+      ]
+    ],
+    "いす": [
+      [
+        "chair",
+        "bath-stool"
+      ],
+      [
+        "chair",
+        "bath-stool"
+      ]
+    ],
+    "うえきばち": [
+      [
+        "flower-pot"
+      ],
+      [
+        "flower-pot"
+      ]
+    ],
+    "おむつ": [
+      [
+        "diaper"
+      ],
+      [
+        "diaper"
+      ]
+    ],
+    "おもちゃ": [
+      [
+        "toy"
+      ],
+      [
+        "toy"
+      ]
+    ],
+    "お風呂のふた": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "お風呂の蓋": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "かがみ": [
+      [
+        "mirror"
+      ],
+      [
+        "mirror"
+      ]
+    ],
+    "かさ": [
+      [
+        "umbrella"
+      ],
+      [
+        "umbrella"
+      ]
+    ],
+    "かしつき": [
+      [
+        "humidifier"
+      ],
+      [
+        "humidifier"
+      ]
+    ],
+    "かばん": [
+      [
+        "bag"
+      ],
+      [
+        "bag"
+      ]
+    ],
+    "かんでんち": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "くつ": [
+      [
+        "shoes"
+      ],
+      [
+        "shoes"
+      ]
+    ],
+    "けいこうかん": [
+      [
+        "fluorescent-tube"
+      ],
+      [
+        "fluorescent-tube"
+      ]
+    ],
+    "こたつ": [
+      [
+        "kotatsu"
+      ],
+      [
+        "kotatsu"
+      ]
+    ],
+    "さら": [
+      [
+        "plate"
+      ],
+      [
+        "plate"
+      ]
+    ],
+    "ざっし": [
+      [
+        "magazine"
+      ],
+      [
+        "magazine"
+      ]
+    ],
+    "しょっきだな": [
+      [
+        "cupboard"
+      ],
+      [
+        "cupboard"
+      ]
+    ],
+    "しんぶんし": [
+      [
+        "newspaper"
+      ],
+      [
+        "newspaper"
+      ]
+    ],
+    "じてんしゃ": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "じゅうたん": [
+      [
+        "carpet"
+      ],
+      [
+        "carpet"
+      ]
+    ],
+    "すいはんき": [
+      [
+        "rice-cooker"
+      ],
+      [
+        "rice-cooker"
+      ]
+    ],
+    "すだれ": [
+      [
+        "bamboo-blind"
+      ],
+      [
+        "bamboo-blind"
+      ]
+    ],
+    "すのこ": [
+      [
+        "duckboard"
+      ],
+      [
+        "duckboard"
+      ]
+    ],
+    "せんたくき": [
+      [
+        "washing-machine"
+      ],
+      [
+        "washing-machine"
+      ]
+    ],
+    "せんぷうき": [
+      [
+        "electric-fan"
+      ],
+      [
+        "electric-fan"
+      ]
+    ],
+    "そうじき": [
+      [
+        "vacuum-cleaner"
+      ],
+      [
+        "vacuum-cleaner"
+      ]
+    ],
+    "そふぁ": [
+      [
+        "sofa"
+      ],
+      [
+        "sofa"
+      ]
+    ],
+    "たいじゅうけい": [
+      [
+        "bathroom-scale"
+      ],
+      [
+        "bathroom-scale"
+      ]
+    ],
+    "たばこ": [
+      [
+        "heated-tobacco"
+      ],
+      [
+        "heated-tobacco"
+      ]
+    ],
+    "だんボール": [
+      [
+        "cardboard"
+      ],
+      [
+        "cardboard"
+      ]
+    ],
+    "ちゃわん": [
+      [
+        "rice-bowl"
+      ],
+      [
+        "rice-bowl"
+      ]
+    ],
+    "ちり紙": [
+      [
+        "tissue-paper"
+      ],
+      [
+        "tissue-paper"
+      ]
+    ],
+    "つくえ": [
+      [
+        "desk"
+      ],
+      [
+        "desk"
+      ]
+    ],
+    "つち": [
+      [
+        "soil"
+      ],
+      [
+        "soil"
+      ]
+    ],
+    "つりざお": [
+      [
+        "fishing-rod"
+      ],
+      [
+        "fishing-rod"
+      ]
+    ],
+    "つり竿": [
+      [
+        "fishing-rod"
+      ],
+      [
+        "fishing-rod"
+      ]
+    ],
+    "でんしれんじ": [
+      [
+        "microwave"
+      ],
+      [
+        "microwave"
+      ]
+    ],
+    "とけい": [
+      [
+        "clock"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "なべ": [
+      [
+        "pot"
+      ],
+      [
+        "pot"
+      ]
+    ],
+    "なまごみ": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
+      ]
+    ],
+    "ぬいぐるみ": [
+      [
+        "stuffed-toy"
+      ],
+      [
+        "stuffed-toy"
+      ]
+    ],
+    "はっぽうスチロール": [
+      [
+        "styrofoam"
+      ],
+      [
+        "styrofoam"
+      ]
+    ],
+    "びん": [
+      [
+        "glass-bottle"
+      ],
+      [
+        "glass-bottle"
+      ]
+    ],
+    "ふうとう": [
+      [
+        "envelope"
+      ],
+      [
+        "envelope"
+      ]
+    ],
+    "ふとん": [
+      [
+        "futon"
+      ],
+      [
+        "futon"
+      ]
+    ],
+    "ほうちょう": [
+      [
+        "kitchen-knife"
+      ],
+      [
+        "kitchen-knife"
+      ]
+    ],
+    "ほんだな": [
+      [
+        "bookshelf"
+      ],
+      [
+        "bookshelf"
+      ]
+    ],
+    "まっとれす": [
+      [
+        "mattress"
+      ],
+      [
+        "mattress"
+      ]
+    ],
+    "めがね": [
+      [
+        "glasses"
+      ],
+      [
+        "glasses"
+      ]
+    ],
+    "もくざい": [
+      [
+        "lumber"
+      ],
+      [
+        "lumber"
+      ]
+    ],
+    "やかん": [
+      [
+        "kettle"
+      ],
+      [
+        "kettle"
+      ]
+    ],
+    "らっぷ": [
+      [],
+      []
+    ],
+    "れいぞうこ": [
+      [
+        "refrigerator"
+      ],
+      [
+        "refrigerator"
+      ]
+    ],
+    "アイロン": [
+      [
+        "iron",
+        "ironing-board"
+      ],
+      [
+        "iron",
+        "ironing-board"
+      ]
+    ],
+    "アイロン台": [
+      [
+        "iron",
+        "ironing-board"
+      ],
+      [
+        "iron",
+        "ironing-board"
+      ]
+    ],
+    "アルミかん": [
+      [
+        "aluminum-can"
+      ],
+      [
+        "aluminum-can"
+      ]
+    ],
+    "アルミサッシ": [
+      [
+        "aluminum-sash"
+      ],
+      [
+        "aluminum-sash"
+      ]
+    ],
+    "アルミニウム缶": [
+      [
+        "aluminum-can"
+      ],
+      [
+        "aluminum-can"
+      ]
+    ],
+    "アルミホイル": [
+      [
+        "aluminum-foil"
+      ],
+      [
+        "aluminum-foil"
+      ]
+    ],
+    "アルミ缶": [
+      [
+        "aluminum-can"
+      ],
+      [
+        "aluminum-can"
+      ]
+    ],
+    "アンプ": [
+      [
+        "amplifier"
+      ],
+      [
+        "amplifier"
+      ]
+    ],
+    "イス": [
+      [
+        "chair",
+        "bath-stool"
+      ],
+      [
+        "chair",
+        "bath-stool"
+      ]
+    ],
+    "イヤホン": [
+      [
+        "earphone"
+      ],
+      [
+        "earphone"
+      ]
+    ],
+    "エアコン": [
+      [
+        "air-conditioner"
+      ],
+      [
+        "air-conditioner"
+      ]
+    ],
+    "エアゾール缶": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
+      ]
+    ],
+    "エアーコンディショナー": [
+      [
+        "air-conditioner"
+      ],
+      [
+        "air-conditioner"
+      ]
+    ],
+    "エレキギター": [
+      [
+        "electric-guitar"
+      ],
+      [
+        "electric-guitar"
+      ]
+    ],
+    "エレクトリックギター": [
+      [
+        "electric-guitar"
+      ],
+      [
+        "electric-guitar"
+      ]
+    ],
+    "オイルヒーター": [
+      [
+        "oil-heater"
+      ],
+      [
+        "oil-heater"
+      ]
+    ],
+    "オーディオラック": [
+      [
+        "audio-rack"
+      ],
+      [
+        "audio-rack"
+      ]
+    ],
+    "オーブンレンジ": [
+      [
+        "microwave"
+      ],
+      [
+        "microwave"
+      ]
+    ],
+    "カウチ": [
+      [
+        "sofa"
+      ],
+      [
+        "sofa"
+      ]
+    ],
+    "カセットコンロ": [
+      [
+        "cassette-stove"
+      ],
+      [
+        "cassette-stove"
+      ]
+    ],
+    "カセットボンベ": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
+      ]
+    ],
+    "カミソリ": [
+      [
+        "razor"
+      ],
+      [
+        "razor"
+      ]
+    ],
+    "カメラ": [
+      [
+        "camera"
+      ],
+      [
+        "camera"
+      ]
+    ],
+    "カラーボックス": [
+      [
+        "color-box"
+      ],
+      [
+        "color-box"
+      ]
+    ],
+    "カーテン": [
+      [
+        "curtain"
+      ],
+      [
+        "curtain"
+      ]
+    ],
+    "カーナビ": [
+      [
+        "car-navi"
+      ],
+      [
+        "car-navi"
+      ]
+    ],
+    "カーペット": [
+      [
+        "carpet",
+        "electric-carpet"
+      ],
+      [
+        "carpet",
+        "electric-carpet"
+      ]
+    ],
+    "ガスストーブ": [
+      [],
+      []
+    ],
+    "ガラス": [
+      [
+        "glass-bottle",
+        "glass",
+        "cup"
+      ],
+      [
+        "glass-bottle",
+        "glass",
+        "cup"
+      ]
+    ],
+    "ガラスびん": [
+      [
+        "glass-bottle",
+        "glass"
+      ],
+      [
+        "glass-bottle",
+        "glass"
+      ]
+    ],
+    "ガラスコップ": [
+      [
+        "glass",
+        "cup"
+      ],
+      [
+        "glass",
+        "cup"
+      ]
+    ],
+    "クリーナー": [
+      [
+        "vacuum-cleaner"
+      ],
+      [
+        "vacuum-cleaner"
+      ]
+    ],
+    "クーラー": [
+      [
+        "air-conditioner"
+      ],
+      [
+        "air-conditioner"
+      ]
+    ],
+    "クーラーボックス": [
+      [
+        "cooler-box"
+      ],
+      [
+        "cooler-box"
+      ]
+    ],
+    "グラス": [
+      [
+        "cup"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "グラスファイバー": [
+      [],
+      []
+    ],
+    "ケトル": [
+      [
+        "kettle"
+      ],
+      [
+        "kettle"
+      ]
+    ],
+    "ゲーム機": [
+      [
+        "game-console"
+      ],
+      [
+        "game-console"
+      ]
+    ],
+    "コップ": [
+      [
+        "cup"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "ゴルフクラブ": [
+      [
+        "golf-club"
+      ],
+      [
+        "golf-club"
+      ]
+    ],
+    "ゴルフボール": [
+      [
+        "golf-ball"
+      ],
+      [
+        "golf-ball"
+      ]
+    ],
+    "サッカーボール": [
+      [
+        "soccer-ball"
+      ],
+      [
+        "soccer-ball"
+      ]
+    ],
+    "サッシ": [
+      [
+        "aluminum-sash"
+      ],
+      [
+        "aluminum-sash"
+      ]
+    ],
+    "サラダ油": [
+      [
+        "cooking-oil"
+      ],
+      [
+        "cooking-oil"
+      ]
+    ],
+    "サングラス": [
+      [],
+      []
+    ],
+    "シューズ": [
+      [
+        "shoes"
+      ],
+      [
+        "shoes"
+      ]
+    ],
+    "スキー板": [
+      [
+        "ski-board"
+      ],
+      [
+        "ski-board"
+      ]
+    ],
+    "スチロール": [
+      [
+        "styrofoam"
+      ],
+      [
+        "styrofoam"
+      ]
+    ],
+    "スチールかん": [
+      [
+        "steel-can"
+      ],
+      [
+        "steel-can"
+      ]
+    ],
+    "スチール缶": [
+      [
+        "steel-can"
+      ],
+      [
+        "steel-can"
+      ]
+    ],
+    "ストーブ": [
+      [
+        "oil-heater",
+        "fan-heater",
+        "kerosene-stove"
+      ],
+      [
+        "oil-heater",
+        "fan-heater",
+        "kerosene-stove"
+      ]
+    ],
+    "ストーブ(オイルヒーター)": [
+      [
+        "oil-heater"
+      ],
+      [
+        "oil-heater"
+      ]
+    ],
+    "ストーブ(ファンヒーター)": [
+      [
+        "fan-heater"
+      ],
+      [
+        "fan-heater"
+      ]
+    ],
+    "スピーカー": [
+      [
+        "speaker"
+      ],
+      [
+        "speaker"
+      ]
+    ],
+    "スプレーかん": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
+      ]
+    ],
+    "スプレー缶": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
+      ]
+    ],
+    "スマホ": [
+      [
+        "mobile-phone"
+      ],
+      [
+        "mobile-phone"
+      ]
+    ],
+    "スマートフォン": [
+      [
+        "mobile-phone"
+      ],
+      [
+        "mobile-phone"
+      ]
+    ],
+    "スーツケース": [
+      [
+        "suitcase"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "ソファ": [
+      [
+        "sofa"
+      ],
+      [
+        "sofa"
+      ]
+    ],
+    "ソファー": [
+      [
+        "sofa"
+      ],
+      [
+        "sofa"
+      ]
+    ],
+    "タイヤ": [
+      [
+        "tire"
+      ],
+      [
+        "tire"
+      ]
+    ],
+    "タオル": [
+      [
+        "towel"
+      ],
+      [
+        "towel"
+      ]
+    ],
+    "タブレット端末": [
+      [
+        "tablet"
+      ],
+      [
+        "tablet"
+      ]
+    ],
+    "タンス": [
+      [
+        "chest"
+      ],
+      [
+        "chest"
+      ]
+    ],
+    "ダンボール": [
+      [
+        "cardboard"
+      ],
+      [
+        "cardboard"
+      ]
+    ],
+    "チャイルドシート": [
+      [
+        "child-car-seat"
+      ],
+      [
+        "child-car-seat"
+      ]
+    ],
+    "チャリ": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "ティッシュペーパー": [
+      [
+        "tissue-paper"
+      ],
+      [
+        "tissue-paper"
+      ]
+    ],
+    "テレビ": [
+      [
+        "tv"
+      ],
+      [
+        "tv"
+      ]
+    ],
+    "テレビジョン": [
+      [
+        "tv"
+      ],
+      [
+        "tv"
+      ]
+    ],
+    "テーブル": [
+      [
+        "table"
+      ],
+      [
+        "table"
+      ]
+    ],
+    "デジタル体温計": [
+      [
+        "electronic-thermometer"
+      ],
+      [
+        "electronic-thermometer"
+      ]
+    ],
+    "デジタル血圧計": [
+      [
+        "blood-pressure-monitor-electric"
+      ],
+      [
+        "blood-pressure-monitor-electric"
+      ]
+    ],
+    "デスク": [
+      [
+        "desk"
+      ],
+      [
+        "desk"
+      ]
+    ],
+    "デスクトップパソコン": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "トースター": [
+      [
+        "toaster"
+      ],
+      [
+        "toaster"
+      ]
+    ],
+    "ドライヤー": [
+      [
+        "hair-dryer"
+      ],
+      [
+        "hair-dryer"
+      ]
+    ],
+    "ドラム缶": [
+      [
+        "drum-can"
+      ],
+      [
+        "drum-can"
+      ]
+    ],
+    "ナイフ": [
+      [
+        "kitchen-knife"
+      ],
+      [
+        "kitchen-knife"
+      ]
+    ],
+    "ニカド電池": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "ニッケル水素電池": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "ヌイグルミ": [
+      [
+        "stuffed-toy"
+      ],
+      [
+        "stuffed-toy"
+      ]
+    ],
+    "ノート": [
+      [
+        "notebook"
+      ],
+      [
+        "notebook"
+      ]
+    ],
+    "ノートパソコン": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "ハロゲンヒーター": [
+      [
+        "halogen-heater"
+      ],
+      [
+        "halogen-heater"
+      ]
+    ],
+    "ハロゲン電球": [
+      [
+        "light-bulb"
+      ],
+      [
+        "light-bulb"
+      ]
+    ],
+    "ハンガー": [
+      [
+        "hanger"
+      ],
+      [
+        "hanger"
+      ]
+    ],
+    "バッグ": [
+      [
+        "bag"
+      ],
+      [
+        "bag"
+      ]
+    ],
+    "バレーボール": [
+      [
+        "volleyball"
+      ],
+      [
+        "volleyball"
+      ]
+    ],
+    "パソコン": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "ヒーター": [
+      [
+        "oil-heater",
+        "fan-heater",
+        "halogen-heater"
+      ],
+      [
+        "oil-heater",
+        "fan-heater",
+        "halogen-heater"
+      ]
+    ],
+    "ビニール袋": [
+      [
+        "plastic-bag"
+      ],
+      [
+        "plastic-bag"
+      ]
+    ],
+    "ファンヒーター": [
+      [
+        "fan-heater"
+      ],
+      [
+        "fan-heater"
+      ]
+    ],
+    "フライパン": [
+      [
+        "frying-pan"
+      ],
+      [
+        "frying-pan"
+      ]
+    ],
+    "フラッシュメモリ": [
+      [
+        "usb-memory"
+      ],
+      [
+        "usb-memory"
+      ]
+    ],
+    "プラスチック容器包装": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "プラスチック製容器": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "プランター": [
+      [
+        "planter"
+      ],
+      [
+        "planter"
+      ]
+    ],
+    "プラ容器": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "プリンタ": [
+      [
+        "printer"
+      ],
+      [
+        "printer"
+      ]
+    ],
+    "プリンター": [
+      [
+        "printer"
+      ],
+      [
+        "printer"
+      ]
+    ],
+    "プレート": [
+      [
+        "plate"
+      ],
+      [
+        "plate"
+      ]
+    ],
+    "ヘッドホン": [
+      [
+        "earphone"
+      ],
+      [
+        "earphone"
+      ]
+    ],
+    "ヘルスメーター": [
+      [
+        "bathroom-scale"
+      ],
+      [
+        "bathroom-scale"
+      ]
+    ],
+    "ヘルメット": [
+      [
+        "helmet"
+      ],
+      [
+        "helmet"
+      ]
+    ],
+    "ベッド": [
+      [
+        "mattress",
+        "bed",
+        "baby-bed"
+      ],
+      [
+        "mattress",
+        "bed",
+        "baby-bed"
+      ]
+    ],
+    "ベッドフレーム": [
+      [
+        "bed"
+      ],
+      [
+        "bed"
+      ]
+    ],
+    "ベッドマットレス": [
+      [
+        "mattress",
+        "bed"
+      ],
+      [
+        "mattress",
+        "bed"
+      ]
+    ],
+    "ベビーカー": [
+      [
+        "baby-carriage"
+      ],
+      [
+        "baby-carriage"
+      ]
+    ],
+    "ベビーベッド": [
+      [
+        "bed",
+        "baby-bed"
+      ],
+      [
+        "bed",
+        "baby-bed"
+      ]
+    ],
+    "ベルト": [
+      [
+        "belt"
+      ],
+      [
+        "belt"
+      ]
+    ],
+    "ペットボトル": [
+      [
+        "pet-bottle"
+      ],
+      [
+        "pet-bottle"
+      ]
+    ],
+    "ペット小屋": [
+      [
+        "pet-house"
+      ],
+      [
+        "pet-house"
+      ]
+    ],
+    "ペンキ": [
+      [
+        "paint"
+      ],
+      [
+        "paint"
+      ]
+    ],
+    "ホットカーペット": [
+      [
+        "carpet",
+        "electric-carpet"
+      ],
+      [
+        "carpet",
+        "electric-carpet"
+      ]
+    ],
+    "ホットプレート": [
+      [
+        "hot-plate"
+      ],
+      [
+        "hot-plate"
+      ]
+    ],
+    "ホワイトボード": [
+      [
+        "whiteboard"
+      ],
+      [
+        "whiteboard"
+      ]
+    ],
+    "ボタン型電池": [
+      [
+        "button-battery"
+      ],
+      [
+        "button-battery"
+      ]
+    ],
+    "ボタン電池": [
+      [
+        "button-battery"
+      ],
+      [
+        "button-battery"
+      ]
+    ],
+    "ポリタンク": [
+      [
+        "poly-tank"
+      ],
+      [
+        "poly-tank"
+      ]
+    ],
+    "ポリ袋": [
+      [
+        "plastic-bag"
+      ],
+      [
+        "plastic-bag"
+      ]
+    ],
+    "マスク": [
+      [
+        "mask"
+      ],
+      [
+        "mask"
+      ]
+    ],
+    "マッサージチェア": [
+      [
+        "massage-chair"
+      ],
+      [
+        "massage-chair"
+      ]
+    ],
+    "マッサージチェアー": [
+      [
+        "massage-chair"
+      ],
+      [
+        "massage-chair"
+      ]
+    ],
+    "マットレス": [
+      [
+        "mattress"
+      ],
+      [
+        "mattress"
+      ]
+    ],
+    "ミシン": [
+      [
+        "sewing-machine"
+      ],
+      [
+        "sewing-machine"
+      ]
+    ],
+    "メガネ": [
+      [
+        "glasses"
+      ],
+      [
+        "glasses"
+      ]
+    ],
+    "モップ": [
+      [
+        "mop"
+      ],
+      [
+        "mop"
+      ]
+    ],
+    "モバイルバッテリー": [
+      [
+        "mobile-battery"
+      ],
+      [
+        "mobile-battery"
+      ]
+    ],
+    "モバイル充電器": [
+      [
+        "mobile-battery"
+      ],
+      [
+        "mobile-battery"
+      ]
+    ],
+    "ライター": [
+      [
+        "lighter"
+      ],
+      [
+        "lighter"
+      ]
+    ],
+    "ラジオ": [
+      [
+        "radio"
+      ],
+      [
+        "radio"
+      ]
+    ],
+    "ラップ": [
+      [],
+      []
+    ],
+    "ラップの芯": [
+      [],
+      []
+    ],
+    "ラップトップ": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "ランドセル": [
+      [
+        "school-backpack"
+      ],
+      [
+        "school-backpack"
+      ]
+    ],
+    "リチウムイオン電池": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "リモコン": [
+      [
+        "remote-control"
+      ],
+      [
+        "remote-control"
+      ]
+    ],
+    "ワイファイルーター": [
+      [
+        "wifi-router"
+      ],
+      [
+        "wifi-router"
+      ]
+    ],
+    "ワイヤーハンガー": [
+      [
+        "hanger"
+      ],
+      [
+        "hanger"
+      ]
+    ],
+    "一斗缶": [
+      [
+        "18l-can"
+      ],
+      [
+        "18l-can"
+      ]
+    ],
+    "三輪車": [
+      [
+        "tricycle"
+      ],
+      [
+        "tricycle"
+      ]
+    ],
+    "下駄箱": [
+      [
+        "shoe-cabinet"
+      ],
+      [
+        "shoe-cabinet"
+      ]
+    ],
+    "乳母車": [
+      [
+        "baby-carriage"
+      ],
+      [
+        "baby-carriage"
+      ]
+    ],
+    "乾電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "体温計(水銀式)": [
+      [
+        "mercury-thermometer"
+      ],
+      [
+        "mercury-thermometer"
+      ]
+    ],
+    "体温計(電子式)": [
+      [
+        "electronic-thermometer"
+      ],
+      [
+        "electronic-thermometer"
+      ]
+    ],
+    "体重計": [
+      [
+        "bathroom-scale"
+      ],
+      [
+        "bathroom-scale"
+      ]
+    ],
+    "使い捨てライター": [
+      [
+        "lighter"
+      ],
+      [
+        "lighter"
+      ]
+    ],
+    "使用済みおむつ": [
+      [
+        "diaper"
+      ],
+      [
+        "diaper"
+      ]
+    ],
+    "傘": [
+      [
+        "umbrella"
+      ],
+      [
+        "umbrella"
+      ]
+    ],
+    "充電式電池": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "冷凍庫": [
+      [
+        "refrigerator"
+      ],
+      [
+        "refrigerator"
+      ]
+    ],
+    "冷蔵庫": [
+      [
+        "refrigerator"
+      ],
+      [
+        "refrigerator"
+      ]
+    ],
+    "割れたガラス": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
+      ]
+    ],
+    "加湿器": [
+      [
+        "humidifier"
+      ],
+      [
+        "humidifier"
+      ]
+    ],
+    "加熱式たばこ": [
+      [
+        "heated-tobacco"
+      ],
+      [
+        "heated-tobacco"
+      ]
+    ],
+    "加熱式タバコ": [
+      [
+        "heated-tobacco"
+      ],
+      [
+        "heated-tobacco"
+      ]
+    ],
+    "包丁": [
+      [
+        "kitchen-knife"
+      ],
+      [
+        "kitchen-knife"
+      ]
+    ],
+    "単1電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単2電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単3電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単4電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単5電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単三電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "単四電池": [
+      [
+        "dry-battery"
+      ],
+      [
+        "dry-battery"
+      ]
+    ],
+    "収納ケース": [
+      [
+        "clothes-storage-case"
+      ],
+      [
+        "clothes-storage-case"
+      ]
+    ],
+    "古着": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
+    "土": [
+      [
+        "soil"
+      ],
+      [
+        "soil"
+      ]
+    ],
+    "寝台": [
+      [
+        "bed"
+      ],
+      [
+        "bed"
+      ]
+    ],
+    "封筒": [
+      [
+        "envelope"
+      ],
+      [
+        "envelope"
+      ]
+    ],
+    "工具・工具の部品": [
+      [
+        "tool-and-parts"
+      ],
+      [
+        "tool-and-parts"
+      ]
+    ],
+    "布団": [
+      [
+        "futon"
+      ],
+      [
+        "futon"
+      ]
+    ],
+    "座椅子": [
+      [
+        "chair",
+        "floor-chair"
+      ],
+      [
+        "chair",
+        "floor-chair"
+      ]
+    ],
+    "廃材": [
+      [
+        "lumber"
+      ],
+      [
+        "lumber"
+      ]
+    ],
+    "扇風機": [
+      [
+        "electric-fan"
+      ],
+      [
+        "electric-fan"
+      ]
+    ],
+    "折込チラシ": [
+      [
+        "newspaper"
+      ],
+      [
+        "newspaper"
+      ]
+    ],
+    "掃除機": [
+      [
+        "vacuum-cleaner"
+      ],
+      [
+        "vacuum-cleaner"
+      ]
+    ],
+    "掛け布団": [
+      [
+        "futon"
+      ],
+      [
+        "futon"
+      ]
+    ],
+    "掛け時計": [
+      [
+        "clock"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "換気扇": [
+      [
+        "range-hood-fan"
+      ],
+      [
+        "range-hood-fan"
+      ]
+    ],
+    "携帯電話": [
+      [
+        "mobile-phone"
+      ],
+      [
+        "mobile-phone"
+      ]
+    ],
+    "敷布団": [
+      [
+        "futon"
+      ],
+      [
+        "futon"
+      ]
+    ],
+    "新聞紙": [
+      [
+        "newspaper"
+      ],
+      [
+        "newspaper"
+      ]
+    ],
+    "日傘": [
+      [
+        "umbrella"
+      ],
+      [
+        "umbrella"
+      ]
+    ],
+    "時計": [
+      [
+        "clock"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "書棚": [
+      [
+        "bookshelf"
+      ],
+      [
+        "bookshelf"
+      ]
+    ],
+    "木材": [
+      [
+        "lumber"
+      ],
+      [
+        "lumber"
+      ]
+    ],
+    "本": [
+      [
+        "bookshelf"
+      ],
+      [
+        "bookshelf"
+      ]
+    ],
+    "本棚": [
+      [
+        "bookshelf"
+      ],
+      [
+        "bookshelf"
+      ]
+    ],
+    "机": [
+      [
+        "desk"
+      ],
+      [
+        "desk"
+      ]
+    ],
+    "材木": [
+      [
+        "lumber"
+      ],
+      [
+        "lumber"
+      ]
+    ],
+    "板ガラス": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
+      ]
+    ],
+    "椅子": [
+      [
+        "chair",
+        "floor-chair"
+      ],
+      [
+        "chair",
+        "floor-chair"
+      ]
+    ],
+    "植木鉢": [
+      [
+        "flower-pot"
+      ],
+      [
+        "flower-pot"
+      ]
+    ],
+    "段ボール": [
+      [
+        "cardboard"
+      ],
+      [
+        "cardboard"
+      ]
+    ],
+    "段ボール箱": [
+      [
+        "cardboard"
+      ],
+      [
+        "cardboard"
+      ]
+    ],
+    "毛布": [
+      [
+        "futon",
+        "electric-blanket"
+      ],
+      [
+        "futon",
+        "electric-blanket"
+      ]
+    ],
+    "水銀体温計": [
+      [
+        "mercury-thermometer"
+      ],
+      [
+        "mercury-thermometer"
+      ]
+    ],
+    "水銀血圧計": [
+      [
+        "blood-pressure-monitor-mercury"
+      ],
+      [
+        "blood-pressure-monitor-mercury"
+      ]
+    ],
+    "油": [
+      [
+        "kerosene",
+        "cooking-oil",
+        "kerosene-stove"
+      ],
+      [
+        "kerosene",
+        "cooking-oil",
+        "kerosene-stove"
+      ]
+    ],
+    "洋服": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
+    "洗たく機": [
+      [
+        "washing-machine"
+      ],
+      [
+        "washing-machine"
+      ]
+    ],
+    "洗剤の容器": [
+      [
+        "detergent-container"
+      ],
+      [
+        "detergent-container"
+      ]
+    ],
+    "洗剤容器": [
+      [
+        "detergent-container"
+      ],
+      [
+        "detergent-container"
+      ]
+    ],
+    "洗濯機": [
+      [
+        "washing-machine"
+      ],
+      [
+        "washing-machine"
+      ]
+    ],
+    "洗面器": [
+      [
+        "washbasin"
+      ],
+      [
+        "washbasin"
+      ]
+    ],
+    "浄水器": [
+      [
+        "water-purifier"
+      ],
+      [
+        "water-purifier"
+      ]
+    ],
+    "浴槽のふた": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "液晶テレビ": [
+      [
+        "tv"
+      ],
+      [
+        "tv"
+      ]
+    ],
+    "灯油": [
+      [
+        "kerosene"
+      ],
+      [
+        "kerosene"
+      ]
+    ],
+    "炊飯器": [
+      [
+        "rice-cooker"
+      ],
+      [
+        "rice-cooker"
+      ]
+    ],
+    "無線LANルーター": [
+      [
+        "wifi-router"
+      ],
+      [
+        "wifi-router"
+      ]
+    ],
+    "牛乳パック": [
+      [
+        "milk-carton"
+      ],
+      [
+        "milk-carton"
+      ]
+    ],
+    "物干し竿": [
+      [
+        "laundry-pole"
+      ],
+      [
+        "laundry-pole"
+      ]
+    ],
+    "玩具": [
+      [
+        "toy"
+      ],
+      [
+        "toy"
+      ]
+    ],
+    "生ごみ": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
+      ]
+    ],
+    "発泡スチロール": [
+      [
+        "styrofoam"
+      ],
+      [
+        "styrofoam"
+      ]
+    ],
+    "白熱電球": [
+      [
+        "light-bulb"
+      ],
+      [
+        "light-bulb"
+      ]
+    ],
+    "皿": [
+      [
+        "plate"
+      ],
+      [
+        "plate"
+      ]
+    ],
+    "眼鏡": [
+      [
+        "glasses"
+      ],
+      [
+        "glasses"
+      ]
+    ],
+    "石": [
+      [
+        "stone"
+      ],
+      [
+        "stone"
+      ]
+    ],
+    "石油ストーブ": [
+      [
+        "kerosene-stove"
+      ],
+      [
+        "kerosene-stove"
+      ]
+    ],
+    "空きびん": [
+      [
+        "glass-bottle"
+      ],
+      [
+        "glass-bottle"
+      ]
+    ],
+    "箪笥": [
+      [
+        "chest"
+      ],
+      [
+        "chest"
+      ]
+    ],
+    "紙おむつ": [
+      [
+        "diaper"
+      ],
+      [
+        "diaper"
+      ]
+    ],
+    "紙パック": [
+      [
+        "milk-carton"
+      ],
+      [
+        "milk-carton"
+      ]
+    ],
+    "絨毯": [
+      [
+        "carpet"
+      ],
+      [
+        "carpet"
+      ]
+    ],
+    "網戸": [
+      [
+        "window-screen"
+      ],
+      [
+        "window-screen"
+      ]
+    ],
+    "置き時計": [
+      [
+        "clock"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "老眼鏡": [
+      [
+        "glasses"
+      ],
+      [
+        "glasses"
+      ]
+    ],
+    "脚立": [
+      [
+        "step-ladder"
+      ],
+      [
+        "step-ladder"
+      ]
+    ],
+    "自動車のタイヤ": [
+      [
+        "tire"
+      ],
+      [
+        "tire"
+      ]
+    ],
+    "自転車": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "自転車の処分": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "花瓶": [
+      [
+        "vase"
+      ],
+      [
+        "vase"
+      ]
+    ],
+    "茶碗": [
+      [
+        "rice-bowl"
+      ],
+      [
+        "rice-bowl"
+      ]
+    ],
+    "蛍光灯": [
+      [
+        "fluorescent-tube"
+      ],
+      [
+        "fluorescent-tube"
+      ]
+    ],
+    "蛍光管": [
+      [
+        "fluorescent-tube"
+      ],
+      [
+        "fluorescent-tube"
+      ]
+    ],
+    "血圧計(水銀式)": [
+      [
+        "blood-pressure-monitor-mercury"
+      ],
+      [
+        "blood-pressure-monitor-mercury"
+      ]
+    ],
+    "血圧計(電気式)": [
+      [
+        "blood-pressure-monitor-electric"
+      ],
+      [
+        "blood-pressure-monitor-electric"
+      ]
+    ],
+    "衣装ケース": [
+      [
+        "clothes-storage-case"
+      ],
+      [
+        "clothes-storage-case"
+      ]
+    ],
+    "衣類": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
+    "衣類乾燥機": [
+      [
+        "washing-machine",
+        "clothing"
+      ],
+      [
+        "washing-machine",
+        "clothing"
+      ]
+    ],
+    "衣類用アイロン": [
+      [
+        "clothing",
+        "iron"
+      ],
+      [
+        "clothing",
+        "iron"
+      ]
+    ],
+    "複合機": [
+      [
+        "printer"
+      ],
+      [
+        "printer"
+      ]
+    ],
+    "計算機": [
+      [
+        "calculator"
+      ],
+      [
+        "calculator"
+      ]
+    ],
+    "調理くず": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
+      ]
+    ],
+    "調理鍋": [
+      [
+        "pot"
+      ],
+      [
+        "pot"
+      ]
+    ],
+    "車のタイヤ": [
+      [
+        "tire"
+      ],
+      [
+        "tire"
+      ]
+    ],
+    "針金ハンガー": [
+      [
+        "hanger"
+      ],
+      [
+        "hanger"
+      ]
+    ],
+    "釣り竿": [
+      [
+        "fishing-rod"
+      ],
+      [
+        "fishing-rod"
+      ]
+    ],
+    "釣竿": [
+      [
+        "fishing-rod"
+      ],
+      [
+        "fishing-rod"
+      ]
+    ],
+    "鍋": [
+      [
+        "pot"
+      ],
+      [
+        "pot"
+      ]
+    ],
+    "鏡": [
+      [
+        "mirror"
+      ],
+      [
+        "mirror"
+      ]
+    ],
+    "陶磁器": [
+      [
+        "rice-bowl"
+      ],
+      [
+        "rice-bowl"
+      ]
+    ],
+    "雑誌": [
+      [
+        "magazine"
+      ],
+      [
+        "magazine"
+      ]
+    ],
+    "雨傘": [
+      [
+        "umbrella"
+      ],
+      [
+        "umbrella"
+      ]
+    ],
+    "電動シェーバー": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "電動マッサージ器": [
+      [
+        "massage-device"
+      ],
+      [
+        "massage-device"
+      ]
+    ],
+    "電動工具": [
+      [
+        "power-tool"
+      ],
+      [
+        "power-tool"
+      ]
+    ],
+    "電動自転車": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "電動自転車のバッテリー": [
+      [
+        "bicycle"
+      ],
+      [
+        "bicycle"
+      ]
+    ],
+    "電卓": [
+      [
+        "calculator"
+      ],
+      [
+        "calculator"
+      ]
+    ],
+    "電子たばこ": [
+      [
+        "heated-tobacco"
+      ],
+      [
+        "heated-tobacco"
+      ]
+    ],
+    "電子ピアノ": [
+      [
+        "electronic-piano"
+      ],
+      [
+        "electronic-piano"
+      ]
+    ],
+    "電子レンジ": [
+      [
+        "microwave"
+      ],
+      [
+        "microwave"
+      ]
+    ],
+    "電子体温計": [
+      [
+        "electronic-thermometer"
+      ],
+      [
+        "electronic-thermometer"
+      ]
+    ],
+    "電気カーペット": [
+      [
+        "carpet",
+        "electric-carpet"
+      ],
+      [
+        "carpet",
+        "electric-carpet"
+      ]
+    ],
+    "電気スタンド": [
+      [
+        "desk-lamp"
+      ],
+      [
+        "desk-lamp"
+      ]
+    ],
+    "電気ストーブ": [
+      [],
+      []
+    ],
+    "電気ポット": [
+      [
+        "electric-pot"
+      ],
+      [
+        "electric-pot"
+      ]
+    ],
+    "電気毛布": [
+      [
+        "futon",
+        "electric-blanket"
+      ],
+      [
+        "futon",
+        "electric-blanket"
+      ]
+    ],
+    "電気血圧計": [
+      [
+        "blood-pressure-monitor-electric"
+      ],
+      [
+        "blood-pressure-monitor-electric"
+      ]
+    ],
+    "電気釜": [
+      [
+        "rice-cooker"
+      ],
+      [
+        "rice-cooker"
+      ]
+    ],
+    "電池": [
+      [
+        "dry-battery",
+        "rechargeable-battery",
+        "button-battery"
+      ],
+      [
+        "dry-battery",
+        "rechargeable-battery",
+        "button-battery"
+      ]
+    ],
+    "電球": [
+      [
+        "light-bulb",
+        "led-bulb"
+      ],
+      [
+        "light-bulb",
+        "led-bulb"
+      ]
+    ],
+    "靴": [
+      [
+        "shoes"
+      ],
+      [
+        "shoes"
+      ]
+    ],
+    "風呂いす": [
+      [
+        "chair",
+        "bath-stool"
+      ],
+      [
+        "chair",
+        "bath-stool"
+      ]
+    ],
+    "風呂の蓋": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "風呂ふた": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "風呂蓋": [
+      [
+        "bathtub-lid"
+      ],
+      [
+        "bathtub-lid"
+      ]
+    ],
+    "食品ごみ": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
+      ]
+    ],
+    "食品用ラップ": [
+      [],
+      []
+    ],
+    "食器棚": [
+      [
+        "cupboard"
+      ],
+      [
+        "cupboard"
+      ]
+    ],
+    "食用油": [
+      [
+        "cooking-oil"
+      ],
+      [
+        "cooking-oil"
+      ]
+    ]
+  }
+}

@@ -23,9 +23,11 @@ test("公開状態が published で、全国地方公共団体コードが 40130
   assert.equal(p.local_government_code, "401307");
 });
 
-test("よく調べる品目のIDが、現在の表示(公開品目の先頭8件)と同じ", () => {
-  // 表示はまだ公開品目の先頭8件から作っている(マスターの値への切替は AREA-02C)。
-  // 切替までの間に、品目の並び替えやマスターの編集で両者がずれないことを確かめる。
-  const shown = items.getItemsByMunicipality(ID).slice(0, 8).map((i) => i.id);
-  assert.deepEqual(getMunicipalityProfile(ID).popular_item_ids, shown);
+test("よく調べる品目が、移行前の表示(公開品目の先頭8件)と同じ並び", () => {
+  // AREA-02C で表示をマスターの値に切り替えた。切替前に表示していた8件と同じであることを固定で確かめる。
+  assert.deepEqual(getMunicipalityProfile(ID).popular_item_ids, [
+    "bicycle", "microwave", "futon", "tv", "refrigerator", "washing-machine", "air-conditioner", "pc",
+  ]);
+  const published = new Set(items.getItemsByMunicipality(ID).map((i) => i.id));
+  assert.ok(getMunicipalityProfile(ID).popular_item_ids.every((id) => published.has(id)));
 });

@@ -5,7 +5,7 @@ import PageShell from "@/components/PageShell";
 import PlasticSortingBanner from "@/components/PlasticSortingBanner";
 import SearchBox from "@/components/SearchBox";
 import { categoryIconComponents, itemIconComponents } from "@/lib/iconMap";
-import { getItemPath, getItemsByMunicipality, getPopularItems } from "@/lib/items";
+import { getItemById, getItemPath, getItemsByMunicipality } from "@/lib/items";
 import {
   getCategoryById,
   getMunicipalitiesByPrefecture,
@@ -13,6 +13,8 @@ import {
   getMunicipalityPath,
   getPrefectures,
 } from "@/lib/municipality";
+import { getPopularItemIds } from "@/lib/municipalityProfile";
+import { getRegionLinks } from "@/lib/region";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const metadata = {
@@ -20,19 +22,20 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-// トップページに表示する「よく調べる品目」の上限。
-// 品目データが増えても一覧が肥大化しないよう先頭N件のみ表示する。
-const MAX_POPULAR_ITEMS = 8;
-
 export default function HomePage() {
   const prefectures = getPrefectures();
   const supportedMunicipalities = prefectures.flatMap((prefecture) => getMunicipalitiesByPrefecture(prefecture.id));
   const regionPrefecture = prefectures[0];
   const regionMunicipalities = regionPrefecture ? getMunicipalitiesByPrefecture(regionPrefecture.id) : [];
-  const popularItems = getPopularItems(MAX_POPULAR_ITEMS);
-  const fukuokaCityItemCount = getItemsByMunicipality("fukuoka-city").length;
-  const fukuokaCity = getMunicipalityById("fukuoka-city");
-  const plasticStartDate = fukuokaCity && getCategoryById(fukuokaCity, "plastic")?.effective_from;
+  // 「ごみの種類」「よく調べる品目」「お知らせ」は既定の地域(region.ts)の自治体のもの。
+  // 地域が見つからない場合は表示しない(他の自治体で補わない)。
+  const region = getRegionLinks();
+  const regionMunicipality = region && getMunicipalityById(region.municipalityId);
+  const popularItems = region
+    ? getPopularItemIds(region.municipalityId).flatMap((id) => getItemById(region.municipalityId, id) ?? [])
+    : [];
+  const regionItemCount = region ? getItemsByMunicipality(region.municipalityId).length : 0;
+  const plasticStartDate = regionMunicipality && getCategoryById(regionMunicipality, "plastic")?.effective_from;
 
   // サイト内検索(/search/?q=...)が実際に機能していることを確認したうえで設定する
   // WebSite + SearchAction。Googleのsitelinks検索ボックスの対象になり得る。
@@ -121,20 +124,23 @@ export default function HomePage() {
           </span>
         </p>
 
-        {plasticStartDate && (
-          <PlasticSortingBanner effectiveFrom={plasticStartDate} href="/fukuoka/fukuoka-city/#plastic-sorting"
-            checkerHref="/fukuoka/fukuoka-city/#plastic-checker"
+        {region && plasticStartDate && (
+          <PlasticSortingBanner
+            municipalityName={region.municipalityName}
+            effectiveFrom={plasticStartDate}
+            href={`${region.municipalityPath}#plastic-sorting`}
+            checkerHref={`${region.municipalityPath}#plastic-checker`}
           />
         )}
 
-        {fukuokaCity && (
+        {regionMunicipality && (
           <section className="mt-8">
             <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">ごみの種類</h2>
-            <HomeCategoryGrid municipality={fukuokaCity} />
+            <HomeCategoryGrid municipality={regionMunicipality} />
           </section>
         )}
 
-        {popularItems.length > 0 && (
+        {region && popularItems.length > 0 && (
           <section id="popular" className="mt-8 scroll-mt-16">
             <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">よく調べる品目</h2>
             <div className="mt-3">
@@ -156,8 +162,9 @@ export default function HomePage() {
               />
             </div>
             <p className="mt-3 text-sm">
-              <Link href="/fukuoka/fukuoka-city/list/" className="text-green-700 underline underline-offset-2 hover:text-green-800">
-                福岡市の品目一覧を見る（全{fukuokaCityItemCount}件）
+              <Link href={region.listPath} className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                {`${region.municipalityName}の品目一覧を見る（全`}
+                {regionItemCount}件）
               </Link>
             </p>
           </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { getRegionLinks } from "@/lib/region";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
+  // 既定の地域が見つからない場合は、品目一覧のリンクを出さない
+  const region = getRegionLinks();
+
   return (
     <PageShell>
       <div className="py-6">
@@ -22,14 +26,13 @@ export default function NotFound() {
                 {SITE_NAME} トップページ
               </Link>
             </li>
-            <li>
-              <Link
-                href="/fukuoka/fukuoka-city/list/"
-                className="text-green-700 underline underline-offset-2 hover:text-green-800"
-              >
-                福岡市の品目一覧
-              </Link>
-            </li>
+            {region && (
+              <li>
+                <Link href={region.listPath} className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                  {`${region.municipalityName}の品目一覧`}
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>

@@ -5,12 +5,14 @@ import IconBadge from "./IconBadge";
 import { useJapanToday } from "./JapanDateProvider";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { categoryIconComponents } from "@/lib/iconMap";
+import { getMunicipalityPath } from "@/lib/municipality";
 import { getActiveCategories } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 
 /** トップページ「ごみの種類」。施行日前の分類は表示しない。 */
 export default function HomeCategoryGrid({ municipality }: { municipality: Municipality }) {
   const categories = getActiveCategories(municipality, useJapanToday());
+  const municipalityPath = getMunicipalityPath(municipality);
 
   return (
     <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
@@ -20,7 +22,7 @@ export default function HomeCategoryGrid({ municipality }: { municipality: Munic
         return (
           <li key={category.id}>
             <Link
-              href={`/fukuoka/fukuoka-city/?category=${category.id}`}
+              href={`${municipalityPath}?category=${category.id}`}
               className="flex items-center gap-2.5 text-sm text-gray-700 hover:text-green-700"
             >
               {Icon ? (

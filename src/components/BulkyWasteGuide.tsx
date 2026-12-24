@@ -18,7 +18,15 @@ function ExternalLink({ href, children, className = linkClass }: { href: string;
 }
 
 /** 品目別の粗大ごみ処理手数料。公式の収集品目一覧にない品目は、金額を出さず電話での確認を案内する。 */
-function BulkyWasteFeeTable({ fee, rule }: { fee: BulkyWasteFee; rule: BulkyWasteRule }) {
+function BulkyWasteFeeTable({
+  fee,
+  rule,
+  municipalityName,
+}: {
+  fee: BulkyWasteFee;
+  rule: BulkyWasteRule;
+  municipalityName: string;
+}) {
   const rows = fee.fees ?? [];
 
   return (
@@ -41,7 +49,7 @@ function BulkyWasteFeeTable({ fee, rule }: { fee: BulkyWasteFee; rule: BulkyWast
       )}
       {fee.unlisted && (
         <p className="mt-1">
-          福岡市の収集品目一覧に載っていないため、料金は申し込みのときに確認してください。インターネット・LINEでは申し込めず、電話（
+          {`${municipalityName}の収集品目一覧に載っていないため、料金は申し込みのときに確認してください。インターネット・LINEでは申し込めず、電話（`}
           <span className="whitespace-nowrap">{rule.phone}</span>）のみの受付です。
         </p>
       )}
@@ -49,7 +57,7 @@ function BulkyWasteFeeTable({ fee, rule }: { fee: BulkyWasteFee; rule: BulkyWast
       {fee.listed_as && <p className="mt-1 text-xs text-gray-500">収集品目一覧では「{fee.listed_as}」の区分です。</p>}
       {rule.fee_list_url && (
         <p className="mt-1 text-xs text-gray-500">
-          <ExternalLink href={rule.fee_list_url}>福岡市の収集品目一覧</ExternalLink>（{rule.source_checked_at}確認）
+          <ExternalLink href={rule.fee_list_url}>{`${municipalityName}の収集品目一覧`}</ExternalLink>（{rule.source_checked_at}確認）
         </p>
       )}
     </div>
@@ -78,7 +86,7 @@ export default function BulkyWasteGuide({ rule, fee, municipalityName, condition
           指定袋に入れて口が結べない大きさのものや、重さで袋が破れるものなど、「粗大ごみ」になる場合だけ申し込みが必要です。
         </p>
       )}
-      {fee && <BulkyWasteFeeTable fee={fee} rule={rule} />}
+      {fee && <BulkyWasteFeeTable fee={fee} rule={rule} municipalityName={municipalityName} />}
       <h3 className="mt-4 text-sm font-bold text-gray-900">{municipalityName}の粗大ごみ受付に申し込む</h3>
       <div className="mt-2 flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
         {rule.apply_url && !fee?.unlisted && (

@@ -23,6 +23,7 @@ out/ がない場合、SEOテストはスキップされる(skipped に表示)�
 | `common/data.test.mjs` | 全自治体: 品目ID・別名の重複、必須項目、分別区分、粗大ごみ料金・制度変更・共通ルールの参照先、出典URL・確認日の形式、関連品目、他自治体データの混在 |
 | `common/search.test.mjs` | 全自治体: 全品目名・別名で見つかること、表記ゆれ、1文字の完全一致ルール、検索結果・候補・ページの一致、下書きが出ないこと、0件 |
 | `common/municipality-registry.test.mjs` | 全自治体: 自治体データのビルド時検証(登録表・管理情報・機能とデータの対応)、存在しない自治体IDで代替表示しないこと、管理情報がクライアントのJSに入らないこと。架空の自治体による異常系 |
+| `common/region.test.mjs` | 全自治体: 共通部品の地域(メニュー・フッター・トップ・404・検索の案内)が自治体マスターの値から作られ、架空の自治体で福岡市の値が混ざらないこと。既定の地域の検証。共通部品のソースに福岡市を直接書いていないこと |
 | `common/seo.test.mjs` | out/: sitemap とページの一致、canonical、title・description、noindex、構造化データ、AdSenseコード、ads.txt、robots.txt、リンク切れ |
 | `municipalities/fukuoka-city/search-regression.test.mjs` | 福岡市: 基準データ(`search-baseline.json`)との比較(施行日の前日・当日) |
 | `municipalities/fukuoka-city/search-cases.test.mjs` | 福岡市: 誤ヒット防止・除外条件・0件/1件/複数件の個別ケース |

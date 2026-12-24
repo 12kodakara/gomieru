@@ -15,7 +15,12 @@ import { searchItems } from "@/lib/search";
  * useSearchParams() でクライアント側から読み取り、検索処理もブラウザ側で行う。
  * 呼び出し元(page.tsx)で <Suspense> に包むこと。
  */
-export default function SearchResults() {
+interface SearchResultsProps {
+  /** 品目一覧への案内に使う地域。未指定なら案内のリンクを出さない(他の自治体で補わない)。 */
+  region?: { municipalityName: string; listPath: string };
+}
+
+export default function SearchResults({ region }: SearchResultsProps) {
   const searchParams = useSearchParams();
   const today = useJapanToday();
   const query = (searchParams.get("q") ?? "").trim();
@@ -65,13 +70,15 @@ export default function SearchResults() {
               ))}
             </ul>
             {/* 部分一致の候補だけを並べるため、探している種類が載っていない場合があることを示す。 */}
-            <p className="mt-3 text-xs text-gray-500">
-              探している種類の品目がない場合は、別の呼び方で検索するか、
-              <Link href="/fukuoka/fukuoka-city/list/" className="text-green-700 underline underline-offset-2 hover:text-green-800">
-                福岡市の品目一覧
-              </Link>
-              から探してください。
-            </p>
+            {region && (
+              <p className="mt-3 text-xs text-gray-500">
+                探している種類の品目がない場合は、別の呼び方で検索するか、
+                <Link href={region.listPath} className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                  {`${region.municipalityName}の品目一覧`}
+                </Link>
+                から探してください。
+              </p>
+            )}
           </>
         ) : (
           <div className="border-t border-gray-200 pt-5">
@@ -79,12 +86,16 @@ export default function SearchResults() {
             <p className="mt-2 text-sm text-gray-500">
               「ソファ」→「ソファー」のように、別の呼び方でも検索してみてください。
             </p>
-            <p className="mt-1 text-sm text-gray-500">最終的な分別方法は福岡市公式サイトでも確認できます。</p>
-            <p className="mt-3 text-sm">
-              <Link href="/fukuoka/fukuoka-city/list/" className="text-green-700 underline underline-offset-2 hover:text-green-800">
-                福岡市の品目一覧から探す
-              </Link>
-            </p>
+            {region && (
+              <>
+                <p className="mt-1 text-sm text-gray-500">{`最終的な分別方法は${region.municipalityName}公式サイトでも確認できます。`}</p>
+                <p className="mt-3 text-sm">
+                  <Link href={region.listPath} className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                    {`${region.municipalityName}の品目一覧から探す`}
+                  </Link>
+                </p>
+              </>
+            )}
           </div>
         )}
       </div>

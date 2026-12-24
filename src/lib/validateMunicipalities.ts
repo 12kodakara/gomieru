@@ -4,6 +4,7 @@ import { getAllItems } from "./items";
 import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type BulkyWasteFeeFile, type RuleChangeFile } from "./municipalityData";
 import { RULE_DATA } from "./municipalityRules";
 import { getMunicipalityProfiles } from "./municipalityProfile";
+import { DEFAULT_MUNICIPALITY_ID } from "./region";
 import type { Municipality, MunicipalityFeature, MunicipalityProfile, MunicipalityRules, Prefecture, WasteItem } from "./types";
 import { validateItems } from "./validateItems";
 
@@ -202,6 +203,7 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
         if (typeof value !== "string" || value.trim() === "") add(id, `公開する自治体に${label}がありません`);
       }
       if (!profile.data_sources || profile.data_sources.length === 0) add(id, "公開する自治体に出典(data_sources)がありません");
+      if (!profile.popular_item_ids || profile.popular_item_ids.length === 0) add(id, "公開する自治体によく調べる品目(popular_item_ids)がありません");
       if (m.categories.length === 0) add(id, "公開する自治体に分別区分がありません");
       if (verifiedIds.size === 0) add(id, "公開する自治体に公開できる(verified)品目がありません");
     }
@@ -225,11 +227,23 @@ export function getRegisteredDataSet(): MunicipalityDataSet {
 
 let checked = false;
 
+/** 既定の地域(region.ts)が、自治体マスターにある公開中の自治体か */
+export function validateDefaultRegion(d: MunicipalityDataSet, municipalityId: string): MunicipalityDataIssue[] {
+  if (!d.municipalities.some((m) => m.id === municipalityId)) {
+    return [{ municipalityId, message: `既定の地域 "${municipalityId}" が自治体マスターにありません` }];
+  }
+  if (d.profiles[municipalityId]?.publication_status !== "published") {
+    return [{ municipalityId, message: `既定の地域 "${municipalityId}" が公開中(published)ではありません` }];
+  }
+  return [];
+}
+
 /** ビルド時に1回だけ全データを検証し、問題があれば例外を投げてビルドを止める。 */
 export function assertValidMunicipalityData(): void {
   if (checked) return;
   const messages = [
     ...validateMunicipalityData(getRegisteredDataSet()).map((i) => i.message),
+    ...validateDefaultRegion(getRegisteredDataSet(), DEFAULT_MUNICIPALITY_ID).map((i) => i.message),
     ...validateItems(getAllItems()).map((i) => i.message),
   ];
   if (messages.length > 0) {

@@ -9,15 +9,12 @@ import { getCategoryById } from "@/lib/municipality";
 import { getActiveCategories, resolveItem } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 
-// カテゴリ未指定時の「よく調べる品目」に表示する上限。
-// verified品目が増えても一覧が肥大化しないよう先頭N件のみ表示し、
-// 全件は「品目一覧を見る」導線に誘導する。
-const MAX_POPULAR_ITEMS = 8;
-
 interface MunicipalityItemsSectionProps {
   municipality: Municipality;
   prefectureId: string;
   municipalityId: string;
+  /** カテゴリ未指定時の「よく調べる品目」(自治体の管理情報 popular_item_ids、サーバー側で取得) */
+  popularItemIds: string[];
 }
 
 /**
@@ -29,6 +26,7 @@ export default function MunicipalityItemsSection({
   municipality,
   prefectureId,
   municipalityId,
+  popularItemIds,
 }: MunicipalityItemsSectionProps) {
   const searchParams = useSearchParams();
   const today = useJapanToday();
@@ -38,7 +36,7 @@ export default function MunicipalityItemsSection({
   const selectedCategory = getActiveCategories(municipality, today).find((c) => c.id === categoryId);
   const filteredItems = selectedCategory
     ? getItemsByCategoryOn(municipality.id, selectedCategory.id, today)
-    : allItems.slice(0, MAX_POPULAR_ITEMS).map((item) => resolveItem(item, today));
+    : popularItemIds.flatMap((id) => allItems.find((item) => item.id === id) ?? []).map((item) => resolveItem(item, today));
 
   return (
     <section id="popular" className="mt-8 scroll-mt-16">

@@ -55,11 +55,6 @@ export function getPublishedItems(): WasteItem[] {
   return allItemsRaw.filter(isPublished);
 }
 
-/** トップページ・サイドナビの「よく調べる品目」表示用に、先頭N件のverified品目を返す。 */
-export function getPopularItems(limit: number): WasteItem[] {
-  return getPublishedItems().slice(0, limit);
-}
-
 /** 指定自治体のverified品目のみ。 */
 export function getItemsByMunicipality(municipalityId: string): WasteItem[] {
   return (itemsByMunicipality[municipalityId] ?? []).filter(isPublished);

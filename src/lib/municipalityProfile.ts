@@ -19,3 +19,11 @@ export function getMunicipalityProfile(municipalityId: string): MunicipalityProf
 export function hasMunicipalityFeature(municipalityId: string, feature: MunicipalityFeature): boolean {
   return profiles[municipalityId]?.features.includes(feature) ?? false;
 }
+
+/**
+ * 「よく調べる品目」の品目ID(管理情報の popular_item_ids)。設定がなければ空配列。
+ * 他の自治体の設定や品目の並び順で補わない。
+ */
+export function getPopularItemIds(municipalityId: string): string[] {
+  return profiles[municipalityId]?.popular_item_ids ?? [];
+}

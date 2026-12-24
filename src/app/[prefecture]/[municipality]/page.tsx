@@ -10,6 +10,7 @@ import PracticalGuides from "@/components/PracticalGuides";
 import SearchBox from "@/components/SearchBox";
 import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
+import { getPopularItemIds } from "@/lib/municipalityProfile";
 import { buildOpenGraph } from "@/lib/site";
 import { assertValidMunicipalityData } from "@/lib/validateMunicipalities";
 
@@ -88,7 +89,12 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
         </section>
 
         <Suspense fallback={<ItemsSectionFallback />}>
-          <MunicipalityItemsSection municipality={municipality} prefectureId={prefectureId} municipalityId={municipalityId} />
+          <MunicipalityItemsSection
+            municipality={municipality}
+            prefectureId={prefectureId}
+            municipalityId={municipalityId}
+            popularItemIds={getPopularItemIds(municipality.id)}
+          />
         </Suspense>
 
         {basicInfo && (

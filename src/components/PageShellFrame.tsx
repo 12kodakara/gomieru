@@ -1,0 +1,98 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { buildRegionNav, type NavItem, type RegionNavInput } from "@/lib/regionNav";
+
+interface NavSection {
+  heading: string;
+  items: NavItem[];
+}
+
+/** 地域が未指定なら、地域のリンクを出さない */
+function buildSections(region?: RegionNavInput): NavSection[] {
+  const regionNav = region && buildRegionNav(region);
+  return [
+    {
+      heading: "基本",
+      items: [{ label: "トップ", href: "/" }, { label: "地域から探す", href: "/#regions" }, ...(regionNav?.base ?? [])],
+    },
+    ...(regionNav ? [{ heading: "現在の地域", items: regionNav.current }] : []),
+    {
+      heading: "サイト情報",
+      items: [
+        { label: "ご利用ガイド", href: "/#guide" },
+        { label: "このサイトについて", href: "/about/" },
+      ],
+    },
+  ];
+}
+
+function NavList({ sections, onNavigate }: { sections: NavSection[]; onNavigate?: () => void }) {
+  return (
+    <>
+      {sections.map((section, index) => (
+        <div key={section.heading} className={index > 0 ? "mt-4" : undefined}>
+          <p className="text-xs font-bold text-gray-400">{section.heading}</p>
+          <ul className="mt-1.5 space-y-1">
+            {section.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  className="block py-0.5 text-sm text-gray-600 hover:text-green-700 hover:underline"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+interface PageShellFrameProps {
+  region?: RegionNavInput;
+  children: React.ReactNode;
+}
+
+/**
+ * サイト共通の「左サイドナビ＋本文」レイアウト(表示部分)。地域の値は PageShell から受け取る。
+ * PCではサイドナビを常時表示し、スマホではハンバーガーメニューに格納する。
+ */
+export default function PageShellFrame({ region, children }: PageShellFrameProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const sections = buildSections(region);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="border-b border-gray-200 py-2 md:hidden">
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          className="flex items-center gap-1.5 text-sm font-semibold text-gray-700"
+        >
+          <span aria-hidden="true">≡</span>
+          メニュー
+        </button>
+        {menuOpen && (
+          <nav aria-label="サイトメニュー" className="mt-2 border-t border-gray-100 pt-2">
+            <NavList sections={sections} onNavigate={() => setMenuOpen(false)} />
+          </nav>
+        )}
+      </div>
+
+      <div className="md:grid md:grid-cols-[170px_1fr] md:gap-8 md:py-6">
+        <aside className="hidden md:block">
+          <nav aria-label="サイトメニュー" className="sticky top-16 text-sm">
+            <NavList sections={sections} />
+          </nav>
+        </aside>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </div>
+  );
+}

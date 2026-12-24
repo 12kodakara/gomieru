@@ -11,12 +11,15 @@ import SearchBox from "@/components/SearchBox";
 import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
 import { buildOpenGraph } from "@/lib/site";
+import { assertValidMunicipalityData } from "@/lib/validateMunicipalities";
 
 interface MunicipalityPageProps {
   params: Promise<{ prefecture: string; municipality: string }>;
 }
 
 export function generateStaticParams() {
+  // ビルド時に自治体データ全体を検証する(問題があればビルドを止める)
+  assertValidMunicipalityData();
   return getMunicipalities().map((municipality) => ({
     prefecture: municipality.prefecture_id,
     municipality: municipality.id,

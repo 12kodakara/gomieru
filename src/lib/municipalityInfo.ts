@@ -1,8 +1,9 @@
+import { getMunicipalityProfile } from "./municipalityProfile";
+
 /**
  * 自治体ページの「基本情報」表に表示する参考情報。
- * municipalities.json（自治体データ）は変更せず、既存の検証済みデータ
- * （municipality-rulesのsource_url、品目notes内の確認済み電話番号）を
- * 表示用にまとめ直したもの。新しい情報を推測・追加してはいない。
+ * 値は自治体マスターの管理情報(data/municipality-profiles.json)から取り出す。
+ * 必要な項目が1つでも欠けている自治体には何も返さない(他の自治体の値で補わない)。
  */
 export interface MunicipalityBasicInfo {
   officialSiteUrl: string;
@@ -12,16 +13,16 @@ export interface MunicipalityBasicInfo {
   contactPhone: string;
 }
 
-const municipalityBasicInfo: Record<string, MunicipalityBasicInfo> = {
-  "fukuoka-city": {
-    officialSiteUrl: "https://www.city.fukuoka.lg.jp/",
-    wasteSortingSiteUrl: "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/",
-    wasteSortingSiteName: "福岡市ごみと資源の分け方・出し方情報サイト",
-    contactName: "福岡市 環境局 ごみ減量推進課",
-    contactPhone: "092-711-4039",
-  },
-};
-
 export function getMunicipalityBasicInfo(municipalityId: string): MunicipalityBasicInfo | undefined {
-  return municipalityBasicInfo[municipalityId];
+  const p = getMunicipalityProfile(municipalityId);
+  if (!p?.official_site_url || !p.waste_info_url || !p.waste_info_name || !p.contact?.name || !p.contact.phone) {
+    return undefined;
+  }
+  return {
+    officialSiteUrl: p.official_site_url,
+    wasteSortingSiteUrl: p.waste_info_url,
+    wasteSortingSiteName: p.waste_info_name,
+    contactName: p.contact.name,
+    contactPhone: p.contact.phone,
+  };
 }

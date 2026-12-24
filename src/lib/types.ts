@@ -6,6 +6,48 @@ export interface Category {
   color: CategoryColor;
   /** 施行日(日本時間 YYYY-MM-DD)。それより前は画面に出さない。未設定なら常に有効。 */
   effective_from?: string;
+  /**
+   * 出し方の種類(任意)。自治体によって、ステーションに出す区分・回収ボックスへ持ち込む区分・
+   * 事前申込みが必要な区分が混在するため(例: 北九州市の小物金属・電池類は回収ボックス)。
+   * 公式情報で確認できた場合だけ設定する。
+   */
+  collection_method?: CollectionMethod;
+}
+
+/** station: ごみステーション等で収集 / collection_box: 回収ボックス等へ持ち込み / application: 事前申込み制 / not_collected: 市で収集しない */
+export type CollectionMethod = "station" | "collection_box" | "application" | "not_collected";
+
+/** 自治体のデータ公開状態。published 以外の自治体は公開対象にしない(公開制限は後の段階で実装)。 */
+export type MunicipalityPublicationStatus = "published" | "unpublished";
+
+/**
+ * 自治体ごとに有効・無効を切り替える機能。有効にした機能は、必要なデータが
+ * そろっていることをビルド時に検証する(validateMunicipalities.ts)。
+ */
+export type MunicipalityFeature =
+  | "bulky-waste-guide"
+  | "bulky-waste-fees"
+  | "home-appliance-recycling"
+  | "small-appliance-box"
+  | "plastic-sorting"
+  | "plastic-checker"
+  | "battery-devices-guide"
+  | "rule-changes";
+
+/** 自治体データの出典。オープンデータを使う場合はライセンスを記録する。 */
+export interface MunicipalityDataSource {
+  title: string;
+  url: string;
+  kind: "official_site" | "open_data";
+  /** 例: "CC BY 4.0"。公式に確認できたものだけを書く */
+  license?: string;
+  license_url?: string;
+  checked_at?: string;
+}
+
+export interface MunicipalityContact {
+  name: string;
+  phone?: string;
 }
 
 export interface Prefecture {
@@ -20,6 +62,26 @@ export interface Municipality {
   name: string;
   name_kana: string;
   categories: Category[];
+}
+
+/**
+ * 自治体マスターの管理情報(data/municipality-profiles.json、自治体IDごと)。
+ * 画面の部品に渡す Municipality(municipalities.json)とは分け、サーバー側でだけ読み込む。
+ * クライアントのJSやページのデータに含めないため(自治体数が増えても配信量が増えない)。
+ * 公式に確認できていない値は書かない(未設定のままにする)。
+ */
+export interface MunicipalityProfile {
+  /** 全国地方公共団体コード(6桁、検査数字を含む) */
+  local_government_code?: string;
+  official_site_url?: string;
+  waste_info_url?: string;
+  waste_info_name?: string;
+  contact?: MunicipalityContact;
+  publication_status: MunicipalityPublicationStatus;
+  features: MunicipalityFeature[];
+  /** 「よく調べる品目」に出す品目ID(この自治体のverified品目) */
+  popular_item_ids?: string[];
+  data_sources?: MunicipalityDataSource[];
 }
 
 export type DataStatus = "verified" | "draft";

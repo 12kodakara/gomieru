@@ -1,0 +1,241 @@
+import prefecturesData from "@/data/prefectures.json";
+import municipalitiesData from "@/data/municipalities.json";
+import { getAllItems } from "./items";
+import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type BulkyWasteFeeFile, type RuleChangeFile } from "./municipalityData";
+import { RULE_DATA } from "./municipalityRules";
+import { getMunicipalityProfiles } from "./municipalityProfile";
+import type { Municipality, MunicipalityFeature, MunicipalityProfile, MunicipalityRules, Prefecture, WasteItem } from "./types";
+import { validateItems } from "./validateItems";
+
+/**
+ * 自治体データ全体のビルド時検証。サーバー側(ページ生成時)からだけ呼ぶこと。
+ * 自治体の重複、必須データの欠落、自治体IDとデータの不一致、他の自治体のデータの混在、
+ * 存在しない分別区分・品目への参照を検出する。問題があればビルドを失敗させる。
+ */
+
+export interface MunicipalityDataSet {
+  prefectures: Prefecture[];
+  municipalities: Municipality[];
+  profiles: Record<string, MunicipalityProfile>;
+  /** 制度変更・料金を結び付ける前の品目データ */
+  items: Record<string, WasteItem[]>;
+  ruleChanges: Record<string, RuleChangeFile>;
+  bulkyFees: Record<string, BulkyWasteFeeFile>;
+  rules: Record<string, MunicipalityRules>;
+}
+
+export interface MunicipalityDataIssue {
+  municipalityId: string;
+  message: string;
+}
+
+const KNOWN_FEATURES: MunicipalityFeature[] = [
+  "bulky-waste-guide",
+  "bulky-waste-fees",
+  "home-appliance-recycling",
+  "small-appliance-box",
+  "plastic-sorting",
+  "plastic-checker",
+  "battery-devices-guide",
+  "rule-changes",
+];
+
+/** 機能ごとに、その自治体に必要なデータがあるか */
+const FEATURE_DATA: Record<MunicipalityFeature, (d: MunicipalityDataSet, id: string) => boolean> = {
+  "bulky-waste-guide": (d, id) => !!d.rules[id]?.bulkyWaste,
+  "bulky-waste-fees": (d, id) => !!d.bulkyFees[id],
+  "home-appliance-recycling": (d, id) => !!d.rules[id]?.homeApplianceRecycling,
+  "small-appliance-box": (d, id) => !!d.rules[id]?.smallApplianceBox,
+  "plastic-sorting": (d, id) => !!d.rules[id]?.plasticSorting,
+  "plastic-checker": (d, id) => !!d.rules[id]?.plasticSorting?.checker,
+  "battery-devices-guide": (d, id) => !!d.rules[id]?.batteryDevices,
+  "rule-changes": (d, id) => !!d.ruleChanges[id],
+};
+
+const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function isHttpUrl(value: string | undefined): boolean {
+  if (!value) return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function duplicates(values: string[]): string[] {
+  const seen = new Set<string>();
+  const dup = new Set<string>();
+  for (const v of values) (seen.has(v) ? dup : seen).add(v);
+  return [...dup];
+}
+
+export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDataIssue[] {
+  const issues: MunicipalityDataIssue[] = [];
+  const add = (municipalityId: string, message: string) => issues.push({ municipalityId, message });
+
+  const municipalityIds = d.municipalities.map((m) => m.id);
+  for (const id of duplicates(municipalityIds)) add(id, `自治体ID "${id}" が重複しています`);
+  const municipalityById = new Map(d.municipalities.map((m) => [m.id, m]));
+  const prefectureIds = new Set(d.prefectures.map((p) => p.id));
+
+  // 登録表・管理情報に、自治体マスターにない自治体IDがないか
+  const registries: Array<[string, Record<string, unknown>]> = [
+    ["管理情報(municipality-profiles)", d.profiles],
+    ["品目データ", d.items],
+    ["制度変更データ", d.ruleChanges],
+    ["粗大ごみ料金データ", d.bulkyFees],
+    ["共通ルールデータ", d.rules],
+  ];
+  for (const [label, registry] of registries) {
+    for (const id of Object.keys(registry)) {
+      if (!municipalityById.has(id)) add(id, `${label}の自治体ID "${id}" が自治体マスターにありません`);
+    }
+  }
+
+  for (const m of d.municipalities) {
+    const id = m.id;
+    if (!ID_PATTERN.test(id)) add(id, "自治体IDがURLに使える形式(英小文字・数字・ハイフン)ではありません");
+    if (!prefectureIds.has(m.prefecture_id)) add(id, `都道府県ID "${m.prefecture_id}" が存在しません`);
+    for (const c of duplicates(m.categories.map((c) => c.id))) add(id, `分別区分ID "${c}" が重複しています`);
+    const categoryIds = new Set(m.categories.map((c) => c.id));
+
+    // 管理情報
+    const profile = d.profiles[id];
+    if (!profile) {
+      add(id, "管理情報(municipality-profiles)がありません");
+    } else {
+      if (profile.publication_status !== "published" && profile.publication_status !== "unpublished") {
+        add(id, `publication_status "${String(profile.publication_status)}" が不正です`);
+      }
+      if (profile.local_government_code !== undefined && !/^\d{6}$/.test(profile.local_government_code)) {
+        add(id, "全国地方公共団体コードは6桁の数字で書いてください");
+      }
+      for (const [field, value] of [
+        ["official_site_url", profile.official_site_url],
+        ["waste_info_url", profile.waste_info_url],
+      ] as const) {
+        if (value !== undefined && !isHttpUrl(value)) add(id, `${field} がURLの形式ではありません`);
+      }
+      for (const f of profile.features ?? []) {
+        if (!KNOWN_FEATURES.includes(f)) add(id, `未知の機能 "${f}" が指定されています`);
+      }
+      for (const f of duplicates(profile.features ?? [])) add(id, `機能 "${f}" が重複しています`);
+      for (const s of profile.data_sources ?? []) {
+        if (!s.title || !isHttpUrl(s.url)) add(id, "出典(data_sources)には title と URL が必要です");
+        if (s.checked_at !== undefined && !DATE_PATTERN.test(s.checked_at)) add(id, "出典の checked_at は YYYY-MM-DD で書いてください");
+      }
+    }
+
+    // 品目データ
+    const rawItems = d.items[id] ?? [];
+    const itemById = new Map(rawItems.map((i) => [i.id, i]));
+    const verifiedIds = new Set(rawItems.filter((i) => i.data_status === "verified").map((i) => i.id));
+    for (const dup of duplicates(rawItems.map((i) => i.id))) add(id, `品目ID "${dup}" が重複しています`);
+    for (const item of rawItems) {
+      if (item.municipality_id !== id) {
+        add(id, `品目 "${item.id}" の municipality_id が "${item.municipality_id}" です(登録先は ${id})`);
+      }
+      if (item.data_status === "verified" && !categoryIds.has(item.category)) {
+        add(id, `品目 "${item.id}" の分別区分 "${item.category}" は ${id} に定義されていません`);
+      }
+    }
+
+    // 制度変更・料金は同じ自治体の品目だけを参照する
+    const ruleChanges = d.ruleChanges[id];
+    if (ruleChanges) {
+      if (!DATE_PATTERN.test(ruleChanges.effective_from)) add(id, "制度変更の effective_from の形式が不正です");
+      for (const [itemId, change] of Object.entries(ruleChanges.items)) {
+        if (!itemById.has(itemId)) add(id, `制度変更データの品目 "${itemId}" が ${id} の品目にありません`);
+        const next = change.patch?.category;
+        if (next && !categoryIds.has(next)) add(id, `制度変更後の分別区分 "${next}" は ${id} に定義されていません`);
+      }
+    }
+    const bulkyFees = d.bulkyFees[id];
+    if (bulkyFees) {
+      for (const itemId of Object.keys(bulkyFees.items)) {
+        if (!itemById.has(itemId)) add(id, `粗大ごみ料金データの品目 "${itemId}" が ${id} の品目にありません`);
+      }
+    }
+    const rules = d.rules[id];
+    for (const itemId of rules?.batteryDevices?.item_ids ?? []) {
+      if (!itemById.has(itemId)) add(id, `電池の案内の品目 "${itemId}" が ${id} の品目にありません`);
+    }
+    for (const result of Object.values(rules?.plasticSorting?.checker?.results ?? {})) {
+      for (const itemId of result.item_ids ?? []) {
+        if (!itemById.has(itemId)) add(id, `判定結果の品目 "${itemId}" が ${id} の品目にありません`);
+      }
+    }
+    for (const item of rawItems) {
+      for (const ref of item.municipality_rule_refs ?? []) {
+        if (!rules?.[ref]) add(id, `品目 "${item.id}" の共通ルール "${ref}" が ${id} のルールにありません`);
+      }
+    }
+
+    // よく調べる品目
+    for (const itemId of profile?.popular_item_ids ?? []) {
+      if (!verifiedIds.has(itemId)) add(id, `よく調べる品目 "${itemId}" が ${id} の公開品目にありません`);
+    }
+    for (const dup of duplicates(profile?.popular_item_ids ?? [])) add(id, `よく調べる品目 "${dup}" が重複しています`);
+
+    // 機能の有効・無効とデータの対応
+    if (profile) {
+      for (const feature of KNOWN_FEATURES) {
+        const enabled = profile.features?.includes(feature) ?? false;
+        const hasData = FEATURE_DATA[feature](d, id);
+        if (enabled && !hasData) add(id, `機能 "${feature}" が有効ですが、必要なデータがありません`);
+        if (!enabled && hasData) add(id, `機能 "${feature}" のデータがありますが、機能が有効になっていません`);
+      }
+    }
+
+    // 公開する自治体の必須項目
+    if (profile?.publication_status === "published") {
+      const required: Array<[string, unknown]> = [
+        ["全国地方公共団体コード", profile.local_government_code],
+        ["公式サイト", profile.official_site_url],
+        ["公式ごみ分別情報URL", profile.waste_info_url],
+        ["問い合わせ先", profile.contact?.name],
+      ];
+      for (const [label, value] of required) {
+        if (typeof value !== "string" || value.trim() === "") add(id, `公開する自治体に${label}がありません`);
+      }
+      if (!profile.data_sources || profile.data_sources.length === 0) add(id, "公開する自治体に出典(data_sources)がありません");
+      if (m.categories.length === 0) add(id, "公開する自治体に分別区分がありません");
+      if (verifiedIds.size === 0) add(id, "公開する自治体に公開できる(verified)品目がありません");
+    }
+  }
+
+  return issues;
+}
+
+/** 実際に登録されている自治体データ一式 */
+export function getRegisteredDataSet(): MunicipalityDataSet {
+  return {
+    prefectures: prefecturesData as Prefecture[],
+    municipalities: municipalitiesData as Municipality[],
+    profiles: getMunicipalityProfiles(),
+    items: ITEM_DATA,
+    ruleChanges: RULE_CHANGE_DATA,
+    bulkyFees: BULKY_FEE_DATA,
+    rules: RULE_DATA,
+  };
+}
+
+let checked = false;
+
+/** ビルド時に1回だけ全データを検証し、問題があれば例外を投げてビルドを止める。 */
+export function assertValidMunicipalityData(): void {
+  if (checked) return;
+  const messages = [
+    ...validateMunicipalityData(getRegisteredDataSet()).map((i) => i.message),
+    ...validateItems(getAllItems()).map((i) => i.message),
+  ];
+  if (messages.length > 0) {
+    const shown = messages.slice(0, 30).map((m) => `  - ${m}`).join("\n");
+    const more = messages.length > 30 ? `\n  …ほか${messages.length - 30}件` : "";
+    throw new Error(`[data-validation] 自治体データに ${messages.length} 件の問題があります:\n${shown}${more}`);
+  }
+  checked = true;
+}

@@ -1,14 +1,7 @@
-import fukuokaCityItems from "@/data/items/fukuoka-city.json";
-import fukuokaCityRuleChanges from "@/data/rule-changes/fukuoka-city.json";
-import fukuokaCityBulkyFees from "@/data/bulky-waste-fees/fukuoka-city.json";
+import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type RuleChangeFile } from "./municipalityData";
 import { resolveItem } from "./ruleChange";
-import type { BulkyWasteFee, Municipality, RuleChange, WasteItem } from "./types";
+import type { BulkyWasteFee, Municipality, WasteItem } from "./types";
 import { validateItems } from "./validateItems";
-
-interface RuleChangeFile {
-  effective_from: string;
-  items: Record<string, Omit<RuleChange, "effective_from">>;
-}
 
 function attachRuleChanges(items: WasteItem[], file: RuleChangeFile): WasteItem[] {
   return items.map((item) => {
@@ -22,15 +15,19 @@ function attachBulkyFees(items: WasteItem[], fees: Record<string, BulkyWasteFee>
 }
 
 /**
- * 自治体ごとの品目データレジストリ。
- * 新しい自治体を追加する際は data/items/<municipality_id>.json を作成し、ここに登録する。
+ * 自治体ごとの品目データ。登録は municipalityData.ts で行う。
+ * 制度変更・粗大ごみ料金は、同じ自治体のデータだけを結び付ける。
  */
-const itemsByMunicipality: Record<string, WasteItem[]> = {
-  "fukuoka-city": attachBulkyFees(
-    attachRuleChanges(fukuokaCityItems as WasteItem[], fukuokaCityRuleChanges as RuleChangeFile),
-    fukuokaCityBulkyFees.items as Record<string, BulkyWasteFee>,
-  ),
-};
+const itemsByMunicipality: Record<string, WasteItem[]> = Object.fromEntries(
+  Object.entries(ITEM_DATA).map(([municipalityId, raw]) => {
+    const ruleChanges = RULE_CHANGE_DATA[municipalityId];
+    const bulkyFees = BULKY_FEE_DATA[municipalityId];
+    let list = raw;
+    if (ruleChanges) list = attachRuleChanges(list, ruleChanges);
+    if (bulkyFees) list = attachBulkyFees(list, bulkyFees.items);
+    return [municipalityId, list];
+  }),
+);
 
 const allItemsRaw: WasteItem[] = Object.values(itemsByMunicipality).flat();
 

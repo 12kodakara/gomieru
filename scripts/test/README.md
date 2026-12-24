@@ -22,11 +22,13 @@ out/ がない場合、SEOテストはスキップされる(skipped に表示)�
 | --- | --- |
 | `common/data.test.mjs` | 全自治体: 品目ID・別名の重複、必須項目、分別区分、粗大ごみ料金・制度変更・共通ルールの参照先、出典URL・確認日の形式、関連品目、他自治体データの混在 |
 | `common/search.test.mjs` | 全自治体: 全品目名・別名で見つかること、表記ゆれ、1文字の完全一致ルール、検索結果・候補・ページの一致、下書きが出ないこと、0件 |
+| `common/municipality-registry.test.mjs` | 全自治体: 自治体データのビルド時検証(登録表・管理情報・機能とデータの対応)、存在しない自治体IDで代替表示しないこと、管理情報がクライアントのJSに入らないこと。架空の自治体による異常系 |
 | `common/seo.test.mjs` | out/: sitemap とページの一致、canonical、title・description、noindex、構造化データ、AdSenseコード、ads.txt、robots.txt、リンク切れ |
 | `municipalities/fukuoka-city/search-regression.test.mjs` | 福岡市: 基準データ(`search-baseline.json`)との比較(施行日の前日・当日) |
 | `municipalities/fukuoka-city/search-cases.test.mjs` | 福岡市: 誤ヒット防止・除外条件・0件/1件/複数件の個別ケース |
 | `municipalities/fukuoka-city/rule-change.test.mjs` | 福岡市: 2027年2月1日の切替、日本時間の日付境界、判定保留品目 |
 | `municipalities/fukuoka-city/plastic-checker.test.mjs` | 福岡市: プラスチック分別判定の全経路 |
+| `municipalities/fukuoka-city/profile.test.mjs` | 福岡市: 管理情報(基本情報・団体コード・よく調べる品目)が移行前の表示内容と一致すること |
 
 共通テストは `src/data/municipalities.json` の全自治体を自動で対象にする。自治体固有のテストは `municipalities/<自治体ID>/` に置く。
 

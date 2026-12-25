@@ -1,4 +1,5 @@
 import { getMunicipalityById, getMunicipalityPath, getPrefectureById } from "./municipality";
+import { isMunicipalityPublished } from "./publication";
 import type { Municipality, Prefecture } from "./types";
 
 /**
@@ -30,8 +31,12 @@ export function buildRegionLinks(municipality: Municipality, prefecture: Prefect
   };
 }
 
-/** 自治体IDから地域のリンクを作る。自治体・都道府県が見つからなければ undefined(他の自治体で補わない)。 */
+/**
+ * 自治体IDから地域のリンクを作る。自治体・都道府県が見つからない、または公開中でなければ
+ * undefined(他の自治体で補わない)。
+ */
 export function getRegionLinks(municipalityId: string = DEFAULT_MUNICIPALITY_ID): RegionLinks | undefined {
+  if (!isMunicipalityPublished(municipalityId)) return undefined;
   const municipality = getMunicipalityById(municipalityId);
   const prefecture = municipality && getPrefectureById(municipality.prefecture_id);
   return municipality && prefecture ? buildRegionLinks(municipality, prefecture) : undefined;

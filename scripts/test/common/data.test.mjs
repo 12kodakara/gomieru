@@ -35,8 +35,8 @@ for (const m of getMunicipalities()) {
       assert.equal(bad.length, 0, listOf(bad.map((i) => `${i.id}:${i.municipality_id}`)));
     });
 
-    test("公開状態は verified / draft のどちらかで、draft には理由がある", () => {
-      const bad = raw.filter((i) => !["verified", "draft"].includes(i.data_status) || (i.data_status === "draft" && !i.draft_reason));
+    test("公開状態は verified / draft / unverified のいずれかで、verified 以外には理由がある", () => {
+      const bad = raw.filter((i) => !["verified", "draft", "unverified"].includes(i.data_status) || (i.data_status !== "verified" && !i.draft_reason));
       assert.equal(bad.length, 0, listOf(bad.map((i) => i.id)));
     });
 

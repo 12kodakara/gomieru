@@ -11,9 +11,6 @@ const linkClass = "text-green-700 underline underline-offset-2 hover:text-green-
 const summaryClass =
   "flex min-h-11 cursor-pointer items-center px-3 py-2 text-sm font-bold text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700";
 
-/** 粗大ごみの料金が載っている代表的な品目(料金は各品目ページで条件別に示す)。 */
-const BULKY_EXAMPLE_IDS = ["sofa", "bed", "mattress", "chest", "table", "bicycle"];
-
 function itemLinks(municipality: Municipality, ids: string[]) {
   return ids.flatMap((id) => {
     const item = getItemById(municipality.id, id);
@@ -49,7 +46,8 @@ export default function PracticalGuides({ municipality }: { municipality: Munici
                 指定袋に入らない大きさ・重さのものが「粗大ごみ」です。料金は品目や大きさで異なるため、品目ページで確認してから申し込んでください。
               </p>
               <div className="mt-2">
-                <ItemLinkGrid items={itemLinks(municipality, BULKY_EXAMPLE_IDS)} />
+                {/* 代表品目は自治体のルールデータ(guide_example_item_ids)から。料金は各品目ページで条件別に示す */}
+                <ItemLinkGrid items={itemLinks(municipality, bulky.guide_example_item_ids ?? [])} />
               </div>
               <div className="mt-4">
                 <BulkyWasteGuide rule={bulky} municipalityName={municipality.name} conditional={false} />

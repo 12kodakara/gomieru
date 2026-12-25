@@ -111,10 +111,11 @@ describe("ビルド時検証の異常系(架空の自治体)", () => {
     expectIssue(d, /公開できる\(verified\)品目がありません/);
   });
 
-  test("非公開の自治体は公開用の必須項目を求めない", () => {
+  test("非公開の自治体は公開用の必須項目を求めない(データは公開するときに登録する)", () => {
     const d = baseDataSet();
     const p = d.profiles["test-city"];
-    p.publication_status = "unpublished"; delete p.local_government_code; delete p.contact; p.data_sources = [];
+    p.publication_status = "unpublished"; delete p.local_government_code; delete p.contact; p.data_sources = []; p.popular_item_ids = [];
+    delete d.items["test-city"];
     assert.deepEqual(messagesOf(d), []);
   });
 

@@ -54,6 +54,14 @@ const FEATURE_DATA: Record<MunicipalityFeature, (d: MunicipalityDataSet, id: str
 };
 
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const ITEM_STATUSES = ["verified", "draft", "unverified"];
+
+function isValidDate(value: string): boolean {
+  if (!DATE_PATTERN.test(value)) return false;
+  const [y, m, day] = value.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, day));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === day;
+}
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function isHttpUrl(value: string | undefined): boolean {
@@ -93,6 +101,16 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
   for (const [label, registry] of registries) {
     for (const id of Object.keys(registry)) {
       if (!municipalityById.has(id)) add(id, `${label}の自治体ID "${id}" が自治体マスターにありません`);
+    }
+  }
+
+  // 品目・ルール・料金・制度変更の登録表はクライアントのJSにも入るため、公開中の自治体だけを登録する
+  // (未公開の自治体のデータは、公開するときに登録する)
+  for (const [label, registry] of registries.slice(1)) {
+    for (const id of Object.keys(registry)) {
+      if (municipalityById.has(id) && d.profiles[id]?.publication_status !== "published") {
+        add(id, `未公開の自治体 "${id}" の${label}が登録表にあります(公開するときに登録してください)`);
+      }
     }
   }
 
@@ -142,6 +160,19 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       if (item.data_status === "verified" && !categoryIds.has(item.category)) {
         add(id, `品目 "${item.id}" の分別区分 "${item.category}" は ${id} に定義されていません`);
       }
+      // 品目の公開状態: verified だけを公開する。それ以外は公開できない理由が必要
+      if (!ITEM_STATUSES.includes(item.data_status)) {
+        add(id, `品目 "${item.id}" の data_status "${String(item.data_status)}" が不正です(verified / draft / unverified)`);
+      } else if (item.data_status !== "verified" && !item.draft_reason?.trim()) {
+        add(id, `品目 "${item.id}" は ${item.data_status} ですが、公開できない理由(draft_reason)がありません`);
+      }
+      // 公開する品目の出典URL・確認日の形式
+      if (item.data_status === "verified") {
+        const url = item.source_url ?? item.official_url;
+        if (url !== undefined && !isHttpUrl(url)) add(id, `品目 "${item.id}" の出典URLがURLの形式ではありません`);
+        const checked = item.source_checked_at ?? item.last_checked;
+        if (checked !== undefined && !isValidDate(checked)) add(id, `品目 "${item.id}" の確認日は実在する日付を YYYY-MM-DD で書いてください`);
+      }
     }
 
     // 制度変更・料金は同じ自治体の品目だけを参照する
@@ -162,17 +193,27 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
     }
     const rules = d.rules[id];
     for (const itemId of rules?.batteryDevices?.item_ids ?? []) {
-      if (!itemById.has(itemId)) add(id, `電池の案内の品目 "${itemId}" が ${id} の品目にありません`);
+      if (!verifiedIds.has(itemId)) add(id, `電池の案内の品目 "${itemId}" が ${id} の公開品目にありません`);
     }
     for (const result of Object.values(rules?.plasticSorting?.checker?.results ?? {})) {
       for (const itemId of result.item_ids ?? []) {
-        if (!itemById.has(itemId)) add(id, `判定結果の品目 "${itemId}" が ${id} の品目にありません`);
+        if (!verifiedIds.has(itemId)) add(id, `判定結果の品目 "${itemId}" が ${id} の公開品目にありません`);
       }
     }
     for (const item of rawItems) {
       for (const ref of item.municipality_rule_refs ?? []) {
         if (!rules?.[ref]) add(id, `品目 "${item.id}" の共通ルール "${ref}" が ${id} のルールにありません`);
       }
+    }
+
+    for (const itemId of rules?.bulkyWaste?.guide_example_item_ids ?? []) {
+      if (!verifiedIds.has(itemId)) add(id, `粗大ごみガイドの代表品目 "${itemId}" が ${id} の公開品目にありません`);
+    }
+    // 収集品目一覧にない品目の料金案内には、その自治体の案内文と電話番号が必要
+    if (bulkyFees && Object.values(bulkyFees.items).some((fee) => fee.unlisted)) {
+      const note = rules?.bulkyWaste?.unlisted_fee_note;
+      if (!note?.trim()) add(id, "収集品目一覧にない品目の案内文(bulkyWaste.unlisted_fee_note)がありません");
+      else if (note.includes("{phone}") && !rules?.bulkyWaste?.phone) add(id, "unlisted_fee_note の {phone} に入れる電話番号(bulkyWaste.phone)がありません");
     }
 
     const plastic = rules?.plasticSorting;

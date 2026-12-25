@@ -4,7 +4,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ItemListByCategory from "@/components/ItemListByCategory";
 import PageShell from "@/components/PageShell";
 import { getItemsByMunicipality } from "@/lib/items";
-import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
+import { getPrefectureById } from "@/lib/municipality";
+import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
 import { buildOpenGraph } from "@/lib/site";
 
 interface ItemListPageProps {
@@ -12,7 +13,7 @@ interface ItemListPageProps {
 }
 
 export function generateStaticParams() {
-  return getMunicipalities().map((municipality) => ({
+  return getPublishedMunicipalities().map((municipality) => ({
     prefecture: municipality.prefecture_id,
     municipality: municipality.id,
   }));
@@ -20,8 +21,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ItemListPageProps): Promise<Metadata> {
   const { prefecture: prefectureId, municipality: municipalityId } = await params;
-  const municipality = getMunicipalityById(municipalityId);
-  if (!municipality || municipality.prefecture_id !== prefectureId) return {};
+  const municipality = getPublishedMunicipality(prefectureId, municipalityId);
+  if (!municipality) return {};
 
   const title = `${municipality.name}のごみ品目一覧`;
   const description = `${municipality.name}で確認済みのごみ・資源品目をカテゴリ別に一覧で探せます。`;
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: ItemListPageProps): Promise<M
 
 export default async function ItemListPage({ params }: ItemListPageProps) {
   const { prefecture: prefectureId, municipality: municipalityId } = await params;
-  const municipality = getMunicipalityById(municipalityId);
-  if (!municipality || municipality.prefecture_id !== prefectureId) notFound();
+  // 公開中の自治体だけ(未公開・存在しない自治体は 404)
+  const municipality = getPublishedMunicipality(prefectureId, municipalityId);
+  if (!municipality) notFound();
 
   const prefecture = getPrefectureById(prefectureId);
   const totalCount = getItemsByMunicipality(municipality.id).length;

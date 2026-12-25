@@ -1,4 +1,4 @@
-// 開発用スクリプト: data_status が "draft" の品目を一覧表示する。
+// 開発用スクリプト: data_status が verified 以外(draft / unverified)の品目を一覧表示する。
 // 100品目規模への拡張に備え、確認待ち品目を素早く洗い出すために使う。
 // 本番UIには一切表示しない（このスクリプトはビルドに含まれない）。
 //
@@ -25,23 +25,24 @@ const drafts = [];
 for (const file of itemFiles) {
   const items = readJson(path.join(itemsDir, file));
   for (const item of items) {
-    if (item.data_status === "draft") {
+    if (item.data_status !== "verified") {
       drafts.push(item);
     }
   }
 }
 
 if (drafts.length === 0) {
-  console.log("draft品目はありません。");
+  console.log("公開していない品目(draft / unverified)はありません。");
   process.exit(0);
 }
 
-console.log(`draft品目: ${drafts.length}件\n`);
+console.log(`公開していない品目(draft / unverified): ${drafts.length}件\n`);
 
 const rows = drafts.map((item) => ({
   自治体: municipalityNameById.get(item.municipality_id) ?? item.municipality_id,
   品目ID: item.id,
   品目名: item.name,
+  状態: item.data_status,
   "不足・未確認理由": item.draft_reason ?? "(理由未記録)",
 }));
 

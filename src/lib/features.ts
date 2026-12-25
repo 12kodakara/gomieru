@@ -1,4 +1,4 @@
-import type { BulkyWasteFee, MunicipalityFeature, MunicipalityRules, PlasticSortingRule, RuleChange, WasteItem } from "./types";
+import type { BulkyWasteFee, BulkyWasteRule, MunicipalityFeature, MunicipalityRules, PlasticSortingRule, RuleChange, WasteItem } from "./types";
 
 /**
  * 自治体固有の機能を表示するかどうかの判定(クライアント部品からも使う)。
@@ -84,4 +84,16 @@ export function getItemGuides(
 export function withoutDisabledRuleChange(set: MunicipalityFeatureSet | undefined, item: WasteItem): WasteItem {
   if (!item.rule_change || hasFeature(set, item.municipality_id, "rule-changes")) return item;
   return { ...item, rule_change: undefined };
+}
+
+/**
+ * 収集品目一覧にない品目の粗大ごみ料金の案内文(その自治体のルールデータ unlisted_fee_note)を、
+ * 電話番号の前後に分ける。未設定なら undefined(案内文を出さない。他の自治体の文面で補わない)。
+ */
+export function splitUnlistedFeeNote(rule: BulkyWasteRule): { before: string; after?: string } | undefined {
+  const note = rule.unlisted_fee_note;
+  if (!note) return undefined;
+  const at = note.indexOf("{phone}");
+  if (at < 0 || !rule.phone) return { before: note.replace("{phone}", "") };
+  return { before: note.slice(0, at), after: note.slice(at + "{phone}".length) };
 }

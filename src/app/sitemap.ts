@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getItemPath, getItemsByMunicipality } from "@/lib/items";
-import { getMunicipalities, getPrefectures } from "@/lib/municipality";
+import { getPublishedMunicipalities, getPublishedPrefectures } from "@/lib/publication";
 import { SITE_URL } from "@/lib/site";
 
 // 静的エクスポート(output: "export")では、メタデータルートも
@@ -31,7 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  for (const prefecture of getPrefectures()) {
+  // 公開中の自治体・都道府県と、公開できる(verified)品目だけ
+  for (const prefecture of getPublishedPrefectures()) {
     entries.push({
       url: `${SITE_URL}/${prefecture.id}/`,
       changeFrequency: "weekly",
@@ -39,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  for (const municipality of getMunicipalities()) {
+  for (const municipality of getPublishedMunicipalities()) {
     entries.push({
       url: `${SITE_URL}/${municipality.prefecture_id}/${municipality.id}/`,
       changeFrequency: "weekly",

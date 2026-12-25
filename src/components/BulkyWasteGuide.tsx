@@ -1,4 +1,5 @@
 import FormattedText from "./FormattedText";
+import { splitUnlistedFeeNote } from "@/lib/features";
 import type { BulkyWasteFee, BulkyWasteRule } from "@/lib/types";
 
 const linkClass = "text-green-700 underline underline-offset-2 hover:text-green-800";
@@ -28,6 +29,7 @@ function BulkyWasteFeeTable({
   municipalityName: string;
 }) {
   const rows = fee.fees ?? [];
+  const unlistedNote = splitUnlistedFeeNote(rule);
 
   return (
     <div className="mt-2 rounded-md border border-orange-300 p-3 text-sm leading-relaxed text-gray-700">
@@ -47,10 +49,15 @@ function BulkyWasteFeeTable({
           </tbody>
         </table>
       )}
-      {fee.unlisted && (
+      {fee.unlisted && unlistedNote && (
         <p className="mt-1">
-          {`${municipalityName}の収集品目一覧に載っていないため、料金は申し込みのときに確認してください。インターネット・LINEでは申し込めず、電話（`}
-          <span className="whitespace-nowrap">{rule.phone}</span>）のみの受付です。
+          {unlistedNote.before}
+          {unlistedNote.after !== undefined && (
+            <>
+              <span className="whitespace-nowrap">{rule.phone}</span>
+              {unlistedNote.after}
+            </>
+          )}
         </p>
       )}
       {fee.note && <p className="mt-1">{fee.note}</p>}

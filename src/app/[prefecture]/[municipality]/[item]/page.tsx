@@ -5,8 +5,9 @@ import ItemConclusion from "@/components/ItemConclusion";
 import PageShell from "@/components/PageShell";
 import SearchBox from "@/components/SearchBox";
 import { getItemById, getItemsByMunicipality } from "@/lib/items";
-import { getCategoryById, getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
+import { getCategoryById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityFeatureSet, hasMunicipalityFeature } from "@/lib/municipalityProfile";
+import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
 import { formatJapaneseDate, getLastDayBefore } from "@/lib/ruleChange";
 import { buildOpenGraph } from "@/lib/site";
 
@@ -15,7 +16,8 @@ interface ItemPageProps {
 }
 
 export function generateStaticParams() {
-  return getMunicipalities().flatMap((municipality) =>
+  // 公開中の自治体の、公開できる(verified)品目だけ
+  return getPublishedMunicipalities().flatMap((municipality) =>
     getItemsByMunicipality(municipality.id).map((item) => ({
       prefecture: municipality.prefecture_id,
       municipality: municipality.id,
@@ -26,8 +28,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ItemPageProps): Promise<Metadata> {
   const { prefecture: prefectureId, municipality: municipalityId, item: itemId } = await params;
-  const municipality = getMunicipalityById(municipalityId);
-  if (!municipality || municipality.prefecture_id !== prefectureId) return {};
+  const municipality = getPublishedMunicipality(prefectureId, municipalityId);
+  if (!municipality) return {};
 
   const item = getItemById(municipality.id, itemId);
   if (!item) return {};
@@ -60,8 +62,9 @@ export async function generateMetadata({ params }: ItemPageProps): Promise<Metad
 
 export default async function ItemPage({ params }: ItemPageProps) {
   const { prefecture: prefectureId, municipality: municipalityId, item: itemId } = await params;
-  const municipality = getMunicipalityById(municipalityId);
-  if (!municipality || municipality.prefecture_id !== prefectureId) notFound();
+  // 公開中の自治体だけ(未公開・存在しない自治体は 404)
+  const municipality = getPublishedMunicipality(prefectureId, municipalityId);
+  if (!municipality) notFound();
 
   const item = getItemById(municipality.id, itemId);
   if (!item) notFound();

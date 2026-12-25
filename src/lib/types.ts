@@ -84,7 +84,14 @@ export interface MunicipalityProfile {
   data_sources?: MunicipalityDataSource[];
 }
 
-export type DataStatus = "verified" | "draft";
+/**
+ * 品目の公開状態。公開(ページ生成・一覧・検索・sitemap)するのは verified だけ。
+ * - verified: 公式情報で確認済み。公開できる(出典URL・確認日などをビルド時に検証する)
+ * - draft: 確認済みの情報をもとに作成中(下書き)
+ * - unverified: 公式情報の確認が済んでいない、または公式資料の間で記載が食い違っている
+ * draft / unverified には、公開できない理由(draft_reason)を必ず書く。
+ */
+export type DataStatus = "verified" | "draft" | "unverified";
 
 /**
  * disposal_method は自治体ごとに自由記述で管理する（固定enumにはしない）。
@@ -123,6 +130,13 @@ export interface DisposalCondition {
  * キーを増やす場合は MunicipalityRuleKey も合わせて更新すること。
  */
 export interface BulkyWasteRule {
+  /** 自治体ページの粗大ごみガイドに並べる代表品目の品目ID(この自治体の公開品目) */
+  guide_example_item_ids?: string[];
+  /**
+   * 収集品目一覧にない品目(料金データの unlisted)の案内文。{phone} を電話番号に置き換えて表示する。
+   * 未設定なら案内文を出さない(他の自治体の文面で補わない)。
+   */
+  unlisted_fee_note?: string;
   steps: string[];
   /** 収集品目一覧にない品目(電話受付のみ)向けの手順 */
   phone_steps?: string[];
@@ -293,7 +307,7 @@ export interface WasteItem {
   /** 回収場所の検索など、source_url とは別に案内する公式ページ */
   related_links?: { title: string; url: string }[];
   /**
-   * data_status: "draft" の品目が、なぜverifiedにできていないかの短い理由。
+   * data_status が verified 以外(draft / unverified)の品目が、なぜ公開できないかの短い理由(必須)。
    * `npm run list:drafts` で一覧表示するために使う。verified品目では通常不要。
    */
   draft_reason?: string;

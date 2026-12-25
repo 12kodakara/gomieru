@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageShell from "@/components/PageShell";
-import { getMunicipalitiesByPrefecture, getPrefectureById, getPrefectures } from "@/lib/municipality";
+import { getPublishedMunicipalitiesByPrefecture, getPublishedPrefecture, getPublishedPrefectures } from "@/lib/publication";
 import { buildOpenGraph } from "@/lib/site";
 
 interface PrefecturePageProps {
@@ -11,12 +11,13 @@ interface PrefecturePageProps {
 }
 
 export function generateStaticParams() {
-  return getPrefectures().map((prefecture) => ({ prefecture: prefecture.id }));
+  // 公開中の自治体がある都道府県だけ
+  return getPublishedPrefectures().map((prefecture) => ({ prefecture: prefecture.id }));
 }
 
 export async function generateMetadata({ params }: PrefecturePageProps): Promise<Metadata> {
   const { prefecture: prefectureId } = await params;
-  const prefecture = getPrefectureById(prefectureId);
+  const prefecture = getPublishedPrefecture(prefectureId);
   if (!prefecture) return {};
 
   const title = `${prefecture.name}のごみ・リサイクル情報`;
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: PrefecturePageProps): Promise
 
 export default async function PrefecturePage({ params }: PrefecturePageProps) {
   const { prefecture: prefectureId } = await params;
-  const prefecture = getPrefectureById(prefectureId);
+  const prefecture = getPublishedPrefecture(prefectureId);
   if (!prefecture) notFound();
 
-  const municipalities = getMunicipalitiesByPrefecture(prefecture.id);
+  const municipalities = getPublishedMunicipalitiesByPrefecture(prefecture.id);
 
   return (
     <PageShell>

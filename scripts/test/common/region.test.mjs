@@ -72,3 +72,10 @@ test("共通部品のソースに、福岡市の名前・URLを直接書いて�
   const bad = files.filter((f) => /福岡|fukuoka/.test(readFileSync(path.join(ROOT, f), "utf8")));
   assert.equal(bad.length, 0, listOf(bad));
 });
+
+test("粗大ごみの案内部品に、福岡市の代表品目IDや受付方法の文面を直接書いていない", () => {
+  const bad = ["src/components/PracticalGuides.tsx", "src/components/BulkyWasteGuide.tsx"].filter((f) =>
+    /インターネット・LINEでは申し込めず|\["sofa"/.test(readFileSync(path.join(ROOT, f), "utf8")),
+  );
+  assert.equal(bad.length, 0, listOf(bad));
+});

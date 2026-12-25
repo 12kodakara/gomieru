@@ -6,14 +6,9 @@ import PlasticSortingBanner from "@/components/PlasticSortingBanner";
 import SearchBox from "@/components/SearchBox";
 import { categoryIconComponents, itemIconComponents } from "@/lib/iconMap";
 import { getItemById, getItemPath, getItemsByMunicipality } from "@/lib/items";
-import {
-  getCategoryById,
-  getMunicipalitiesByPrefecture,
-  getMunicipalityById,
-  getMunicipalityPath,
-  getPrefectures,
-} from "@/lib/municipality";
+import { getCategoryById, getMunicipalityById, getMunicipalityPath } from "@/lib/municipality";
 import { getPopularItemIds, hasMunicipalityFeature } from "@/lib/municipalityProfile";
+import { getPublishedMunicipalitiesByPrefecture, getPublishedPrefectures } from "@/lib/publication";
 import { getRegionLinks } from "@/lib/region";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -23,10 +18,11 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  const prefectures = getPrefectures();
-  const supportedMunicipalities = prefectures.flatMap((prefecture) => getMunicipalitiesByPrefecture(prefecture.id));
+  // 地域の選択と「対応しています」の案内には、公開中の自治体だけを出す
+  const prefectures = getPublishedPrefectures();
+  const supportedMunicipalities = prefectures.flatMap((prefecture) => getPublishedMunicipalitiesByPrefecture(prefecture.id));
   const regionPrefecture = prefectures[0];
-  const regionMunicipalities = regionPrefecture ? getMunicipalitiesByPrefecture(regionPrefecture.id) : [];
+  const regionMunicipalities = regionPrefecture ? getPublishedMunicipalitiesByPrefecture(regionPrefecture.id) : [];
   // 「ごみの種類」「よく調べる品目」「お知らせ」は既定の地域(region.ts)の自治体のもの。
   // 地域が見つからない場合は表示しない(他の自治体で補わない)。
   const region = getRegionLinks();

@@ -66,7 +66,8 @@ test("施行日がない自治体では、プラスチック分別の案内・�
 test("プラスチック分別の案内文がない自治体はビルド時検証で検出する", () => {
   const d = getRegisteredDataSet();
   const [id] = Object.keys(d.rules).filter((k) => d.rules[k].plasticSorting);
-  const { notice_after, ...rest } = d.rules[id].plasticSorting;
+  const rest = { ...d.rules[id].plasticSorting };
+  delete rest.notice_after;
   const broken = { ...d, rules: { ...d.rules, [id]: { ...d.rules[id], plasticSorting: rest } } };
   assert.ok(validateMunicipalityData(broken).some((i) => /案内文\(notice_before \/ notice_after\)がありません/.test(i.message)));
 });

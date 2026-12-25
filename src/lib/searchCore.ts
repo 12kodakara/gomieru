@@ -34,6 +34,8 @@ export interface SearchIndex {
   /** 検索語(正規化済み)ごとに、結果から除く品目ID(この自治体だけの誤ヒット対策) */
   exclusions: Record<string, string[]>;
   items: SearchIndexItem[];
+  /** 品目の詳細データ(/search-detail/)の版。検索結果1件のときに読み込むURLに付ける */
+  detail_version?: string;
 }
 
 export interface IndexSearchResult {
@@ -79,7 +81,10 @@ function isExcluded(index: SearchIndex, itemId: string, normalizedQuery: string)
 }
 
 /** today(日本時間の日付)時点の分類と出し方 */
-function resolveEntry(item: SearchIndexItem, today: string): { category: string; disposal_method?: string } {
+export function resolveIndexEntry(
+  item: Pick<SearchIndexItem, "category" | "disposal_method" | "change">,
+  today: string,
+): { category: string; disposal_method?: string } {
   const change = item.change;
   if (!change || !isInEffect(change.effective_from, today)) return { category: item.category, disposal_method: item.disposal_method };
   return {
@@ -90,7 +95,7 @@ function resolveEntry(item: SearchIndexItem, today: string): { category: string;
 
 /** 索引の品目を today 時点の分別で表示用の結果にする */
 export function toIndexResult(index: SearchIndex, item: SearchIndexItem, today: string): IndexSearchResult {
-  const resolved = resolveEntry(item, today);
+  const resolved = resolveIndexEntry(item, today);
   return {
     id: item.id,
     name: item.name,
@@ -132,6 +137,16 @@ export function suggestFromIndex(index: SearchIndex, rawQuery: string, today: st
     .map(({ item }) => toIndexResult(index, item, today));
 }
 
+/** 制度変更の patch のうち、分類と出し方だけを取り出す(どちらも変わらなければ undefined) */
+export function toIndexChange(item: WasteItem): SearchIndexItem["change"] {
+  const patch = item.rule_change?.patch;
+  if (!item.rule_change?.effective_from || !patch || !("category" in patch || "disposal_method" in patch)) return undefined;
+  const change: NonNullable<SearchIndexItem["change"]> = { effective_from: item.rule_change.effective_from };
+  if (patch.category !== undefined) change.category = patch.category;
+  if ("disposal_method" in patch) change.disposal_method = patch.disposal_method;
+  return change;
+}
+
 /**
  * 1つの自治体の検索索引を作る(ビルド時)。items には公開できる品目だけを渡すこと。
  * 除外条件は、この自治体のものだけを渡す(検索語は正規化して持つ)。
@@ -149,12 +164,8 @@ export function createSearchIndex(
     items: items.map((item) => {
       const entry: SearchIndexItem = { id: item.id, name: item.name, aliases: item.aliases, category: item.category };
       if (item.disposal_method !== undefined) entry.disposal_method = item.disposal_method;
-      const patch = item.rule_change?.patch;
-      if (item.rule_change?.effective_from && patch && ("category" in patch || "disposal_method" in patch)) {
-        entry.change = { effective_from: item.rule_change.effective_from };
-        if (patch.category !== undefined) entry.change.category = patch.category;
-        if ("disposal_method" in patch) entry.change.disposal_method = patch.disposal_method;
-      }
+      const change = toIndexChange(item);
+      if (change) entry.change = change;
       return entry;
     }),
   };

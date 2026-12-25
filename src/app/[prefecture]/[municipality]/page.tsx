@@ -9,9 +9,13 @@ import PlasticSortingSection from "@/components/PlasticSortingSection";
 import PracticalGuides from "@/components/PracticalGuides";
 import SearchBox from "@/components/SearchBox";
 import { getPrefectureById } from "@/lib/municipality";
+import { getItemsByMunicipality } from "@/lib/items";
+import { getChangedItemLinks, getItemLinksByIds, getItemSummaries } from "@/lib/itemViewData";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
 import { getMunicipalityFeatureSet, getPopularItemIds } from "@/lib/municipalityProfile";
+import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
+import { getSearchIndexVersion } from "@/lib/search";
 import { buildOpenGraph } from "@/lib/site";
 import { assertValidMunicipalityData } from "@/lib/validateMunicipalities";
 
@@ -61,6 +65,10 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
 
   const prefecture = getPrefectureById(prefectureId);
   const basicInfo = getMunicipalityBasicInfo(municipality.id);
+  // 判定結果に出す品目へのリンク(判定の設定にある品目IDの分だけ)
+  const checkerItemIds = Object.values(getMunicipalityRules(municipality.id)?.plasticSorting?.checker?.results ?? {}).flatMap(
+    (result) => result.item_ids ?? [],
+  );
 
   return (
     <PageShell>
@@ -81,7 +89,14 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
           <SearchBox placeholder={`${municipality.name}のごみ品目を検索`} />
         </div>
 
-        <PlasticSortingSection municipality={municipality} featureSet={getMunicipalityFeatureSet(municipality.id)} />
+        <PlasticSortingSection
+          municipality={municipality}
+          featureSet={getMunicipalityFeatureSet(municipality.id)}
+          changedItems={getChangedItemLinks(municipality)}
+          checkerItemLinks={Object.fromEntries(
+            [...new Set(checkerItemIds)].flatMap((id) => getItemLinksByIds(municipality, [id]).map((link) => [id, link])),
+          )}
+        />
 
         <PracticalGuides municipality={municipality} />
 
@@ -95,7 +110,9 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
             municipality={municipality}
             prefectureId={prefectureId}
             municipalityId={municipalityId}
-            popularItemIds={getPopularItemIds(municipality.id)}
+            popularItems={getItemSummaries(municipality, getPopularItemIds(municipality.id))}
+            itemCount={getItemsByMunicipality(municipality.id).length}
+            searchIndexVersion={getSearchIndexVersion(municipality.id)}
           />
         </Suspense>
 

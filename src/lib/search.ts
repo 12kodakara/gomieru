@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { getItemById, getItemsByMunicipality } from "./items";
+import { getItemDetailVersion } from "./itemViewData";
 import { getMunicipalityFeatureSet } from "./municipalityProfile";
 import { getPublishedMunicipalities, isMunicipalityPublished } from "./publication";
 import { resolveItem } from "./ruleChange";
@@ -49,7 +50,7 @@ export function buildSearchIndex(municipalityId: string): SearchIndex | undefine
   const featureSet = getMunicipalityFeatureSet(municipalityId);
   if (!featureSet) return undefined;
   const { features } = featureSet;
-  return createSearchIndex(
+  const index = createSearchIndex(
     {
       id: municipality.id,
       prefecture_id: municipality.prefecture_id,
@@ -61,6 +62,9 @@ export function buildSearchIndex(municipalityId: string): SearchIndex | undefine
     getItemsByMunicipality(municipalityId),
     SEARCH_EXCLUSION_DATA[municipalityId]?.exclusions ?? [],
   );
+  const detailVersion = getItemDetailVersion(municipalityId);
+  if (detailVersion) index.detail_version = detailVersion;
+  return index;
 }
 
 const indexJsonCache = new Map<string, string | undefined>();

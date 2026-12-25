@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ItemListByCategory from "@/components/ItemListByCategory";
 import PageShell from "@/components/PageShell";
-import { getItemsByMunicipality } from "@/lib/items";
+import { getItemSummaries } from "@/lib/itemViewData";
 import { getPrefectureById } from "@/lib/municipality";
 import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
 import { buildOpenGraph } from "@/lib/site";
@@ -42,7 +42,8 @@ export default async function ItemListPage({ params }: ItemListPageProps) {
   if (!municipality) notFound();
 
   const prefecture = getPrefectureById(prefectureId);
-  const totalCount = getItemsByMunicipality(municipality.id).length;
+  const items = getItemSummaries(municipality);
+  const totalCount = items.length;
 
   return (
     <PageShell>
@@ -59,7 +60,7 @@ export default async function ItemListPage({ params }: ItemListPageProps) {
         <p className="mt-2 text-sm text-gray-600">確認できている品目は全{totalCount}件です。カテゴリごとにまとめています。</p>
         <p className="mt-1 text-xs text-gray-400">品目名を選ぶと、捨て方と注意点を確認できます。</p>
 
-        <ItemListByCategory municipality={municipality} />
+        <ItemListByCategory municipality={municipality} items={items} />
       </div>
     </PageShell>
   );

@@ -9,6 +9,7 @@ import SearchBox from "./SearchBox";
 import { useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import type SearchResultDetailComponent from "./SearchResultDetail";
 import { searchIndex } from "@/lib/searchCore";
+import { loadItemDetail, type ItemDetail } from "@/lib/itemDetailClient";
 import { useSearchIndex } from "@/lib/searchIndexClient";
 
 /**
@@ -24,7 +25,12 @@ interface SearchResultsProps {
 }
 
 type DetailModule = { default: typeof SearchResultDetailComponent };
-type DetailState = { status: "loading" } | { status: "ready"; Detail: ComponentType<Parameters<typeof SearchResultDetailComponent>[0]> } | { status: "error" };
+type DetailState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "ready"; Detail: ComponentType<Parameters<typeof SearchResultDetailComponent>[0]>; detail: ItemDetail }
+  | { status: "error" };
+type LoadedDetail = { key: string; Detail?: DetailModule["default"]; detail?: ItemDetail };
 
 let detailModule: Promise<DetailModule> | null = null;
 function loadDetailModule(): Promise<DetailModule> {
@@ -35,25 +41,32 @@ function loadDetailModule(): Promise<DetailModule> {
   return detailModule;
 }
 
-/** 検索結果が1件のときの本文を、必要になったときに読み込む */
-function useResultDetail(needed: boolean): DetailState {
-  const [state, setState] = useState<DetailState>({ status: "loading" });
+/**
+ * 検索結果が1件のときの本文を、必要になったときに読み込む(表示部品と、その1品目分の詳細データだけ)。
+ * 結果は品目と組にして持ち、品目が変わったら読み込み直すまで loading を返す(前の品目を表示しない)。
+ */
+function useResultDetail(municipalityId: string | undefined, itemId: string | undefined, version: string | undefined, retryKey: number): DetailState {
+  const key = municipalityId && itemId ? `${municipalityId}/${itemId}?${version ?? ""}#${retryKey}` : undefined;
+  const [loaded, setLoaded] = useState<LoadedDetail | null>(null);
   useEffect(() => {
-    if (!needed) return;
+    if (!key || !municipalityId || !itemId) return;
     let active = true;
-    loadDetailModule().then(
-      (mod) => {
-        if (active) setState({ status: "ready", Detail: mod.default });
+    Promise.all([loadDetailModule(), loadItemDetail(municipalityId, itemId, version)]).then(
+      ([mod, detail]) => {
+        if (active) setLoaded({ key, Detail: mod.default, detail });
       },
       () => {
-        if (active) setState({ status: "error" });
+        if (active) setLoaded({ key });
       },
     );
     return () => {
       active = false;
     };
-  }, [needed]);
-  return state;
+  }, [key, municipalityId, itemId, version]);
+  if (!key) return { status: "idle" };
+  if (!loaded || loaded.key !== key) return { status: "loading" };
+  if (loaded.Detail && loaded.detail) return { status: "ready", Detail: loaded.Detail, detail: loaded.detail };
+  return { status: "error" };
 }
 
 function LoadingStatus() {
@@ -80,7 +93,8 @@ export default function SearchResults({ region }: SearchResultsProps) {
   const index = indexState.status === "ready" ? indexState.index : undefined;
   const results = useMemo(() => (index && query ? searchIndex(index, query, today) : []), [index, query, today]);
   const singleResult = results.length === 1 ? results[0] : undefined;
-  const detail = useResultDetail(singleResult !== undefined);
+  const [detailRetryCount, setDetailRetryCount] = useState(0);
+  const detail = useResultDetail(index?.municipality.id, singleResult?.id, index?.detail_version, detailRetryCount);
   const regionForResults = region && index && region.municipalityId === index.municipality.id ? region : undefined;
 
   let body: React.ReactNode;
@@ -129,13 +143,26 @@ export default function SearchResults({ region }: SearchResultsProps) {
         <div className="mt-4">
           {detail.status === "ready" ? (
             <detail.Detail
-              itemId={singleResult.id}
+              detail={detail.detail}
               municipality={index.municipality}
               featureSet={{ municipalityId: index.municipality.id, features: index.municipality.features }}
             />
-          ) : detail.status === "loading" ? (
+          ) : detail.status === "error" ? (
+            <div role="alert">
+              <p className="text-sm font-semibold text-gray-700">品目の詳しい内容を読み込めませんでした</p>
+              <p className="mt-2 text-sm">
+                <button
+                  type="button"
+                  onClick={() => setDetailRetryCount((n) => n + 1)}
+                  className="text-green-700 underline underline-offset-2 hover:text-green-800"
+                >
+                  もう一度読み込む
+                </button>
+              </p>
+            </div>
+          ) : (
             <LoadingStatus />
-          ) : null}
+          )}
         </div>
         <p className="mt-4 text-sm">
           <Link href={singleResult.href} className="text-green-700 underline underline-offset-2 hover:text-green-800">

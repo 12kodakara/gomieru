@@ -6,7 +6,8 @@ import FormattedText from "./FormattedText";
 import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { categoryColorClasses } from "@/lib/categoryColor";
-import { getItemCheckedAt, getItemPath, getItemSourceTitle, getItemSourceUrl, getRelatedItems } from "@/lib/items";
+import { getItemCheckedAt, getItemSourceTitle, getItemSourceUrl } from "@/lib/itemHelpers";
+import type { RelatedItemLinks } from "@/lib/itemViews";
 import { getItemGuides, withoutDisabledRuleChange, type MunicipalityFeatureSet } from "@/lib/features";
 import { getCategoryById } from "@/lib/municipalityHelpers";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
@@ -15,12 +16,12 @@ import type { Municipality, WasteItem } from "@/lib/types";
 
 interface ItemConclusionProps {
   item: WasteItem;
-  municipality: Municipality;
+  /** 関連する品目(ビルド時に itemViewData.ts の getRelatedItemLinks で作る) */
+  related: RelatedItemLinks;
+  municipality: Pick<Municipality, "id" | "prefecture_id" | "name" | "categories">;
   /** 機能の設定。自治体IDが一致しない・未指定なら、自治体固有の案内は出さない */
   featureSet?: MunicipalityFeatureSet;
 }
-
-const MAX_RELATED_ITEMS = 4;
 
 // 結論文字が長い場合でもスマホ幅ではみ出さないよう調整する。
 function getConclusionTextSizeClass(text: string): string {
@@ -35,9 +36,10 @@ function getConclusionTextSizeClass(text: string): string {
  * 補足情報として小さな表にまとめ、役割を分けて重複表示を避ける。
  * そのあとに出し方・注意点・捨てる以外の方法・公式情報・関連する品目を続ける。
  */
-export default function ItemConclusion({ item: rawItem, municipality, featureSet }: ItemConclusionProps) {
+export default function ItemConclusion({ item: rawItem, related, municipality, featureSet }: ItemConclusionProps) {
   const today = useJapanToday();
-  const item = resolveItem(withoutDisabledRuleChange(featureSet, rawItem), today);
+  const baseItem = withoutDisabledRuleChange(featureSet, rawItem);
+  const item = resolveItem(baseItem, today);
   const category = getCategoryById(municipality, item.category);
   const guides = getItemGuides(featureSet, municipality.id, getMunicipalityRules(municipality.id), item);
   const change = guides.ruleChange;
@@ -52,7 +54,8 @@ export default function ItemConclusion({ item: rawItem, municipality, featureSet
   const sourceUrl = getItemSourceUrl(item);
   const checkedAt = getItemCheckedAt(item);
   const conclusionText = item.disposal_method ?? category?.name ?? "分類情報準備中";
-  const relatedItems = getRelatedItems(item, MAX_RELATED_ITEMS);
+  // 施行日以降は変更後の分類で選んだ候補を使う(ビルド時に両方を用意してある)
+  const relatedItems = item !== baseItem && related.changed ? related.changed : related.current;
 
   return (
     <div>
@@ -209,9 +212,7 @@ export default function ItemConclusion({ item: rawItem, municipality, featureSet
           <div>
             <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">関連する品目</h2>
             <div className="mt-2">
-              <ItemLinkGrid
-                items={relatedItems.map((related) => ({ name: related.name, href: getItemPath(related, municipality) }))}
-              />
+              <ItemLinkGrid items={relatedItems} />
             </div>
           </div>
         )}

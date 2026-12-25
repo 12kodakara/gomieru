@@ -3,18 +3,22 @@
 import ItemLinkGrid from "./ItemLinkGrid";
 import { useJapanToday } from "./JapanDateProvider";
 import { categoryColorClasses } from "@/lib/categoryColor";
-import { getItemPath, getItemsByCategoryOn } from "@/lib/items";
+import { getItemPath } from "@/lib/itemHelpers";
+import { summariesInCategoryOn, type ItemSummary } from "@/lib/itemViews";
 import { getActiveCategories } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 
-/** 品目一覧ページのカテゴリ別リスト。閲覧日時点の分別でまとめる。 */
-export default function ItemListByCategory({ municipality }: { municipality: Municipality }) {
+/**
+ * 品目一覧ページのカテゴリ別リスト。閲覧日時点の分別でまとめる。
+ * items はビルド時に作った一覧用の品目情報(itemViewData.ts の getItemSummaries)。
+ */
+export default function ItemListByCategory({ municipality, items: allItems }: { municipality: Municipality; items: ItemSummary[] }) {
   const today = useJapanToday();
 
   return (
     <div className="mt-6 space-y-8">
       {getActiveCategories(municipality, today).map((category) => {
-        const items = getItemsByCategoryOn(municipality.id, category.id, today);
+        const items = summariesInCategoryOn(allItems, category.id, today);
         if (items.length === 0) return null;
         const colors = categoryColorClasses[category.color];
 

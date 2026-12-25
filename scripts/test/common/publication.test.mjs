@@ -167,7 +167,7 @@ test("生成されたページは、公開中の自治体と公開できる品�
   const bad = [];
   const published = new Map(pub.getPublishedMunicipalities().map((m) => [m.id, m]));
   const publishedPrefectures = new Set(pub.getPublishedPrefectures().map((p) => p.id));
-  const reserved = new Set(["_next", "_not-found", "404", "about", "contact", "privacy", "search", "search-index"]);
+  const reserved = new Set(["_next", "_not-found", "404", "about", "contact", "privacy", "search", "search-index", "search-detail"]);
   for (const e of readdirSync(OUT, { withFileTypes: true })) {
     if (!e.isDirectory() || reserved.has(e.name) || e.name.startsWith("__next")) continue;
     if (!publishedPrefectures.has(e.name)) { bad.push(`${e.name}/: 公開中の自治体がない都道府県`); continue; }

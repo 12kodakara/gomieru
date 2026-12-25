@@ -5,7 +5,7 @@ import FormattedText from "./FormattedText";
 import ItemLinkGrid from "./ItemLinkGrid";
 import { useJapanToday } from "./JapanDateProvider";
 import SearchBox from "./SearchBox";
-import { getItemById, getItemPath } from "@/lib/items";
+import type { ItemLink } from "@/lib/itemViews";
 import { walkChecker } from "@/lib/plasticChecker";
 import { formatJapaneseDate, getLastDayBefore, isInEffect } from "@/lib/ruleChange";
 import type { Municipality, PlasticSortingRule } from "@/lib/types";
@@ -34,15 +34,17 @@ function useIsInteractive(): boolean {
 
 interface PlasticCheckerProps {
   rule: PlasticSortingRule;
-  municipality: Municipality;
+  municipality: Pick<Municipality, "name">;
   effectiveFrom: string;
+  /** 判定結果に出す品目へのリンク(品目ID → リンク。サーバー側で公開品目だけを用意する) */
+  itemLinks: Record<string, ItemLink>;
 }
 
 /**
  * 「プラスチック」に出せるかを、公式の対象条件に沿って1問ずつ確認する。
  * 回答の変更・やり直しができ、判断できない場合は分別を確定せず品目検索や問い合わせ先へ案内する。
  */
-export default function PlasticChecker({ rule, municipality, effectiveFrom }: PlasticCheckerProps) {
+export default function PlasticChecker({ rule, municipality, effectiveFrom, itemLinks }: PlasticCheckerProps) {
   const today = useJapanToday();
   const interactive = useIsInteractive();
   const [answers, setAnswers] = useState<number[]>([]);
@@ -63,10 +65,7 @@ export default function PlasticChecker({ rule, municipality, effectiveFrom }: Pl
     answeredOnce.current = true;
     setAnswers(next);
   };
-  const resultItems = (result?.item_ids ?? []).flatMap((id) => {
-    const item = getItemById(municipality.id, id);
-    return item ? [{ name: item.name, href: getItemPath(item, municipality) }] : [];
-  });
+  const resultItems = (result?.item_ids ?? []).flatMap((id) => (itemLinks[id] ? [itemLinks[id]] : []));
 
   return (
     <section id="plastic-checker" aria-labelledby="plastic-checker-title" className="scroll-mt-16">

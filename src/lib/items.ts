@@ -1,6 +1,6 @@
 import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type RuleChangeFile } from "./municipalityData";
 import { resolveItem } from "./ruleChange";
-import type { BulkyWasteFee, Municipality, WasteItem } from "./types";
+import type { BulkyWasteFee, WasteItem } from "./types";
 
 function attachRuleChanges(items: WasteItem[], file: RuleChangeFile): WasteItem[] {
   return items.map((item) => {
@@ -177,18 +177,4 @@ export function getItemById(municipalityId: string, itemId: string): WasteItem |
   return getItemsByMunicipality(municipalityId).find((item) => item.id === itemId);
 }
 
-export function getItemPath(item: WasteItem, municipality: Municipality): string {
-  return `/${municipality.prefecture_id}/${municipality.id}/${item.id}/`;
-}
-
-export function getItemSourceUrl(item: WasteItem): string | undefined {
-  return item.source_url ?? item.official_url;
-}
-
-export function getItemCheckedAt(item: WasteItem): string | undefined {
-  return item.source_checked_at ?? item.last_checked;
-}
-
-export function getItemSourceTitle(item: WasteItem, municipality: Municipality): string {
-  return item.source_title ?? `${municipality.name}公式サイト`;
-}
+export { getItemCheckedAt, getItemPath, getItemSourceTitle, getItemSourceUrl } from "./itemHelpers";

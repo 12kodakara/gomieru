@@ -7,6 +7,7 @@ import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { getItemCheckedAt, getItemPath, getItemSourceTitle, getItemSourceUrl, getRelatedItems } from "@/lib/items";
+import { getItemGuides, withoutDisabledRuleChange, type MunicipalityFeatureSet } from "@/lib/features";
 import { getCategoryById } from "@/lib/municipality";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { formatJapaneseDate, getLastDayBefore, isInEffect, resolveItem } from "@/lib/ruleChange";
@@ -15,6 +16,8 @@ import type { Municipality, WasteItem } from "@/lib/types";
 interface ItemConclusionProps {
   item: WasteItem;
   municipality: Municipality;
+  /** 機能の設定。自治体IDが一致しない・未指定なら、自治体固有の案内は出さない */
+  featureSet?: MunicipalityFeatureSet;
 }
 
 const MAX_RELATED_ITEMS = 4;
@@ -32,11 +35,12 @@ function getConclusionTextSizeClass(text: string): string {
  * 補足情報として小さな表にまとめ、役割を分けて重複表示を避ける。
  * そのあとに出し方・注意点・捨てる以外の方法・公式情報・関連する品目を続ける。
  */
-export default function ItemConclusion({ item: rawItem, municipality }: ItemConclusionProps) {
+export default function ItemConclusion({ item: rawItem, municipality, featureSet }: ItemConclusionProps) {
   const today = useJapanToday();
-  const item = resolveItem(rawItem, today);
+  const item = resolveItem(withoutDisabledRuleChange(featureSet, rawItem), today);
   const category = getCategoryById(municipality, item.category);
-  const change = item.rule_change;
+  const guides = getItemGuides(featureSet, municipality.id, getMunicipalityRules(municipality.id), item);
+  const change = guides.ruleChange;
   // 分別が変わる品目だけ、結論がいつ時点のものかを明記する。
   const periodLabel =
     change?.kind !== "changed"
@@ -48,8 +52,6 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
   const sourceUrl = getItemSourceUrl(item);
   const checkedAt = getItemCheckedAt(item);
   const conclusionText = item.disposal_method ?? category?.name ?? "分類情報準備中";
-  const municipalityRules = getMunicipalityRules(municipality.id);
-  const ruleRefs = item.municipality_rule_refs ?? [];
   const relatedItems = getRelatedItems(item, MAX_RELATED_ITEMS);
 
   return (
@@ -76,7 +78,7 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
         )}
       </div>
 
-      {change && <RuleChangeNotice change={change} rule={municipalityRules?.plasticSorting} />}
+      {change && <RuleChangeNotice change={change} rule={guides.plasticSorting} />}
 
       <table className="mt-3 w-full border-collapse text-sm">
         <tbody>
@@ -110,40 +112,40 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
           )}
         </div>
 
-        {municipalityRules?.bulkyWaste && (item.bulky_fee || ruleRefs.includes("bulkyWaste")) && (
+        {guides.bulkyWaste && (
           <BulkyWasteGuide
-            rule={municipalityRules.bulkyWaste}
-            fee={item.bulky_fee}
+            rule={guides.bulkyWaste}
+            fee={guides.bulkyFee}
             municipalityName={municipality.name}
             conditional={item.category !== "sodai"}
           />
         )}
 
-        {ruleRefs.includes("homeApplianceRecycling") && municipalityRules?.homeApplianceRecycling && (
+        {guides.homeApplianceRecycling && (
           <div>
             <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">
               {municipality.name}の家電リサイクル法対象品の処分方法
             </h2>
             <FormattedText
-              text={municipalityRules.homeApplianceRecycling.description}
+              text={guides.homeApplianceRecycling.description}
               className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700"
             />
-            {municipalityRules.homeApplianceRecycling.notes && (
+            {guides.homeApplianceRecycling.notes && (
               <FormattedText
-                text={municipalityRules.homeApplianceRecycling.notes}
+                text={guides.homeApplianceRecycling.notes}
                 className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700"
               />
             )}
           </div>
         )}
 
-        {ruleRefs.includes("smallApplianceBox") && municipalityRules?.smallApplianceBox && (
+        {guides.smallApplianceBox && (
           <div>
             <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">
               {municipality.name}の小型家電回収ボックスについて
             </h2>
             <FormattedText
-              text={municipalityRules.smallApplianceBox.description}
+              text={guides.smallApplianceBox.description}
               className="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-700"
             />
           </div>
@@ -156,8 +158,8 @@ export default function ItemConclusion({ item: rawItem, municipality }: ItemConc
           </div>
         )}
 
-        {change?.kind === "changed" && municipalityRules?.plasticSorting && (
-          <PlasticSortingGuide rule={municipalityRules.plasticSorting} effectiveFrom={change.effective_from} />
+        {guides.plasticSortingGuide && change && guides.plasticSorting && (
+          <PlasticSortingGuide rule={guides.plasticSorting} effectiveFrom={change.effective_from} />
         )}
 
         {item.alternatives && (

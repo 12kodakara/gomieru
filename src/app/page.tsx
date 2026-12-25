@@ -13,7 +13,7 @@ import {
   getMunicipalityPath,
   getPrefectures,
 } from "@/lib/municipality";
-import { getPopularItemIds } from "@/lib/municipalityProfile";
+import { getPopularItemIds, hasMunicipalityFeature } from "@/lib/municipalityProfile";
 import { getRegionLinks } from "@/lib/region";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -35,7 +35,11 @@ export default function HomePage() {
     ? getPopularItemIds(region.municipalityId).flatMap((id) => getItemById(region.municipalityId, id) ?? [])
     : [];
   const regionItemCount = region ? getItemsByMunicipality(region.municipalityId).length : 0;
-  const plasticStartDate = regionMunicipality && getCategoryById(regionMunicipality, "plastic")?.effective_from;
+  // プラスチック分別のお知らせは、機能(plastic-sorting)が有効な自治体だけ
+  const plasticStartDate =
+    regionMunicipality && hasMunicipalityFeature(regionMunicipality.id, "plastic-sorting")
+      ? getCategoryById(regionMunicipality, "plastic")?.effective_from
+      : undefined;
 
   // サイト内検索(/search/?q=...)が実際に機能していることを確認したうえで設定する
   // WebSite + SearchAction。Googleのsitelinks検索ボックスの対象になり得る。

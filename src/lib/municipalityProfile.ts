@@ -1,4 +1,5 @@
 import profilesData from "@/data/municipality-profiles.json";
+import type { MunicipalityFeatureSet } from "./features";
 import type { MunicipalityFeature, MunicipalityProfile } from "./types";
 
 /**
@@ -26,4 +27,13 @@ export function hasMunicipalityFeature(municipalityId: string, feature: Municipa
  */
 export function getPopularItemIds(municipalityId: string): string[] {
   return profiles[municipalityId]?.popular_item_ids ?? [];
+}
+
+/**
+ * 機能の設定(自治体IDつき)。クライアント部品にはこれだけを渡す。
+ * 管理情報のない自治体には undefined(すべての機能が無効になる)。
+ */
+export function getMunicipalityFeatureSet(municipalityId: string): MunicipalityFeatureSet | undefined {
+  const p = profiles[municipalityId];
+  return p ? { municipalityId, features: p.features } : undefined;
 }

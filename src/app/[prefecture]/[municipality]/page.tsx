@@ -10,7 +10,7 @@ import PracticalGuides from "@/components/PracticalGuides";
 import SearchBox from "@/components/SearchBox";
 import { getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
-import { getPopularItemIds } from "@/lib/municipalityProfile";
+import { getMunicipalityFeatureSet, getPopularItemIds } from "@/lib/municipalityProfile";
 import { buildOpenGraph } from "@/lib/site";
 import { assertValidMunicipalityData } from "@/lib/validateMunicipalities";
 
@@ -79,7 +79,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
           <SearchBox placeholder={`${municipality.name}のごみ品目を検索`} />
         </div>
 
-        <PlasticSortingSection municipality={municipality} />
+        <PlasticSortingSection municipality={municipality} featureSet={getMunicipalityFeatureSet(municipality.id)} />
 
         <PracticalGuides municipality={municipality} />
 

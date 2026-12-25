@@ -167,6 +167,9 @@ export interface SmallApplianceBoxRule {
 
 /** 「プラスチック」の共通の出し方と公式情報(2027年2月1日開始)。 */
 export interface PlasticSortingRule {
+  /** 自治体ページの制度変更の案内文(施行日前・施行日以降)。自治体ごとの文面をデータに持つ */
+  notice_before: string;
+  notice_after: string;
   steps: string[];
   notes: string;
   source_title: string;

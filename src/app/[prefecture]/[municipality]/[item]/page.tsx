@@ -6,6 +6,7 @@ import PageShell from "@/components/PageShell";
 import SearchBox from "@/components/SearchBox";
 import { getItemById, getItemsByMunicipality } from "@/lib/items";
 import { getCategoryById, getMunicipalities, getMunicipalityById, getPrefectureById } from "@/lib/municipality";
+import { getMunicipalityFeatureSet, hasMunicipalityFeature } from "@/lib/municipalityProfile";
 import { formatJapaneseDate, getLastDayBefore } from "@/lib/ruleChange";
 import { buildOpenGraph } from "@/lib/site";
 
@@ -38,7 +39,9 @@ export async function generateMetadata({ params }: ItemPageProps): Promise<Metad
   const title = `${item.name}の捨て方（${municipality.name}）`;
   // 分別が変わる品目は新旧を日付つきで併記する。descriptionはビルド時に固定されるため、
   // 施行日をまたいでも再ビルドなしで誤りにならない文章にしておく。
-  const change = item.rule_change?.kind === "changed" ? item.rule_change : undefined;
+  // 制度変更の機能(rule-changes)が有効な自治体だけ
+  const change =
+    item.rule_change?.kind === "changed" && hasMunicipalityFeature(municipality.id, "rule-changes") ? item.rule_change : undefined;
   const description =
     (change &&
       `${municipality.name}の${item.name}の分別は${formatJapaneseDate(change.effective_from)}から変わります。${formatJapaneseDate(getLastDayBefore(change.effective_from))}まで：${change.before}。${formatJapaneseDate(change.effective_from)}から：${change.after}。条件や出し方を公式情報をもとにまとめています。`) ??
@@ -82,7 +85,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
         </h1>
 
         <div className="mt-5">
-          <ItemConclusion item={item} municipality={municipality} />
+          <ItemConclusion item={item} municipality={municipality} featureSet={getMunicipalityFeatureSet(municipality.id)} />
         </div>
 
         <section className="mt-6">

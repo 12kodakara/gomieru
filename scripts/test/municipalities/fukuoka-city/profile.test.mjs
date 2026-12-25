@@ -31,3 +31,15 @@ test("よく調べる品目が、移行前の表示(公開品目の先頭8件)�
   const published = new Set(items.getItemsByMunicipality(ID).map((i) => i.id));
   assert.ok(getMunicipalityProfile(ID).popular_item_ids.every((id) => published.has(id)));
 });
+
+test("自治体ページの機能(制度変更の案内・判定・実用ガイド)がすべて有効で、案内文が移行前と同じ", async () => {
+  const { getMunicipalityGuides } = await import("@/lib/features");
+  const { getMunicipalityFeatureSet } = await import("@/lib/municipalityProfile");
+  const { getMunicipalityRules, getMunicipalityById } = await import("../../helpers.mjs");
+  const m = getMunicipalityById(ID);
+  const g = getMunicipalityGuides(getMunicipalityFeatureSet(ID), ID, getMunicipalityRules(ID), m.categories.find((c) => c.id === "plastic")?.effective_from);
+  assert.ok(g.plasticSorting && g.plasticChecker && g.bulkyWaste && g.batteryDevices);
+  assert.equal(g.plasticEffectiveFrom, "2027-02-01");
+  assert.equal(g.plasticSorting.notice_before, "それまでは、これまでどおりの分別で出してください。");
+  assert.equal(g.plasticSorting.notice_after, "プラスチックだけでできた一辺50cm未満のものは「プラスチック」として出します。");
+});

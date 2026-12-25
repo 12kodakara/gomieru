@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import ItemConclusion from "./ItemConclusion";
+import type { MunicipalityFeatureSet } from "@/lib/features";
 import ItemRow from "./ItemRow";
 import { useJapanToday } from "./JapanDateProvider";
 import SearchBox from "./SearchBox";
@@ -18,9 +19,11 @@ import { searchItems } from "@/lib/search";
 interface SearchResultsProps {
   /** 品目一覧への案内に使う地域。未指定なら案内のリンクを出さない(他の自治体で補わない)。 */
   region?: { municipalityName: string; listPath: string };
+  /** 検索結果が1件のときの自治体固有の案内に使う機能の設定(既定の地域の自治体の分だけ) */
+  featureSet?: MunicipalityFeatureSet;
 }
 
-export default function SearchResults({ region }: SearchResultsProps) {
+export default function SearchResults({ region, featureSet }: SearchResultsProps) {
   const searchParams = useSearchParams();
   const today = useJapanToday();
   const query = (searchParams.get("q") ?? "").trim();
@@ -43,7 +46,7 @@ export default function SearchResults({ region }: SearchResultsProps) {
             <p className="text-sm text-gray-500">{singleMunicipality.name}</p>
             <h2 className="mt-0.5 text-lg font-bold text-gray-900">{singleResult.item.name}</h2>
             <div className="mt-4">
-              <ItemConclusion item={singleResult.item} municipality={singleMunicipality} />
+              <ItemConclusion item={singleResult.item} municipality={singleMunicipality} featureSet={featureSet} />
             </div>
             <p className="mt-4 text-sm">
               <Link href={singleResult.href} className="text-green-700 underline underline-offset-2 hover:text-green-800">

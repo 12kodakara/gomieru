@@ -175,6 +175,11 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       }
     }
 
+    const plastic = rules?.plasticSorting;
+    if (plastic && (!plastic.notice_before?.trim() || !plastic.notice_after?.trim())) {
+      add(id, "プラスチック分別の案内文(notice_before / notice_after)がありません");
+    }
+
     // よく調べる品目
     for (const itemId of profile?.popular_item_ids ?? []) {
       if (!verifiedIds.has(itemId)) add(id, `よく調べる品目 "${itemId}" が ${id} の公開品目にありません`);

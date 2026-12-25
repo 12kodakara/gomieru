@@ -1,7 +1,9 @@
 import BulkyWasteGuide from "./BulkyWasteGuide";
 import FormattedText from "./FormattedText";
 import ItemLinkGrid from "./ItemLinkGrid";
+import { getMunicipalityGuides } from "@/lib/features";
 import { getItemById, getItemPath } from "@/lib/items";
+import { getMunicipalityFeatureSet } from "@/lib/municipalityProfile";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import type { Municipality } from "@/lib/types";
 
@@ -24,9 +26,15 @@ function itemLinks(municipality: Municipality, ids: string[]) {
  * 判断の分かれ目と次の行動、品目ページへの導線だけをまとめる。初期状態は折りたたむ。
  */
 export default function PracticalGuides({ municipality }: { municipality: Municipality }) {
-  const rules = getMunicipalityRules(municipality.id);
-  const bulky = rules?.bulkyWaste;
-  const battery = rules?.batteryDevices;
+  // 機能の設定(bulky-waste-guide / battery-devices-guide)が有効で、データがあるものだけ表示する
+  const guides = getMunicipalityGuides(
+    getMunicipalityFeatureSet(municipality.id),
+    municipality.id,
+    getMunicipalityRules(municipality.id),
+    undefined,
+  );
+  const bulky = guides.bulkyWaste;
+  const battery = guides.batteryDevices;
   if (!bulky && !battery) return null;
 
   return (

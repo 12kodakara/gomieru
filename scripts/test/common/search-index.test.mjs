@@ -4,9 +4,10 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { OUT, hasBuild, getMunicipalities, items, search, listOf } from "../helpers.mjs";
+import { ROOT, OUT, hasBuild, getMunicipalities, items, search, listOf } from "../helpers.mjs";
 
 const core = await import("@/lib/searchCore");
+const searchLayout = await import("@/components/searchLayout");
 const client = await import("@/lib/searchIndexClient");
 const pub = await import("@/lib/publication");
 const { validateMunicipalityData, getRegisteredDataSet } = await import("@/lib/validateMunicipalities");
@@ -227,5 +228,20 @@ describe("ビルド成果物の索引と公開範囲", { skip: hasBuild ? false 
       }
     }
     assert.equal(bad.length, 0, listOf(bad));
+  });
+});
+
+describe("検索ページの表示ずれ対策(PERF-04)", () => {
+  const { SEARCH_PAGE_MIN_HEIGHT } = searchLayout;
+  test("読み込み中の表示と結果の表示が、同じ最小の高さ(画面の高さ基準)を使う", () => {
+    assert.match(SEARCH_PAGE_MIN_HEIGHT, /min-h-\[calc\(100svh-[\d.]+rem\)\]/);
+    for (const f of ["src/app/search/page.tsx", "src/components/SearchResults.tsx"]) {
+      const src = readFileSync(path.join(ROOT, f), "utf8");
+      assert.ok(src.includes("className={SEARCH_PAGE_MIN_HEIGHT}"), f);
+    }
+  });
+  test("ビルド後: 検索ページのHTML(読み込み中の表示)に最小の高さがある", { skip: hasBuild ? false : "out/ がありません" }, () => {
+    const html = readFileSync(path.join(OUT, "search", "index.html"), "utf8");
+    assert.ok(html.includes(`class="${SEARCH_PAGE_MIN_HEIGHT}"`));
   });
 });

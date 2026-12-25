@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ComponentType } from "react";
 import ItemRow from "./ItemRow";
 import { useJapanToday } from "./JapanDateProvider";
 import SearchBox from "./SearchBox";
+import { SEARCH_PAGE_MIN_HEIGHT } from "./searchLayout";
 import { useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import type SearchResultDetailComponent from "./SearchResultDetail";
 import { searchIndex } from "@/lib/searchCore";
@@ -224,7 +225,8 @@ export default function SearchResults({ region }: SearchResultsProps) {
   }
 
   return (
-    <div className="py-6">
+    // 最小の高さは読み込み中の表示(page.tsx の SearchFallback)と共通(searchLayout.ts)
+    <div className={SEARCH_PAGE_MIN_HEIGHT}>
       <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">検索結果</h1>
       <div className="mt-5">
         <SearchBox defaultValue={query} target={target} />

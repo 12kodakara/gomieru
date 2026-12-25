@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageShell from "@/components/PageShell";
 import SearchResults from "@/components/SearchResults";
+import { SEARCH_PAGE_MIN_HEIGHT } from "@/components/searchLayout";
 import { getRegionLinks } from "@/lib/region";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 function SearchFallback() {
   return (
-    <div className="py-6">
+    <div className={SEARCH_PAGE_MIN_HEIGHT}>
       <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">検索結果</h1>
       <p role="status" className="mt-6 text-sm text-gray-500">
         検索結果を読み込んでいます…

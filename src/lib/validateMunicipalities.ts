@@ -5,6 +5,8 @@ import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type BulkyWasteFeeFile, ty
 import { RULE_DATA } from "./municipalityRules";
 import { getMunicipalityProfiles } from "./municipalityProfile";
 import { DEFAULT_MUNICIPALITY_ID } from "./region";
+import { normalizeQuery } from "./searchCore";
+import { SEARCH_EXCLUSION_DATA, type SearchExclusionFile } from "./searchExclusions";
 import type { Municipality, MunicipalityFeature, MunicipalityProfile, MunicipalityRules, Prefecture, WasteItem } from "./types";
 import { validateItems } from "./validateItems";
 
@@ -23,6 +25,8 @@ export interface MunicipalityDataSet {
   ruleChanges: Record<string, RuleChangeFile>;
   bulkyFees: Record<string, BulkyWasteFeeFile>;
   rules: Record<string, MunicipalityRules>;
+  /** 検索の除外条件(ない自治体は登録しない) */
+  searchExclusions?: Record<string, SearchExclusionFile>;
 }
 
 export interface MunicipalityDataIssue {
@@ -97,6 +101,7 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
     ["制度変更データ", d.ruleChanges],
     ["粗大ごみ料金データ", d.bulkyFees],
     ["共通ルールデータ", d.rules],
+    ["検索の除外条件", d.searchExclusions ?? {}],
   ];
   for (const [label, registry] of registries) {
     for (const id of Object.keys(registry)) {
@@ -206,6 +211,20 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       }
     }
 
+    // 検索の除外条件: 自治体IDの一致、その自治体の品目だけを参照、検索語の重複なし
+    const exclusions = d.searchExclusions?.[id];
+    if (exclusions) {
+      if (exclusions.municipality_id !== id) add(id, `検索の除外条件の municipality_id が "${exclusions.municipality_id}" です(登録先は ${id})`);
+      const queries = exclusions.exclusions.map((e) => normalizeQuery(e.query));
+      if (queries.some((q) => !q)) add(id, "検索の除外条件に空の検索語があります");
+      for (const dup of duplicates(queries)) add(id, `検索の除外条件の検索語 "${dup}" が重複しています`);
+      for (const e of exclusions.exclusions) {
+        for (const itemId of e.exclude_item_ids) {
+          if (!itemById.has(itemId)) add(id, `検索の除外条件(「${e.query}」)の品目 "${itemId}" が ${id} の品目データにありません`);
+        }
+      }
+    }
+
     for (const itemId of rules?.bulkyWaste?.guide_example_item_ids ?? []) {
       if (!verifiedIds.has(itemId)) add(id, `粗大ごみガイドの代表品目 "${itemId}" が ${id} の公開品目にありません`);
     }
@@ -268,6 +287,7 @@ export function getRegisteredDataSet(): MunicipalityDataSet {
     ruleChanges: RULE_CHANGE_DATA,
     bulkyFees: BULKY_FEE_DATA,
     rules: RULE_DATA,
+    searchExclusions: SEARCH_EXCLUSION_DATA,
   };
 }
 

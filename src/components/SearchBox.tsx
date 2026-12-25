@@ -2,61 +2,44 @@
 
 import { useRouter } from "next/navigation";
 import { useJapanToday } from "./JapanDateProvider";
+import { useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
-import { getSuggestionIndex, isSearchDisambiguationExcluded, normalizeQuery, type SearchSuggestion } from "@/lib/search";
-
-// 品目データは小規模(100件程度)なため、モジュール読み込み時に一度だけ生成して使い回す。
-// レンダー中にrefへ書き込むと react-hooks/refs に抵触するため、ここでキャッシュする。
-// 制度変更の施行日をまたぐと内容が変わるため、日付が変わったときだけ作り直す。
-let cachedSuggestionIndex: { today: string; suggestions: SearchSuggestion[] } | null = null;
-function loadSuggestionIndex(today: string): SearchSuggestion[] {
-  if (cachedSuggestionIndex?.today !== today) {
-    cachedSuggestionIndex = { today, suggestions: getSuggestionIndex(today) };
-  }
-  return cachedSuggestionIndex.suggestions;
-}
+import { suggestFromIndex, type IndexSearchResult } from "@/lib/searchCore";
+import { useSearchIndex } from "@/lib/searchIndexClient";
 
 interface SearchBoxProps {
   placeholder?: string;
   defaultValue?: string;
+  /** 検索する自治体。未指定なら既定の地域(layout.tsx の SearchIndexProvider) */
+  target?: SearchIndexTarget;
 }
 
 const MAX_SUGGESTIONS = 8;
 
-export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps) {
+/** 検索結果ページのURL。既定の地域なら自治体を付けない(既存のURLのまま) */
+export function buildSearchUrl(query: string, municipalityId: string | undefined, defaultMunicipalityId: string | undefined): string {
+  const m = municipalityId && municipalityId !== defaultMunicipalityId ? `&m=${encodeURIComponent(municipalityId)}` : "";
+  return `/search?q=${encodeURIComponent(query)}${m}`;
+}
+
+export default function SearchBox({ placeholder, defaultValue, target: targetProp }: SearchBoxProps) {
   const [value, setValue] = useState(defaultValue ?? "");
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  // 検索候補の索引は、検索欄を使い始めたときに初めて読み込む(ページを開いただけでは取得しない)
+  const [wantsSuggestions, setWantsSuggestions] = useState(false);
   const listboxId = useId();
   const router = useRouter();
   const today = useJapanToday();
+  const defaultTarget = useDefaultSearchTarget();
+  const target = targetProp ?? defaultTarget;
+  const isOtherMunicipality = target !== undefined && target.municipalityId !== defaultTarget?.municipalityId;
+  const indexState = useSearchIndex(wantsSuggestions ? target?.municipalityId : undefined, target?.version);
 
-  const suggestions = useMemo(() => {
-    const query = normalizeQuery(value);
-    if (!query) return [];
-
-    // スコアが低いほど優先表示: 0=name完全一致 1=name前方一致 2=nameに含む
-    // 3=aliasに一致 のみ。いずれにも一致しない候補は除外する。
-    const matches: { suggestion: SearchSuggestion; score: number }[] = [];
-    for (const suggestion of loadSuggestionIndex(today)) {
-      if (isSearchDisambiguationExcluded(suggestion.id, query)) continue;
-      const name = normalizeQuery(suggestion.name);
-      if (name === query) {
-        matches.push({ suggestion, score: 0 });
-      } else if (name.startsWith(query)) {
-        matches.push({ suggestion, score: 1 });
-      } else if (name.includes(query)) {
-        matches.push({ suggestion, score: 2 });
-      } else if (suggestion.aliases.some((alias) => normalizeQuery(alias).includes(query))) {
-        matches.push({ suggestion, score: 3 });
-      }
-    }
-
-    return matches
-      .sort((a, b) => a.score - b.score)
-      .map(({ suggestion }) => suggestion)
-      .slice(0, MAX_SUGGESTIONS);
-  }, [value, today]);
+  const suggestions: IndexSearchResult[] = useMemo(
+    () => (indexState.status === "ready" ? suggestFromIndex(indexState.index, value, today, MAX_SUGGESTIONS) : []),
+    [indexState, value, today],
+  );
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,10 +51,10 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
     const query = value.trim();
     if (!query) return;
     setIsOpen(false);
-    router.push(`/search?q=${encodeURIComponent(query)}`);
+    router.push(buildSearchUrl(query, target?.municipalityId, defaultTarget?.municipalityId));
   }
 
-  function handleSelect(suggestion: SearchSuggestion) {
+  function handleSelect(suggestion: IndexSearchResult) {
     setIsOpen(false);
     setActiveIndex(-1);
     router.push(suggestion.href);
@@ -97,6 +80,8 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
   return (
     // action・name は JavaScript の初期化前に送信された場合の受け皿(初期化後は handleSubmit が処理する)。
     <form action="/search/" onSubmit={handleSubmit} className="relative w-full" role="search">
+      {/* 既定の地域以外を検索するときは、JavaScript の初期化前に送信されても自治体が引き継がれるようにする */}
+      {isOtherMunicipality && <input type="hidden" name="m" value={target.municipalityId} />}
       <div className="flex w-full flex-col gap-2 sm:flex-row">
         <div className="relative w-full">
           <svg
@@ -115,9 +100,13 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
             onChange={(event) => {
               setValue(event.target.value);
               setIsOpen(true);
+              setWantsSuggestions(true);
               setActiveIndex(-1);
             }}
-            onFocus={() => setIsOpen(true)}
+            onFocus={() => {
+              setIsOpen(true);
+              setWantsSuggestions(true);
+            }}
             onBlur={() => {
               // クリック・タップの選択を先に処理させるため、少し遅らせて閉じる。
               setTimeout(() => setIsOpen(false), 150);
@@ -168,11 +157,11 @@ export default function SearchBox({ placeholder, defaultValue }: SearchBoxProps)
               >
                 <span className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-gray-900">{suggestion.name}</span>
-                  {suggestion.categoryName && (
-                    <span className="shrink-0 text-xs text-gray-400">{suggestion.categoryName}</span>
+                  {suggestion.category?.name && (
+                    <span className="shrink-0 text-xs text-gray-400">{suggestion.category.name}</span>
                   )}
                 </span>
-                {suggestion.disposalMethod && suggestion.disposalMethod !== suggestion.categoryName && (
+                {suggestion.disposalMethod && suggestion.disposalMethod !== suggestion.category?.name && (
                   <span className="text-xs text-green-700">{suggestion.disposalMethod}</span>
                 )}
               </button>

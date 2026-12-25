@@ -8,7 +8,7 @@ import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { getItemCheckedAt, getItemPath, getItemSourceTitle, getItemSourceUrl, getRelatedItems } from "@/lib/items";
 import { getItemGuides, withoutDisabledRuleChange, type MunicipalityFeatureSet } from "@/lib/features";
-import { getCategoryById } from "@/lib/municipality";
+import { getCategoryById } from "@/lib/municipalityHelpers";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { formatJapaneseDate, getLastDayBefore, isInEffect, resolveItem } from "@/lib/ruleChange";
 import type { Municipality, WasteItem } from "@/lib/types";

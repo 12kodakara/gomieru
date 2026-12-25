@@ -1,0 +1,161 @@
+import { getCategoryById, getMunicipalityPath } from "./municipalityHelpers";
+import { isInEffect } from "./ruleChange";
+import type { Category, MunicipalityFeature, WasteItem } from "./types";
+
+/**
+ * 検索の中核(クライアント・サーバー共通)。自治体ごとの検索索引(SearchIndex)だけを使い、
+ * 品目データや自治体マスターを読み込まない。索引はビルド時に search.ts で作り、
+ * /search-index/<自治体ID>.json として配信する。1つの索引には1つの自治体の公開品目だけが入る。
+ */
+
+export interface SearchIndexMunicipality {
+  id: string;
+  prefecture_id: string;
+  name: string;
+  name_kana: string;
+  categories: Category[];
+  /** 自治体固有の機能の設定(検索結果1件時の案内に使う) */
+  features: MunicipalityFeature[];
+}
+
+/** 索引の品目。検索・候補・結果一覧の表示に必要な項目だけを持つ(本文・注意点・出典は持たない) */
+export interface SearchIndexItem {
+  id: string;
+  name: string;
+  aliases: string[];
+  category: string;
+  disposal_method?: string;
+  /** 施行日以降に変わる分別(制度変更の patch のうち、分類と出し方だけ) */
+  change?: { effective_from: string; category?: string; disposal_method?: string };
+}
+
+export interface SearchIndex {
+  municipality: SearchIndexMunicipality;
+  /** 検索語(正規化済み)ごとに、結果から除く品目ID(この自治体だけの誤ヒット対策) */
+  exclusions: Record<string, string[]>;
+  items: SearchIndexItem[];
+}
+
+export interface IndexSearchResult {
+  id: string;
+  name: string;
+  category?: Category;
+  disposalMethod?: string;
+  municipalityName: string;
+  href: string;
+}
+
+function toHiragana(value: string): string {
+  return value.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+/**
+ * 全角/半角・ひらがな/カタカナ・大文字/小文字・空白の違いを吸収して比較できるようにする。
+ * 例: "チャリ" と "ちゃり"、"電子 レンジ" と "電子レンジ" は同一視される。
+ */
+export function normalizeQuery(value: string): string {
+  return toHiragana(value.normalize("NFKC")).trim().toLowerCase().replace(/\s+/g, "");
+}
+
+/**
+ * 1文字(品目名またはalias)は完全一致の場合だけマッチさせる。
+ * 「石」が「石油ファンヒーター」のような無関係な複合語に部分一致してしまう
+ * ような誤誘導を防ぐための一般ルール。特定の品目名をハードコードするのでは
+ * なく、候補の文字数だけで判定するため、将来1文字の品目・aliasが増えても
+ * 自動的に適用される。2文字以上の候補は従来通り双方向の部分一致を許可する。
+ */
+function isMatch(item: SearchIndexItem, query: string): boolean {
+  const candidates = [item.name, ...item.aliases].map(normalizeQuery);
+  return candidates.some((candidate) => {
+    if (Array.from(candidate).length === 1) {
+      return candidate === query;
+    }
+    return candidate.includes(query) || query.includes(candidate);
+  });
+}
+
+function isExcluded(index: SearchIndex, itemId: string, normalizedQuery: string): boolean {
+  return index.exclusions[normalizedQuery]?.includes(itemId) ?? false;
+}
+
+/** today(日本時間の日付)時点の分類と出し方 */
+function resolveEntry(item: SearchIndexItem, today: string): { category: string; disposal_method?: string } {
+  const change = item.change;
+  if (!change || !isInEffect(change.effective_from, today)) return { category: item.category, disposal_method: item.disposal_method };
+  return {
+    category: change.category ?? item.category,
+    disposal_method: "disposal_method" in change ? change.disposal_method : item.disposal_method,
+  };
+}
+
+/** 索引の品目を today 時点の分別で表示用の結果にする */
+export function toIndexResult(index: SearchIndex, item: SearchIndexItem, today: string): IndexSearchResult {
+  const resolved = resolveEntry(item, today);
+  return {
+    id: item.id,
+    name: item.name,
+    category: getCategoryById(index.municipality, resolved.category),
+    disposalMethod: resolved.disposal_method,
+    municipalityName: index.municipality.name,
+    href: `${getMunicipalityPath(index.municipality)}${item.id}/`,
+  };
+}
+
+/** 検索結果(索引の並び順のまま)。today 時点で有効な分別を反映する。 */
+export function searchIndex(index: SearchIndex, rawQuery: string, today: string): IndexSearchResult[] {
+  const query = normalizeQuery(rawQuery);
+  if (!query) return [];
+  return index.items
+    .filter((item) => isMatch(item, query) && !isExcluded(index, item.id, query))
+    .map((item) => toIndexResult(index, item, today));
+}
+
+/**
+ * 検索候補。スコアが低いほど優先表示: 0=name完全一致 1=name前方一致 2=nameに含む 3=aliasに一致。
+ * いずれにも一致しない品目は出さない。
+ */
+export function suggestFromIndex(index: SearchIndex, rawQuery: string, today: string, limit: number): IndexSearchResult[] {
+  const query = normalizeQuery(rawQuery);
+  if (!query) return [];
+  const matches: { item: SearchIndexItem; score: number }[] = [];
+  for (const item of index.items) {
+    if (isExcluded(index, item.id, query)) continue;
+    const name = normalizeQuery(item.name);
+    if (name === query) matches.push({ item, score: 0 });
+    else if (name.startsWith(query)) matches.push({ item, score: 1 });
+    else if (name.includes(query)) matches.push({ item, score: 2 });
+    else if (item.aliases.some((alias) => normalizeQuery(alias).includes(query))) matches.push({ item, score: 3 });
+  }
+  return matches
+    .sort((a, b) => a.score - b.score)
+    .slice(0, limit)
+    .map(({ item }) => toIndexResult(index, item, today));
+}
+
+/**
+ * 1つの自治体の検索索引を作る(ビルド時)。items には公開できる品目だけを渡すこと。
+ * 除外条件は、この自治体のものだけを渡す(検索語は正規化して持つ)。
+ */
+export function createSearchIndex(
+  municipality: SearchIndexMunicipality,
+  items: WasteItem[],
+  exclusions: { query: string; exclude_item_ids: string[] }[],
+): SearchIndex {
+  const normalizedExclusions: Record<string, string[]> = {};
+  for (const e of exclusions) normalizedExclusions[normalizeQuery(e.query)] = [...e.exclude_item_ids];
+  return {
+    municipality,
+    exclusions: normalizedExclusions,
+    items: items.map((item) => {
+      const entry: SearchIndexItem = { id: item.id, name: item.name, aliases: item.aliases, category: item.category };
+      if (item.disposal_method !== undefined) entry.disposal_method = item.disposal_method;
+      const patch = item.rule_change?.patch;
+      if (item.rule_change?.effective_from && patch && ("category" in patch || "disposal_method" in patch)) {
+        entry.change = { effective_from: item.rule_change.effective_from };
+        if (patch.category !== undefined) entry.change.category = patch.category;
+        if ("disposal_method" in patch) entry.change.disposal_method = patch.disposal_method;
+      }
+      return entry;
+    }),
+  };
+}

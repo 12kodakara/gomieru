@@ -5,7 +5,7 @@ import IconBadge from "./IconBadge";
 import { useJapanToday } from "./JapanDateProvider";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { categoryIconComponents } from "@/lib/iconMap";
-import { getMunicipalityPath } from "@/lib/municipality";
+import { getMunicipalityPath } from "@/lib/municipalityHelpers";
 import { getActiveCategories } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 

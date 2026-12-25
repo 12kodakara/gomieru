@@ -6,7 +6,7 @@ import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { getMunicipalityGuides, type MunicipalityFeatureSet } from "@/lib/features";
 import { getChangedItems, getItemPath } from "@/lib/items";
-import { getCategoryById } from "@/lib/municipality";
+import { getCategoryById } from "@/lib/municipalityHelpers";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { isInEffect } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";

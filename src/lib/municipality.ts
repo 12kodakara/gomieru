@@ -1,6 +1,10 @@
+/**
+ * 自治体マスター(都道府県・自治体の一覧)。サーバー側(ページ生成・検証)専用。
+ * クライアント部品から読み込まないこと(未公開の自治体を含む全自治体の情報がJSに入るため)。
+ */
 import prefecturesData from "@/data/prefectures.json";
 import municipalitiesData from "@/data/municipalities.json";
-import type { Category, Municipality, Prefecture } from "./types";
+import type { Municipality, Prefecture } from "./types";
 
 const prefectures = prefecturesData as Prefecture[];
 const municipalities = municipalitiesData as Municipality[];
@@ -25,13 +29,5 @@ export function getMunicipalityById(id: string): Municipality | undefined {
   return municipalities.find((m) => m.id === id);
 }
 
-export function getMunicipalityPath(municipality: Municipality): string {
-  return `/${municipality.prefecture_id}/${municipality.id}/`;
-}
-
-export function getCategoryById(
-  municipality: Municipality,
-  categoryId: string,
-): Category | undefined {
-  return municipality.categories.find((c) => c.id === categoryId);
-}
+// 自治体オブジェクトだけを使う関数は municipalityHelpers.ts にある(クライアント部品はそちらを使う)
+export { getCategoryById, getMunicipalityPath } from "./municipalityHelpers";

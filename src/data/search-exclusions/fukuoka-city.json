@@ -1,0 +1,25 @@
+{
+  "municipality_id": "fukuoka-city",
+  "exclusions": [
+    { "query": "デスク", "exclude_item_ids": ["pc"] },
+    { "query": "デスクトップパソコン", "exclude_item_ids": ["desk"] },
+    { "query": "ノート", "exclude_item_ids": ["pc"] },
+    { "query": "ノートパソコン", "exclude_item_ids": ["notebook"] },
+    { "query": "ラップ", "exclude_item_ids": ["pc"], "reason": "「ラップ」は食品用ラップ等を探す語で、パソコンのalias「ラップトップ」への部分一致は誤誘導になる。" },
+    { "query": "鏡", "exclude_item_ids": ["glasses"], "reason": "1文字の正式品目「鏡」の検索で、メガネのalias「眼鏡」に部分一致させない。" },
+    { "query": "サングラス", "exclude_item_ids": ["cup"], "reason": "「サングラス」がコップのalias「グラス」に部分一致しないようにする(サングラスの公式品目はない)。" },
+    { "query": "グラスファイバー", "exclude_item_ids": ["cup"], "reason": "「グラスファイバー」も同様(公式ではグラスファイバー製品は燃えないごみだが、コップとは別の品目)。" },
+    { "query": "さら", "exclude_item_ids": ["cooking-oil"], "reason": "「さら」(皿)と「サラダ油」(食用油)は、ひらがなにそろえると互いに部分一致するため切り分ける。" },
+    { "query": "サラダ油", "exclude_item_ids": ["plate"] },
+    { "query": "石", "exclude_item_ids": ["kerosene-stove"], "reason": "1文字の正式品目「石」の検索で、「石油ストーブ」を出さない。" },
+    { "query": "衣類", "exclude_item_ids": ["washing-machine", "iron"] },
+    { "query": "ホットプレート", "exclude_item_ids": ["plate"] },
+    { "query": "プレート", "exclude_item_ids": ["hot-plate"] },
+    { "query": "クーラーボックス", "exclude_item_ids": ["air-conditioner"] },
+    { "query": "クーラーバッグ", "exclude_item_ids": ["air-conditioner", "bag"] },
+    { "query": "クーラーパック", "exclude_item_ids": ["air-conditioner"] },
+    { "query": "クーラーケース", "exclude_item_ids": ["air-conditioner"] },
+    { "query": "ウォータークーラー", "exclude_item_ids": ["air-conditioner"] },
+    { "query": "クーラー", "exclude_item_ids": ["cooler-box"] }
+  ]
+}

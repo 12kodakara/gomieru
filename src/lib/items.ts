@@ -1,7 +1,6 @@
 import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type RuleChangeFile } from "./municipalityData";
 import { resolveItem } from "./ruleChange";
 import type { BulkyWasteFee, Municipality, WasteItem } from "./types";
-import { validateItems } from "./validateItems";
 
 function attachRuleChanges(items: WasteItem[], file: RuleChangeFile): WasteItem[] {
   return items.map((item) => {
@@ -31,15 +30,8 @@ const itemsByMunicipality: Record<string, WasteItem[]> = Object.fromEntries(
 
 const allItemsRaw: WasteItem[] = Object.values(itemsByMunicipality).flat();
 
-if (process.env.NODE_ENV !== "production") {
-  const issues = validateItems(allItemsRaw);
-  if (issues.length > 0) {
-    console.warn(
-      `[data-validation] verified品目に ${issues.length} 件の問題があります:\n` +
-        issues.map((issue) => `  - ${issue.message}`).join("\n"),
-    );
-  }
-}
+// 品目データの検証はビルド時に行う(validateMunicipalities.ts の assertValidMunicipalityData)。
+// ここで検証すると、検証処理と自治体マスターがクライアントのJSに入るため行わない。
 
 function isPublished(item: WasteItem): boolean {
   return item.data_status === "verified";

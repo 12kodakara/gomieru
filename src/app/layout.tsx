@@ -4,6 +4,10 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { JapanDateProvider } from "@/components/JapanDateProvider";
+import { SearchIndexProvider } from "@/components/SearchIndexProvider";
+import { isMunicipalityPublished } from "@/lib/publication";
+import { DEFAULT_MUNICIPALITY_ID } from "@/lib/region";
+import { getSearchIndexVersion } from "@/lib/search";
 import { todayInJapan } from "@/lib/ruleChange";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
@@ -52,6 +56,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // 検索欄・検索結果が既定で使う自治体と索引の版(既定の地域が公開中のときだけ)
+  const searchTarget = isMunicipalityPublished(DEFAULT_MUNICIPALITY_ID)
+    ? { municipalityId: DEFAULT_MUNICIPALITY_ID, version: getSearchIndexVersion(DEFAULT_MUNICIPALITY_ID) }
+    : undefined;
+
   return (
     <html lang="ja" className={`h-full ${bizUDPGothic.variable}`}>
       <head>
@@ -70,7 +79,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <Header />
         <main className="flex-1">
-          <JapanDateProvider buildDate={todayInJapan()}>{children}</JapanDateProvider>
+          <JapanDateProvider buildDate={todayInJapan()}>
+            <SearchIndexProvider target={searchTarget}>{children}</SearchIndexProvider>
+          </JapanDateProvider>
         </main>
         <Footer />
       </body>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageShell from "@/components/PageShell";
 import SearchResults from "@/components/SearchResults";
-import { getMunicipalityFeatureSet } from "@/lib/municipalityProfile";
 import { getRegionLinks } from "@/lib/region";
 
 export const metadata: Metadata = {
@@ -29,8 +28,9 @@ export default function SearchPage() {
     <PageShell>
       <Suspense fallback={<SearchFallback />}>
         <SearchResults
-          region={region && { municipalityName: region.municipalityName, listPath: region.listPath }}
-          featureSet={region && getMunicipalityFeatureSet(region.municipalityId)}
+          region={
+            region && { municipalityId: region.municipalityId, municipalityName: region.municipalityName, listPath: region.listPath }
+          }
         />
       </Suspense>
     </PageShell>

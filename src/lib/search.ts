@@ -1,7 +1,20 @@
-import { getItemPath, getPublishedItems } from "./items";
-import { getMunicipalityById } from "./municipality";
+import { createHash } from "node:crypto";
+import { getItemById, getItemsByMunicipality } from "./items";
+import { getMunicipalityFeatureSet } from "./municipalityProfile";
+import { getPublishedMunicipalities, isMunicipalityPublished } from "./publication";
 import { resolveItem } from "./ruleChange";
+import { createSearchIndex, normalizeQuery, searchIndex, toIndexResult, type SearchIndex } from "./searchCore";
+import { SEARCH_EXCLUSION_DATA } from "./searchExclusions";
+import { getMunicipalityById } from "./municipality";
 import type { Category, WasteItem } from "./types";
+
+/**
+ * 検索索引の生成(サーバー側・ビルド時専用)と、テスト用の検索関数。
+ * ブラウザでの検索は、/search-index/<自治体ID>.json を読み込んで searchCore.ts で行う。
+ * ここで作る索引とブラウザの検索は同じ関数(searchCore.ts)を使うため、結果は一致する。
+ */
+
+export { normalizeQuery };
 
 export interface SearchResult {
   item: WasteItem;
@@ -10,7 +23,6 @@ export interface SearchResult {
   href: string;
 }
 
-/** オートコンプリート用の軽量な候補データ（品目の全文は持たない）。 */
 export interface SearchSuggestion {
   id: string;
   name: string;
@@ -21,114 +33,86 @@ export interface SearchSuggestion {
   href: string;
 }
 
-function toHiragana(value: string): string {
-  return value.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+/** 索引を配信する自治体(公開中の自治体だけ) */
+export function getSearchIndexMunicipalityIds(): string[] {
+  return getPublishedMunicipalities().map((m) => m.id);
 }
 
 /**
- * 全角/半角・ひらがな/カタカナ・大文字/小文字・空白の違いを吸収して比較できるようにする。
- * 例: "チャリ" と "ちゃり"、"電子 レンジ" と "電子レンジ" は同一視される。
+ * 公開中の自治体の検索索引。未公開・存在しない自治体は undefined(他の自治体の索引で補わない)。
+ * 公開できる(verified)品目だけを入れる。
  */
-export function normalizeQuery(value: string): string {
-  return toHiragana(value.normalize("NFKC")).trim().toLowerCase().replace(/\s+/g, "");
+export function buildSearchIndex(municipalityId: string): SearchIndex | undefined {
+  if (!isMunicipalityPublished(municipalityId)) return undefined;
+  const municipality = getMunicipalityById(municipalityId);
+  if (!municipality) return undefined;
+  const featureSet = getMunicipalityFeatureSet(municipalityId);
+  if (!featureSet) return undefined;
+  const { features } = featureSet;
+  return createSearchIndex(
+    {
+      id: municipality.id,
+      prefecture_id: municipality.prefecture_id,
+      name: municipality.name,
+      name_kana: municipality.name_kana,
+      categories: municipality.categories,
+      features,
+    },
+    getItemsByMunicipality(municipalityId),
+    SEARCH_EXCLUSION_DATA[municipalityId]?.exclusions ?? [],
+  );
 }
 
-/**
- * 1文字(品目名またはalias)は完全一致の場合だけマッチさせる。
- * 「石」が「石油ファンヒーター」のような無関係な複合語に部分一致してしまう
- * ような誤誘導を防ぐための一般ルール。特定の品目名をハードコードするのでは
- * なく、候補の文字数だけで判定するため、将来1文字の品目・aliasが増えても
- * 自動的に適用される。2文字以上の候補は従来通り双方向の部分一致を許可する。
- */
-function isMatch(item: WasteItem, query: string): boolean {
-  const candidates = [item.name, ...item.aliases].map(normalizeQuery);
-  return candidates.some((candidate) => {
-    if (Array.from(candidate).length === 1) {
-      return candidate === query;
-    }
-    return candidate.includes(query) || query.includes(candidate);
-  });
+const indexJsonCache = new Map<string, string | undefined>();
+
+/** 配信する索引のJSON(/search-index/<自治体ID>.json の中身)。未公開・存在しない自治体は undefined。 */
+export function getSearchIndexJson(municipalityId: string): string | undefined {
+  if (!indexJsonCache.has(municipalityId)) {
+    const index = buildSearchIndex(municipalityId);
+    indexJsonCache.set(municipalityId, index && JSON.stringify(index));
+  }
+  return indexJsonCache.get(municipalityId);
 }
 
-/**
- * 短い語が別品目の複合alias(またはその逆)に偶然含まれることで発生する、
- * 無関係な品目への誤誘導を防ぐための個別ケース限定の除外リスト。
- * 例:「デスク」は机のaliasだが、パソコンのalias「デスクトップパソコン」にも
- * 部分一致してしまうため、この検索語(完全一致)に限りパソコンを除外する。
- * 部分一致ロジック自体(isMatch)は変更せず、ここに挙げた検索語だけに影響する局所的な調整。
- */
-const SEARCH_DISAMBIGUATION_EXCLUDE_IDS: Record<string, string[]> = {
-  [normalizeQuery("デスク")]: ["pc"],
-  [normalizeQuery("デスクトップパソコン")]: ["desk"],
-  [normalizeQuery("ノート")]: ["pc"],
-  [normalizeQuery("ノートパソコン")]: ["notebook"],
-  // 「ラップ」は食品用ラップ等を探す語で、パソコンのalias「ラップトップ」への部分一致は誤誘導になる。
-  [normalizeQuery("ラップ")]: ["pc"],
-  // 1文字の正式品目「鏡」の検索で、メガネのalias「眼鏡」に部分一致させない。
-  [normalizeQuery("鏡")]: ["glasses"],
-  // 「サングラス」がコップのalias「グラス」に部分一致しないようにする(サングラスの公式品目はない)。
-  [normalizeQuery("サングラス")]: ["cup"],
-  // 「グラスファイバー」も同様(公式ではグラスファイバー製品は燃えないごみだが、コップとは別の品目)。
-  [normalizeQuery("グラスファイバー")]: ["cup"],
-  // 「さら」(皿)と「サラダ油」(食用油)は、ひらがなにそろえると互いに部分一致するため切り分ける。
-  [normalizeQuery("さら")]: ["cooking-oil"],
-  [normalizeQuery("サラダ油")]: ["plate"],
-  // 1文字の正式品目「石」の検索で、「石油ストーブ」を出さない。
-  [normalizeQuery("石")]: ["kerosene-stove"],
-  [normalizeQuery("衣類")]: ["washing-machine", "iron"],
-  [normalizeQuery("ホットプレート")]: ["plate"],
-  [normalizeQuery("プレート")]: ["hot-plate"],
-  [normalizeQuery("クーラーボックス")]: ["air-conditioner"],
-  [normalizeQuery("クーラーバッグ")]: ["air-conditioner", "bag"],
-  [normalizeQuery("クーラーパック")]: ["air-conditioner"],
-  [normalizeQuery("クーラーケース")]: ["air-conditioner"],
-  [normalizeQuery("ウォータークーラー")]: ["air-conditioner"],
-  [normalizeQuery("クーラー")]: ["cooler-box"],
-};
-
-export function isSearchDisambiguationExcluded(itemId: string, normalizedQuery: string): boolean {
-  const excludeIds = SEARCH_DISAMBIGUATION_EXCLUDE_IDS[normalizedQuery];
-  return excludeIds ? excludeIds.includes(itemId) : false;
+/** 索引の版(中身のハッシュ)。読み込むURLに付け、索引が変わったときに古い索引を使わないようにする。 */
+export function getSearchIndexVersion(municipalityId: string): string | undefined {
+  const json = getSearchIndexJson(municipalityId);
+  return json && createHash("sha256").update(json).digest("hex").slice(0, 12);
 }
 
-/** today(日本時間の日付)時点で有効な分別を反映した結果を返す。 */
+/** 公開中の全自治体を対象にした検索(テスト・回帰確認用)。自治体ごとの索引で検索し、自治体の順に並べる。 */
 export function searchItems(rawQuery: string, today: string): SearchResult[] {
-  const query = normalizeQuery(rawQuery);
-  if (!query) return [];
-
-  return getPublishedItems()
-    .filter((item) => isMatch(item, query) && !isSearchDisambiguationExcluded(item.id, query))
-    .map((rawItem) => {
-      const item = resolveItem(rawItem, today);
-      const municipality = getMunicipalityById(item.municipality_id);
-      const category = municipality?.categories.find((c) => c.id === item.category);
-      return {
-        item,
-        municipalityName: municipality?.name ?? "",
-        category,
-        href: municipality ? getItemPath(item, municipality) : "/",
-      };
-    });
+  const results: SearchResult[] = [];
+  for (const municipalityId of getSearchIndexMunicipalityIds()) {
+    const index = buildSearchIndex(municipalityId);
+    if (!index) continue;
+    for (const r of searchIndex(index, rawQuery, today)) {
+      const item = getItemById(municipalityId, r.id);
+      if (!item) continue;
+      results.push({ item: resolveItem(item, today), municipalityName: r.municipalityName, category: r.category, href: r.href });
+    }
+  }
+  return results;
 }
 
-/**
- * SearchBox のオートコンプリート候補一覧。verified品目のみを対象に、
- * name完全一致に近いものを優先して並べる。クライアントに軽量なデータだけ
- * 渡すため、description/notes/steps等は含めない。
- */
+/** 検索候補の元データ(テスト用)。索引の品目を today 時点の分別で返す。 */
 export function getSuggestionIndex(today: string): SearchSuggestion[] {
-  return getPublishedItems().map((rawItem) => {
-    const item = resolveItem(rawItem, today);
-    const municipality = getMunicipalityById(item.municipality_id);
-    const category = municipality ? municipality.categories.find((c) => c.id === item.category) : undefined;
-    return {
-      id: item.id,
-      name: item.name,
-      aliases: item.aliases,
-      categoryName: category?.name,
-      disposalMethod: item.disposal_method,
-      municipalityName: municipality?.name ?? "",
-      href: municipality ? getItemPath(item, municipality) : "/",
-    };
-  });
+  const suggestions: SearchSuggestion[] = [];
+  for (const municipalityId of getSearchIndexMunicipalityIds()) {
+    const index = buildSearchIndex(municipalityId);
+    if (!index) continue;
+    for (const entry of index.items) {
+      const resolved = toIndexResult(index, entry, today);
+      suggestions.push({
+        id: entry.id,
+        name: entry.name,
+        aliases: entry.aliases,
+        categoryName: resolved.category?.name,
+        disposalMethod: resolved.disposalMethod,
+        municipalityName: index.municipality.name,
+        href: resolved.href,
+      });
+    }
+  }
+  return suggestions;
 }

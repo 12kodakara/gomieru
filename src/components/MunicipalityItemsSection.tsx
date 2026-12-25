@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import ItemRow from "./ItemRow";
 import { useJapanToday } from "./JapanDateProvider";
 import { getItemPath, getItemsByCategoryOn, getItemsByMunicipality } from "@/lib/items";
-import { getCategoryById } from "@/lib/municipality";
+import { getCategoryById } from "@/lib/municipalityHelpers";
 import { getActiveCategories, resolveItem } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 

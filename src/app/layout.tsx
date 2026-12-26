@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { JapanDateProvider } from "@/components/JapanDateProvider";
 import { SearchIndexProvider } from "@/components/SearchIndexProvider";
 import { isMunicipalityPublished } from "@/lib/publication";
@@ -77,12 +76,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="d3" />
         </div>
         <Header />
-        <main className="flex-1">
-          <JapanDateProvider buildDate={todayInJapan()}>
-            <SearchIndexProvider target={searchTarget}>{children}</SearchIndexProvider>
-          </JapanDateProvider>
-        </main>
-        <Footer />
+        {/* <main> とフッターは各ページの PageShell が出す(フッターの地域を表示中の自治体にするため) */}
+        <JapanDateProvider buildDate={todayInJapan()}>
+          <SearchIndexProvider target={searchTarget}>{children}</SearchIndexProvider>
+        </JapanDateProvider>
       </body>
     </html>
   );

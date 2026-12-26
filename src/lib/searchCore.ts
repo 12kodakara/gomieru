@@ -11,6 +11,8 @@ import type { Category, MunicipalityFeature, WasteItem } from "./types";
 export interface SearchIndexMunicipality {
   id: string;
   prefecture_id: string;
+  /** 都道府県名(検索ページで既定以外の自治体を指定したときの、メニュー・フッターの地域の表示に使う) */
+  prefecture_name?: string;
   name: string;
   name_kana: string;
   categories: Category[];

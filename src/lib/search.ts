@@ -6,7 +6,7 @@ import { getPublishedMunicipalities, isMunicipalityPublished } from "./publicati
 import { resolveItem } from "./ruleChange";
 import { createSearchIndex, normalizeQuery, searchIndex, toIndexResult, type SearchIndex } from "./searchCore";
 import { SEARCH_EXCLUSION_DATA } from "./searchExclusions";
-import { getMunicipalityById } from "./municipality";
+import { getMunicipalityById, getPrefectureById } from "./municipality";
 import type { Category, WasteItem } from "./types";
 
 /**
@@ -50,10 +50,12 @@ export function buildSearchIndex(municipalityId: string): SearchIndex | undefine
   const featureSet = getMunicipalityFeatureSet(municipalityId);
   if (!featureSet) return undefined;
   const { features } = featureSet;
+  const prefecture = getPrefectureById(municipality.prefecture_id);
   const index = createSearchIndex(
     {
       id: municipality.id,
       prefecture_id: municipality.prefecture_id,
+      ...(prefecture ? { prefecture_name: prefecture.name } : {}),
       name: municipality.name,
       name_kana: municipality.name_kana,
       categories: municipality.categories,

@@ -13,7 +13,7 @@ import { searchIndex } from "@/lib/searchCore";
 import { loadItemDetail, type ItemDetail } from "@/lib/itemDetailClient";
 import { useSearchIndex } from "@/lib/searchIndexClient";
 import { getMunicipalityListPath, getMunicipalityPath } from "@/lib/municipalityHelpers";
-import { useRegionNavOverride } from "./PageShellFrame";
+import { useRegionNavOverride } from "./RegionContext";
 
 /**
  * 静的エクスポート(output: "export")では searchParams をサーバー側で読めないため、
@@ -108,7 +108,7 @@ export default function SearchResults({ region }: SearchResultsProps) {
           listPath: getMunicipalityListPath(index.municipality),
         }
     : undefined;
-  // 既定以外の自治体を指定したときは、メニューの「現在の地域」もその自治体にする(読み込むまでは出さない)
+  // 既定以外の自治体を指定したときは、メニュー・フッターの地域もその自治体にする(読み込むまでは出さない)
   const isOtherMunicipality = target !== undefined && target.municipalityId !== defaultTarget?.municipalityId;
   useRegionNavOverride(
     requestedMunicipalityId === undefined || !isOtherMunicipality
@@ -117,6 +117,8 @@ export default function SearchResults({ region }: SearchResultsProps) {
         : null
       : index && index.municipality.id === target.municipalityId
         ? {
+            prefectureName: index.municipality.prefecture_name ?? "",
+            prefecturePath: `/${index.municipality.prefecture_id}/`,
             municipalityName: index.municipality.name,
             municipalityPath: getMunicipalityPath(index.municipality),
             listPath: getMunicipalityListPath(index.municipality),

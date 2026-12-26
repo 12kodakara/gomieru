@@ -26,7 +26,7 @@ export default function SearchPage() {
   const region = getRegionLinks();
 
   return (
-    <PageShell>
+    <PageShell regionFromSearchParam>
       <Suspense fallback={<SearchFallback />}>
         <SearchResults
           region={

@@ -89,3 +89,11 @@ button,
   .site-decor .d2 { display: none; }
   .site-decor .d3 { width: 200px; height: 200px; right: -100px; bottom: -110px; }
 }
+
+/*
+ * 検索ページで ?m= に既定以外の自治体を指定したとき、JSの読み込み前は静的なHTMLの地域(既定の地域)の
+ * リンクを出さない(PageShell のスクリプトが <html> に印を付ける。自治体が決まると RegionContext が表示する)。
+ */
+html[data-region-pending] [data-region-links="static"] {
+  display: none;
+}

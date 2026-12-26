@@ -180,3 +180,68 @@ describe("ビルドの成果物(分別区分の説明・出し方)", { skip: has
     assert.equal(found.length, 0, listOf(found));
   });
 });
+
+// ---- 粗大ごみの案内(AREA-04C-4): 粗大ごみの区分・説明文を自治体ごとの共通ルールで持つ ----
+
+const { getMunicipalityRules } = await import("@/lib/municipalityRules");
+
+describe("粗大ごみの案内(自治体ごと)", () => {
+  test("福岡市の粗大ごみの区分・説明文は従来と同じ", () => {
+    const rule = getMunicipalityRules("fukuoka-city").bulkyWaste;
+    assert.equal(rule.category_id, "sodai");
+    assert.equal(rule.definition, "指定袋に入らない大きさ・重さのものが「粗大ごみ」です。料金は品目や大きさで異なるため、品目ページで確認してから申し込んでください。");
+    assert.equal(rule.conditional_note, "指定袋に入れて口が結べない大きさのものや、重さで袋が破れるものなど、「粗大ごみ」になる場合だけ申し込みが必要です。");
+  });
+
+  test("共通の部品・ページに、分別区分IDや粗大ごみの説明文を決め打ちしていない", () => {
+    const files = ["src/components", "src/app"].flatMap((d) =>
+      fs.readdirSync(path.join(ROOT, d), { recursive: true }).map(String).filter((f) => f.endsWith(".tsx")).map((f) => path.join(d, f)));
+    const ids = getMunicipalities().flatMap((m) => m.categories.map((c) => c.id));
+    // プラスチック分別は福岡市の機能(plastic-sorting)の中だけで使う(機能が無効な自治体には出ない)
+    const pluginOnly = /PlasticChecker|PlasticSortingSection|[\\/]app[\\/]page\.tsx$/;
+    const bad = [];
+    for (const f of files) {
+      const src = read(f);
+      for (const id of new Set(ids)) {
+        if (src.includes(`"${id}"`) && !(id === "plastic" && pluginOnly.test(f))) bad.push(`${f}: "${id}"`);
+      }
+      if (/指定袋/.test(src)) bad.push(`${f}: 指定袋`);
+    }
+    assert.deepEqual(bad, []);
+    assert.match(read("src/components/ItemConclusion.tsx"), /conditional=\{item\.category !== guides\.bulkyWaste\.category_id\}/);
+    assert.match(read("src/components/BulkyWasteGuide.tsx"), /\{conditional && rule\.conditional_note && \(/);
+    assert.match(read("src/components/PracticalGuides.tsx"), /\{bulky\.definition && </);
+  });
+
+  test("粗大ごみの区分がない・その自治体にない区分の指定は検出する(架空の自治体)", () => {
+    const rule = { steps: ["手順"], source_title: "t", source_url: "https://example.invalid/", source_checked_at: "2026-01-01" };
+    const d = twoCities();
+    d.rules = { "test-a": { bulkyWaste: { ...rule } }, "test-b": { bulkyWaste: { ...rule, category_id: "moeru" } } };
+    const messages = messagesOf(d);
+    assert.ok(messages.some((m) => /粗大ごみの分別区分\(category_id\)がありません/.test(m)), listOf(messages));
+    assert.ok(messages.some((m) => /粗大ごみの分別区分 "moeru" は test-b に定義されていません/.test(m)), listOf(messages));
+    d.rules = { "test-a": { bulkyWaste: { ...rule, category_id: "sodai" } }, "test-b": { bulkyWaste: { ...rule, category_id: "box" } } };
+    assert.ok(!messagesOf(d).some((m) => /粗大ごみの分別区分/.test(m)), listOf(messagesOf(d)));
+  });
+
+  test("ビルド後: 粗大ごみの区分の品目だけが「粗大ごみの料金と申込方法」、他は「粗大ごみになる場合の…」", { skip: hasBuild ? false : "out/ がありません(先に npm run build)" }, () => {
+    for (const m of getPublishedMunicipalities()) {
+      const bulkyCategory = getMunicipalityRules(m.id)?.bulkyWaste?.category_id;
+      if (!bulkyCategory) continue;
+      const items = JSON.parse(read(`src/data/items/${m.id}.json`)).filter((i) => i.data_status === "verified");
+      const bad = [];
+      let direct = 0, conditional = 0;
+      for (const item of items) {
+        const file = path.join(OUT, m.prefecture_id, m.id, item.id, "index.html");
+        if (!fs.existsSync(file)) continue;
+        const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+        const d = html.includes("粗大ごみの料金と申込方法</h2>"), c = html.includes("粗大ごみになる場合の料金と申込方法</h2>");
+        if (d) direct++;
+        if (c) conditional++;
+        if ((d && item.category !== bulkyCategory) || (c && item.category === bulkyCategory)) bad.push(item.id);
+      }
+      assert.ok(direct > 0 && conditional > 0, `${m.id}: ${direct}/${conditional}`);
+      assert.equal(bad.length, 0, `${m.id}: ${listOf(bad)}`);
+    }
+  });
+});

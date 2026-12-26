@@ -129,7 +129,7 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
             rule={guides.bulkyWaste}
             fee={guides.bulkyFee}
             municipalityName={municipality.name}
-            conditional={item.category !== "sodai"}
+            conditional={item.category !== guides.bulkyWaste.category_id}
           />
         )}
 

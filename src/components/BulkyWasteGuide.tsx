@@ -88,10 +88,8 @@ export default function BulkyWasteGuide({ rule, fee, municipalityName, condition
       <h2 className="border-l-2 border-orange-500 pl-2 text-base font-bold text-gray-900">
         {conditional ? "粗大ごみになる場合の料金と申込方法" : "粗大ごみの料金と申込方法"}
       </h2>
-      {conditional && (
-        <p className="mt-2 text-sm leading-relaxed text-gray-700">
-          指定袋に入れて口が結べない大きさのものや、重さで袋が破れるものなど、「粗大ごみ」になる場合だけ申し込みが必要です。
-        </p>
+      {conditional && rule.conditional_note && (
+        <p className="mt-2 text-sm leading-relaxed text-gray-700">{rule.conditional_note}</p>
       )}
       {fee && <BulkyWasteFeeTable fee={fee} rule={rule} municipalityName={municipalityName} />}
       <h3 className="mt-4 text-sm font-bold text-gray-900">{municipalityName}の粗大ごみ受付に申し込む</h3>

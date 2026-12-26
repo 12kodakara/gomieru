@@ -42,10 +42,8 @@ export default function PracticalGuides({ municipality }: { municipality: Munici
           <details id="bulky-guide" className="scroll-mt-16">
             <summary className={summaryClass}>粗大ごみの料金と申し込み</summary>
             <div className="px-3 pb-4">
-              <p className="text-sm leading-relaxed text-gray-700">
-                指定袋に入らない大きさ・重さのものが「粗大ごみ」です。料金は品目や大きさで異なるため、品目ページで確認してから申し込んでください。
-              </p>
-              <div className="mt-2">
+              {bulky.definition && <p className="text-sm leading-relaxed text-gray-700">{bulky.definition}</p>}
+              <div className={bulky.definition ? "mt-2" : undefined}>
                 {/* 代表品目は自治体のルールデータ(guide_example_item_ids)から。料金は各品目ページで条件別に示す */}
                 <ItemLinkGrid items={itemLinks(municipality, bulky.guide_example_item_ids ?? [])} />
               </div>

@@ -238,6 +238,12 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       }
     }
 
+    // 粗大ごみの案内: 粗大ごみの区分はこの自治体の区分で指定する(部品で区分IDを決め打ちしない)
+    if (rules?.bulkyWaste) {
+      const bulkyCategory = rules.bulkyWaste.category_id;
+      if (!bulkyCategory) add(id, "粗大ごみの案内(bulkyWaste)に、粗大ごみの分別区分(category_id)がありません");
+      else if (!categoryIds.has(bulkyCategory)) add(id, `粗大ごみの分別区分 "${bulkyCategory}" は ${id} に定義されていません`);
+    }
     for (const itemId of rules?.bulkyWaste?.guide_example_item_ids ?? []) {
       if (!verifiedIds.has(itemId)) add(id, `粗大ごみガイドの代表品目 "${itemId}" が ${id} の公開品目にありません`);
     }

@@ -152,6 +152,15 @@ export interface DisposalCondition {
  * キーを増やす場合は MunicipalityRuleKey も合わせて更新すること。
  */
 export interface BulkyWasteRule {
+  /**
+   * この自治体の「粗大ごみ」の分別区分ID。この区分の品目では、案内を「粗大ごみの料金と申込方法」として出し、
+   * それ以外の品目では「粗大ごみになる場合の…」として出す(区分IDは自治体ごとに違うため、部品で決め打ちしない)。
+   */
+  category_id: string;
+  /** 自治体ページの粗大ごみガイドの冒頭に出す、この自治体での粗大ごみの説明(未設定なら出さない) */
+  definition?: string;
+  /** 粗大ごみ区分以外の品目で、粗大ごみになる場合を説明する文(未設定なら出さない。他の自治体の文面で補わない) */
+  conditional_note?: string;
   /** 自治体ページの粗大ごみガイドに並べる代表品目の品目ID(この自治体の公開品目) */
   guide_example_item_ids?: string[];
   /**

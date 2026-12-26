@@ -1,5 +1,8 @@
 {
   "bulkyWaste": {
+    "category_id": "sodai",
+    "definition": "指定袋に入らない大きさ・重さのものが「粗大ごみ」です。料金は品目や大きさで異なるため、品目ページで確認してから申し込んでください。",
+    "conditional_note": "指定袋に入れて口が結べない大きさのものや、重さで袋が破れるものなど、「粗大ごみ」になる場合だけ申し込みが必要です。",
     "guide_example_item_ids": ["sofa", "bed", "mattress", "chest", "table", "bicycle"],
     "unlisted_fee_note": "福岡市の収集品目一覧に載っていないため、料金は申し込みのときに確認してください。インターネット・LINEでは申し込めず、電話（{phone}）のみの受付です。",
     "steps": [

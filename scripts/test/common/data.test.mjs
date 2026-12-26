@@ -3,6 +3,8 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { getMunicipalities, items, search, getMunicipalityRules, validateItems, readMunicipalityData, listOf, checkDates, ruleChange } from "../helpers.mjs";
 
+const { getMunicipalityProfile } = await import("@/lib/municipalityProfile");
+
 const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 const isUrl = (v) => { try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; } };
 
@@ -18,7 +20,12 @@ for (const m of getMunicipalities()) {
     const categoryIds = new Set(m.categories.map((c) => c.id));
     const byId = new Map(raw.map((i) => [i.id, i]));
 
-    test("品目データが存在する", () => assert.ok(raw.length > 0 && published.length > 0));
+    // 公開中の自治体には公開できる品目が必要。未公開の自治体は作成途中のため、品目ファイルがあればよい(空でもよい)。
+    // ビルド時の検証(validateMunicipalities.ts)の「公開する自治体の必須項目」と同じ扱い(AREA-04C-5)。
+    test("品目データが存在する", () => {
+      assert.ok(Array.isArray(readMunicipalityData("items", m.id)), `src/data/items/${m.id}.json がありません`);
+      if (getMunicipalityProfile(m.id)?.publication_status === "published") assert.ok(raw.length > 0 && published.length > 0);
+    });
 
     test("品目IDが重複していない", () => {
       const seen = new Set(); const dup = raw.filter((i) => (seen.has(i.id) ? true : (seen.add(i.id), false)));

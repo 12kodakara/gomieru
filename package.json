@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "list:drafts": "node scripts/list-drafts.mjs",
+    "municipality:new": "node --import ./scripts/test/register.mjs scripts/municipality/new.mjs",
+    "municipality:check": "node --import ./scripts/test/register.mjs scripts/municipality/check.mjs",
     "test": "node --import ./scripts/test/register.mjs --test \"scripts/test/**/*.test.mjs\"",
     "test:update-search-baseline": "node --import ./scripts/test/register.mjs scripts/test/municipalities/fukuoka-city/update-search-baseline.mjs"
   },

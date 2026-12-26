@@ -17,8 +17,8 @@ const prefectures = [
   { id: "prep-pref", name: "準備県", name_kana: "じゅんびけん" },
 ];
 const city = (id, prefecture_id) => ({ id, prefecture_id, name: id, name_kana: id, categories: [{ id: "burnable", name: "燃えるごみ", color: "red" }] });
-const profile = (status) => ({
-  local_government_code: "999999", official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
+const profile = (status, code = "999997") => ({
+  local_government_code: code, official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
   contact: { name: "環境課" }, publication_status: status, features: [], popular_item_ids: status === "published" ? ["a"] : [],
   data_sources: [{ title: "出典", url: "https://example.invalid/gomi/", kind: "official_site" }],
 });
@@ -31,7 +31,7 @@ function dataSet() {
   return {
     prefectures,
     municipalities: [city("test-city", "test-pref"), city("prep-city", "prep-pref"), city("noprofile-city", "test-pref")],
-    profiles: { "test-city": profile("published"), "prep-city": profile("unpublished"), "noprofile-city": undefined },
+    profiles: { "test-city": profile("published"), "prep-city": profile("unpublished", "999989"), "noprofile-city": undefined },
     items: { "test-city": [item("a", "test-city"), item("b", "test-city", { data_status: "draft", draft_reason: "作成中" })] },
     ruleChanges: {}, bulkyFees: {}, rules: {},
   };
@@ -73,7 +73,7 @@ describe("公開・混在防止のビルド時検証(架空の自治体)", () =>
 
   test("公開に必要なデータが欠けた自治体を公開にすると検出する", () => {
     const d = dataSet();
-    d.profiles["prep-city"] = { ...profile("published"), popular_item_ids: [] };
+    d.profiles["prep-city"] = { ...profile("published", "999989"), popular_item_ids: [] };
     expectIssue(d, /公開できる\(verified\)品目がありません/);
   });
 

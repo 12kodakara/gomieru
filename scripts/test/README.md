@@ -14,6 +14,8 @@ npm test        # すべてのテスト。最後に件数(tests / pass / fail)�
 
 一部だけ実行する場合: `node --import ./scripts/test/register.mjs --test scripts/test/common/search.test.mjs`
 
+自治体の追加には `npm run municipality:new`・`npm run municipality:check` を使う(手順は docs/ROADMAP.md の「自治体を追加する手順」)。
+
 out/ がない場合、SEOテストはスキップされる(skipped に表示)。
 
 ## 構成
@@ -31,6 +33,7 @@ out/ がない場合、SEOテストはスキップされる(skipped に表示)�
 | `common/fonts.test.mjs` | フォント: 本文はOSの標準フォント(WindowsはBIZ UDPゴシックを優先)で本文用Webフォントを使わないこと、約物詰め(palt)をフォーム部品・ロゴに適用しないこと。ロゴ用フォントがサイト名の文字だけの小さなサブセットで、著作権表示・OFLのライセンス文を保持していること。ビルド後: 配信するフォントがロゴ用の1ファイルだけで、各ページで先読みしていること |
 | `common/municipality-context.test.mjs` | 表示中の自治体の引き継ぎ: 自治体・品目・品目一覧のページがその自治体を PageShell に渡し、メニューの「現在の地域」・フッターの地域と検索欄(候補・検索先)に同じ自治体を使うこと(指定 → 表示中の自治体 → 既定の地域の順)。未公開・存在しない自治体を既定の地域で補わないこと。検索ページで既定以外の自治体を指定したときにメニュー・フッターを差し替え、JSの読み込み前は静的なHTMLの地域のリンクを出さないこと。ビルド後: 公開中の全自治体の各ページで、メニュー・フッター・検索欄の自治体がそのページの自治体であること、全ページで header → main → footer の構造であること |
 | `common/category-display.test.mjs` | 分別区分の説明・アイコン・出し方の種類(自治体ごと): 説明・アイコンは各自治体の管理情報(category_display)だけから取り、区分IDだけで引く対応表を使わないこと。他の自治体の説明・アイコンで補わないこと。出し方の種類は設定のある区分だけに表示すること。架空の自治体での検証(同じ区分IDに別の説明・出し方、他の自治体の区分への設定・空の説明・未知のアイコン・不正な出し方の検出)。ビルド後: 自治体ページに他の自治体の説明が混ざらないこと、出し方の種類が設定のある区分の品目ページにだけ出ること、説明がクライアントのJSに入らないこと。粗大ごみの案内(AREA-04C-4): 粗大ごみの区分は共通ルールの bulkyWaste.category_id で指定し、共通の部品・ページに分別区分IDや「指定袋」の説明文を決め打ちしないこと。ビルド後: 粗大ごみの区分の品目だけが「粗大ごみの料金と申込方法」、他は「粗大ごみになる場合の…」になること |
+| `common/municipality-tools.test.mjs` | 自治体追加の半自動化(AREA-04C-5、`scripts/municipality/`): OSの一時フォルダのデータのコピーで、生成(dry-run・未公開・空のひな形・既存の書式を変えないこと・福岡市のデータや公式情報を入れないこと)、重複・不正入力・既存ファイルの拒否、作成途中のデータの確認(区分の参照・混在・出典・下書きの理由・公開に足りないもの)。地方公共団体コードの検査数字・重複、都道府県IDの重複の検出。スクリプトがブラウザ用のJSに入らないこと |
 | `common/seo.test.mjs` | out/: sitemap とページの一致、canonical、title・description、noindex、構造化データ、AdSenseコード、ads.txt、robots.txt、リンク切れ |
 | `municipalities/fukuoka-city/search-regression.test.mjs` | 福岡市: 基準データ(`search-baseline.json`)との比較(施行日の前日・当日) |
 | `municipalities/fukuoka-city/search-cases.test.mjs` | 福岡市: 誤ヒット防止・除外条件・0件/1件/複数件の個別ケース |

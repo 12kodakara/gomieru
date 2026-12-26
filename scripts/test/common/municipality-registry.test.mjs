@@ -56,7 +56,7 @@ function baseDataSet() {
     municipalities: [{ id: "test-city", prefecture_id: "test-pref", name: "テスト市", name_kana: "てすとし",
       categories: [{ id: "burnable", name: "燃えるごみ", color: "red" }] }],
     profiles: { "test-city": {
-      local_government_code: "999999", official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
+      local_government_code: "999997", official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
       contact: { name: "テスト市 環境課" }, publication_status: "published", features: [], popular_item_ids: ["a"],
       data_sources: [{ title: "テスト市 ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site" }],
     } },

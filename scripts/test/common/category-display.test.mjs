@@ -89,8 +89,8 @@ function twoCities() {
     id, name: id, aliases: [], category, municipality_id: m, description: "説明", notes: "",
     source_url: "https://example.invalid/", source_checked_at: "2026-01-01", data_status: "verified",
   });
-  const profile = (display) => ({
-    local_government_code: "999999", official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
+  const profile = (display, code) => ({
+    local_government_code: code, official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
     contact: { name: "環境課" }, publication_status: "published", features: [], popular_item_ids: ["a"],
     data_sources: [{ title: "ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site" }],
     category_display: display,
@@ -104,8 +104,8 @@ function twoCities() {
         categories: [{ id: "sodai", name: "大型ごみ", color: "orange" }, { id: "box", name: "小物金属", color: "blue", collection_method: "collection_box" }] },
     ],
     profiles: {
-      "test-a": profile({ sodai: { description: "ZZA市の粗大ごみの説明", icon: "sofa" } }),
-      "test-b": profile({ sodai: { description: "ZZB市の大型ごみの説明" }, box: { icon: "trash-bag" } }),
+      "test-a": profile({ sodai: { description: "ZZA市の粗大ごみの説明", icon: "sofa" } }, "999997"),
+      "test-b": profile({ sodai: { description: "ZZB市の大型ごみの説明" }, box: { icon: "trash-bag" } }, "999989"),
     },
     items: { "test-a": [item("test-a", "a", "sodai")], "test-b": [item("test-b", "a", "sodai")] },
     ruleChanges: {}, bulkyFees: {}, rules: {},

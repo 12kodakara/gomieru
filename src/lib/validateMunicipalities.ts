@@ -78,6 +78,16 @@ function isHttpUrl(value: string | undefined): boolean {
   }
 }
 
+/**
+ * 全国地方公共団体コード(6桁)の検査数字が正しいか。上5桁に 6,5,4,3,2 を掛けた和を11で割った余りを
+ * 11から引いた数の1の位が、6桁目(検査数字)になる(総務省の全国地方公共団体コードの仕様)。
+ */
+export function isValidLocalGovernmentCode(code: string): boolean {
+  if (!/^\d{6}$/.test(code)) return false;
+  const sum = [6, 5, 4, 3, 2].reduce((total, weight, i) => total + Number(code[i]) * weight, 0);
+  return (11 - (sum % 11)) % 10 === Number(code[5]);
+}
+
 function duplicates(values: string[]): string[] {
   const seen = new Set<string>();
   const dup = new Set<string>();
@@ -93,6 +103,12 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
   for (const id of duplicates(municipalityIds)) add(id, `自治体ID "${id}" が重複しています`);
   const municipalityById = new Map(d.municipalities.map((m) => [m.id, m]));
   const prefectureIds = new Set(d.prefectures.map((p) => p.id));
+  for (const id of duplicates(d.prefectures.map((p) => p.id))) add(id, `都道府県ID "${id}" が重複しています`);
+  // 全国地方公共団体コードは自治体ごとに1つ(同じコードを2つの自治体に書かない)
+  const codes = Object.entries(d.profiles).flatMap(([id, p]) => (p.local_government_code ? [[id, p.local_government_code] as const] : []));
+  for (const code of duplicates(codes.map(([, c]) => c))) {
+    add(codes.filter(([, c]) => c === code).map(([id]) => id).join(", "), `全国地方公共団体コード "${code}" が重複しています`);
+  }
 
   // 登録表・管理情報に、自治体マスターにない自治体IDがないか
   const registries: Array<[string, Record<string, unknown>]> = [
@@ -141,6 +157,8 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       }
       if (profile.local_government_code !== undefined && !/^\d{6}$/.test(profile.local_government_code)) {
         add(id, "全国地方公共団体コードは6桁の数字で書いてください");
+      } else if (profile.local_government_code !== undefined && !isValidLocalGovernmentCode(profile.local_government_code)) {
+        add(id, `全国地方公共団体コード "${profile.local_government_code}" の検査数字(6桁目)が正しくありません`);
       }
       for (const [field, value] of [
         ["official_site_url", profile.official_site_url],

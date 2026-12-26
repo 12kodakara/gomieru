@@ -74,7 +74,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
   const featureSet = getMunicipalityFeatureSet(municipality.id);
 
   return (
-    <PageShell>
+    <PageShell municipalityId={municipality.id}>
       <div className="py-6">
         <Breadcrumbs
           items={[

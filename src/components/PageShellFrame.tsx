@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { buildRegionNav, type NavItem, type RegionNavInput } from "@/lib/regionNav";
 
 interface NavSection {
@@ -53,6 +53,26 @@ function NavList({ sections, onNavigate }: { sections: NavSection[]; onNavigate?
   );
 }
 
+/**
+ * ページの中から「現在の地域」を差し替える(検索ページで ?m= に既定以外の自治体を指定したとき)。
+ * undefined: 差し替えない(PageShell が渡した地域) / null: 地域のリンクを出さない(読み込み中・対応していない地域)。
+ */
+type RegionOverride = RegionNavInput | null | undefined;
+const RegionOverrideContext = createContext<((region: RegionOverride) => void) | undefined>(undefined);
+
+export function useRegionNavOverride(region: RegionOverride): void {
+  const setOverride = useContext(RegionOverrideContext);
+  const hidden = region === null;
+  const name = region?.municipalityName;
+  const path = region?.municipalityPath;
+  const list = region?.listPath;
+  useEffect(() => {
+    if (!setOverride) return;
+    setOverride(hidden ? null : name && path && list ? { municipalityName: name, municipalityPath: path, listPath: list } : undefined);
+    return () => setOverride(undefined);
+  }, [setOverride, hidden, name, path, list]);
+}
+
 interface PageShellFrameProps {
   region?: RegionNavInput;
   children: React.ReactNode;
@@ -64,7 +84,8 @@ interface PageShellFrameProps {
  */
 export default function PageShellFrame({ region, children }: PageShellFrameProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const sections = buildSections(region);
+  const [override, setOverride] = useState<RegionOverride>(undefined);
+  const sections = buildSections(override === undefined ? region : (override ?? undefined));
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -91,7 +112,9 @@ export default function PageShellFrame({ region, children }: PageShellFrameProps
             <NavList sections={sections} />
           </nav>
         </aside>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          <RegionOverrideContext.Provider value={setOverride}>{children}</RegionOverrideContext.Provider>
+        </div>
       </div>
     </div>
   );

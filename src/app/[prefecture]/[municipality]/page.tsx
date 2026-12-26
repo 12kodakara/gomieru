@@ -71,7 +71,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
   );
 
   return (
-    <PageShell>
+    <PageShell municipalityId={municipality.id}>
       <div className="py-6">
         <Breadcrumbs
           items={[

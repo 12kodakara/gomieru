@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useJapanToday } from "./JapanDateProvider";
-import { useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
+import { useCurrentSearchTarget, useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 import { suggestFromIndex, type IndexSearchResult } from "@/lib/searchCore";
 import { useSearchIndex } from "@/lib/searchIndexClient";
@@ -10,7 +10,7 @@ import { useSearchIndex } from "@/lib/searchIndexClient";
 interface SearchBoxProps {
   placeholder?: string;
   defaultValue?: string;
-  /** 検索する自治体。未指定なら既定の地域(layout.tsx の SearchIndexProvider) */
+  /** 検索する自治体。未指定なら表示中のページの自治体(PageShell)、それもなければ既定の地域(layout.tsx) */
   target?: SearchIndexTarget;
 }
 
@@ -32,7 +32,8 @@ export default function SearchBox({ placeholder, defaultValue, target: targetPro
   const router = useRouter();
   const today = useJapanToday();
   const defaultTarget = useDefaultSearchTarget();
-  const target = targetProp ?? defaultTarget;
+  const currentTarget = useCurrentSearchTarget();
+  const target = targetProp ?? currentTarget ?? defaultTarget;
   const isOtherMunicipality = target !== undefined && target.municipalityId !== defaultTarget?.municipalityId;
   const indexState = useSearchIndex(wantsSuggestions ? target?.municipalityId : undefined, target?.version);
 

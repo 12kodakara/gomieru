@@ -84,6 +84,16 @@ export function getSearchIndexVersion(municipalityId: string): string | undefine
   return json && createHash("sha256").update(json).digest("hex").slice(0, 12);
 }
 
+/**
+ * 検索欄・検索結果に渡す自治体と索引の版。公開中でない自治体は版なし(取得すると「対応していない地域」になり、
+ * 他の自治体で補わない)。
+ */
+export function getSearchTarget(municipalityId: string): { municipalityId: string; version?: string } {
+  return isMunicipalityPublished(municipalityId)
+    ? { municipalityId, version: getSearchIndexVersion(municipalityId) }
+    : { municipalityId };
+}
+
 /** 公開中の全自治体を対象にした検索(テスト・回帰確認用)。自治体ごとの索引で検索し、自治体の順に並べる。 */
 export function searchItems(rawQuery: string, today: string): SearchResult[] {
   const results: SearchResult[] = [];

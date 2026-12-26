@@ -1,11 +1,11 @@
-import { getMunicipalityById, getMunicipalityPath, getPrefectureById } from "./municipality";
+import { getMunicipalityById, getMunicipalityListPath, getMunicipalityPath, getPrefectureById } from "./municipality";
 import { isMunicipalityPublished } from "./publication";
 import type { Municipality, Prefecture } from "./types";
 
 /**
  * サイトが主に扱う地域(メニューの「現在の地域」・トップ・フッター・404・検索ページの既定)。
  * データが足りないときの代わりではない。この自治体が見つからなければ、地域のリンクは出さない。
- * 対応自治体が増えたら、ページごとの地域に置き換える(このIDだけを変えれば既定も変わる)。
+ * 自治体のページ(自治体・品目・品目一覧)では、そのページの自治体を使う(PageShell の municipalityId)。
  */
 export const DEFAULT_MUNICIPALITY_ID = "fukuoka-city";
 
@@ -27,7 +27,7 @@ export function buildRegionLinks(municipality: Municipality, prefecture: Prefect
     prefectureName: prefecture.name,
     prefecturePath: `/${prefecture.id}/`,
     municipalityPath,
-    listPath: `${municipalityPath}list/`,
+    listPath: getMunicipalityListPath(municipality),
   };
 }
 

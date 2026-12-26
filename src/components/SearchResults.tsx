@@ -12,6 +12,8 @@ import type SearchResultDetailComponent from "./SearchResultDetail";
 import { searchIndex } from "@/lib/searchCore";
 import { loadItemDetail, type ItemDetail } from "@/lib/itemDetailClient";
 import { useSearchIndex } from "@/lib/searchIndexClient";
+import { getMunicipalityListPath, getMunicipalityPath } from "@/lib/municipalityHelpers";
+import { useRegionNavOverride } from "./PageShellFrame";
 
 /**
  * 静的エクスポート(output: "export")では searchParams をサーバー側で読めないため、
@@ -96,7 +98,31 @@ export default function SearchResults({ region }: SearchResultsProps) {
   const singleResult = results.length === 1 ? results[0] : undefined;
   const [detailRetryCount, setDetailRetryCount] = useState(0);
   const detail = useResultDetail(index?.municipality.id, singleResult?.id, index?.detail_version, detailRetryCount);
-  const regionForResults = region && index && region.municipalityId === index.municipality.id ? region : undefined;
+  // 案内に出す地域は、検索している自治体(読み込んだ索引の自治体)。既定の地域なら layout 側の値と同じ
+  const regionForResults = index
+    ? region && region.municipalityId === index.municipality.id
+      ? region
+      : {
+          municipalityId: index.municipality.id,
+          municipalityName: index.municipality.name,
+          listPath: getMunicipalityListPath(index.municipality),
+        }
+    : undefined;
+  // 既定以外の自治体を指定したときは、メニューの「現在の地域」もその自治体にする(読み込むまでは出さない)
+  const isOtherMunicipality = target !== undefined && target.municipalityId !== defaultTarget?.municipalityId;
+  useRegionNavOverride(
+    requestedMunicipalityId === undefined || !isOtherMunicipality
+      ? target
+        ? undefined
+        : null
+      : index && index.municipality.id === target.municipalityId
+        ? {
+            municipalityName: index.municipality.name,
+            municipalityPath: getMunicipalityPath(index.municipality),
+            listPath: getMunicipalityListPath(index.municipality),
+          }
+        : null,
+  );
 
   let body: React.ReactNode;
   if (query === "") {

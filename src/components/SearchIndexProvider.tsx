@@ -21,3 +21,17 @@ export function SearchIndexProvider({ target, children }: { target?: SearchIndex
 export function useDefaultSearchTarget(): SearchIndexTarget | undefined {
   return useContext(SearchIndexContext);
 }
+
+/**
+ * 表示中のページの自治体(自治体ページ・品目ページ・品目一覧)。PageShell(サーバー側)が渡す。
+ * ページ内の検索欄は、指定がなければこの自治体を検索する。自治体のページでなければ undefined(既定の地域)。
+ */
+const CurrentSearchTargetContext = createContext<SearchIndexTarget | undefined>(undefined);
+
+export function CurrentSearchTargetProvider({ target, children }: { target: SearchIndexTarget; children: ReactNode }) {
+  return <CurrentSearchTargetContext.Provider value={target}>{children}</CurrentSearchTargetContext.Provider>;
+}
+
+export function useCurrentSearchTarget(): SearchIndexTarget | undefined {
+  return useContext(CurrentSearchTargetContext);
+}

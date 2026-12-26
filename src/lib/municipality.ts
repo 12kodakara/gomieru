@@ -30,4 +30,4 @@ export function getMunicipalityById(id: string): Municipality | undefined {
 }
 
 // 自治体オブジェクトだけを使う関数は municipalityHelpers.ts にある(クライアント部品はそちらを使う)
-export { getCategoryById, getMunicipalityPath } from "./municipalityHelpers";
+export { getCategoryById, getMunicipalityListPath, getMunicipalityPath } from "./municipalityHelpers";

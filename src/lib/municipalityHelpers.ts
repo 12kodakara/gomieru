@@ -9,6 +9,11 @@ export function getMunicipalityPath(municipality: Pick<Municipality, "id" | "pre
   return `/${municipality.prefecture_id}/${municipality.id}/`;
 }
 
+/** 自治体の品目一覧のURL */
+export function getMunicipalityListPath(municipality: Pick<Municipality, "id" | "prefecture_id">): string {
+  return `${getMunicipalityPath(municipality)}list/`;
+}
+
 export function getCategoryById(municipality: Pick<Municipality, "categories">, categoryId: string): Category | undefined {
   return municipality.categories.find((c) => c.id === categoryId);
 }

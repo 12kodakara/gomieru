@@ -46,7 +46,7 @@ export default async function ItemListPage({ params }: ItemListPageProps) {
   const totalCount = items.length;
 
   return (
-    <PageShell>
+    <PageShell municipalityId={municipality.id}>
       <div className="py-6">
         <Breadcrumbs
           items={[

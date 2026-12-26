@@ -15,5 +15,29 @@
       { "id": "not-collected", "name": "市で収集しないもの", "color": "gray" },
       { "id": "koshi", "name": "古紙", "color": "green" }
     ]
+  },
+  {
+    "id": "kitakyushu-city",
+    "prefecture_id": "fukuoka",
+    "name": "北九州市",
+    "name_kana": "きたきゅうしゅうし",
+    "categories": [
+      { "id": "katei-gomi", "name": "家庭ごみ", "color": "blue", "collection_method": "station" },
+      { "id": "kan-bin", "name": "かん・びん", "color": "orange", "collection_method": "station" },
+      { "id": "pet-bottle", "name": "ペットボトル", "color": "orange", "collection_method": "station" },
+      { "id": "plastic", "name": "プラスチック", "color": "green", "collection_method": "station" },
+      { "id": "sodai", "name": "粗大ごみ", "color": "purple", "collection_method": "application" },
+      { "id": "kami-pack", "name": "紙パック", "color": "sky", "collection_method": "collection_box" },
+      { "id": "tray", "name": "トレイ", "color": "sky", "collection_method": "collection_box" },
+      { "id": "komono-kinzoku", "name": "小物金属", "color": "sky", "collection_method": "collection_box" },
+      { "id": "keiko-kan", "name": "蛍光管", "color": "sky", "collection_method": "collection_box" },
+      { "id": "suigin", "name": "水銀体温計・水銀血圧計・水銀温度計", "color": "sky", "collection_method": "collection_box" },
+      { "id": "kogata-denshi", "name": "小型電子機器", "color": "sky", "collection_method": "collection_box" },
+      { "id": "denchi", "name": "電池類", "color": "sky", "collection_method": "collection_box" },
+      { "id": "shokuyo-abura", "name": "食用油", "color": "sky", "collection_method": "collection_box" },
+      { "id": "furugi", "name": "古着", "color": "sky" },
+      { "id": "koshi", "name": "古紙", "color": "red" },
+      { "id": "not-collected", "name": "市が収集しないもの", "color": "gray", "collection_method": "not_collected" }
+    ]
   }
 ]

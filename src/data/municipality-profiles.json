@@ -36,5 +36,72 @@
       "not-collected": { "description": "事業系ごみ・処理困難物等、市で収集しないもの", "icon": "box" },
       "koshi": { "description": "新聞・雑誌・段ボール等の古紙類", "icon": "newspaper" }
     }
+  },
+  "kitakyushu-city": {
+    "local_government_code": "401005",
+    "official_site_url": "https://www.city.kitakyushu.lg.jp/",
+    "waste_info_url": "https://www.city.kitakyushu.lg.jp/contents/924_10025.html",
+    "waste_info_name": "「資源」と「ごみ」の分け方・出し方（北九州市）",
+    "contact": {
+      "name": "北九州市 環境局 業務課",
+      "phone": "093-582-2180"
+    },
+    "publication_status": "unpublished",
+    "features": [],
+    "popular_item_ids": [],
+    "data_sources": [
+      {
+        "id": "daijiten-2018-opendata",
+        "title": "北九州市 家庭ごみの分け方・出し方『分別大事典』（平成30年1月発行）",
+        "url": "https://data.bodik.jp/dataset/401005_bunbetsudaijiten",
+        "kind": "open_data",
+        "publisher": "北九州市",
+        "usage_terms": "open_license",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.ja",
+        "modified": true,
+        "updated_at": "2025-03-28",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "daijiten-2026",
+        "title": "家庭ごみの分け方・出し方 日本語版「分別大事典」（令和8年3月発行）",
+        "url": "https://www.city.kitakyushu.lg.jp/files/000805044.pdf",
+        "kind": "official_site",
+        "publisher": "北九州市",
+        "usage_terms": "unconfirmed",
+        "modified": true,
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "city-site",
+        "title": "「資源」と「ごみ」の分け方・出し方 - 北九州市",
+        "url": "https://www.city.kitakyushu.lg.jp/contents/924_10025.html",
+        "kind": "official_site",
+        "publisher": "北九州市",
+        "usage_terms": "unconfirmed",
+        "modified": true,
+        "updated_at": "2026-08-28",
+        "checked_at": "2026-12-27"
+      }
+    ],
+    "category_display": {
+      "katei-gomi": { "description": "資源化物や粗大ごみに当たらず、市の指定袋に入るもの。生ごみ・紙くず・陶器・ガラスなど", "icon": "trash-bag" },
+      "kan-bin": { "description": "飲み物や食料品などの空きかん・空きびん", "icon": "bottle" },
+      "pet-bottle": { "description": "飲み物・しょうゆなどのPETマークがあるボトル。キャップとラベルは外してプラスチックへ", "icon": "bottle" },
+      "plastic": { "description": "プラスチック製の容器・包装と、プラスチックだけでできた一辺50cm未満の製品", "icon": "recycle" },
+      "sodai": { "description": "粗大ごみとして定められたものと、45Lの指定袋に入らない大きさのもの（有料）", "icon": "sofa" },
+      "kami-pack": { "description": "牛乳などの飲料用紙パックのうち、内側が白いもの", "icon": "recycle" },
+      "tray": { "description": "発泡スチロール製の食品トレイ。プラスチックの日にも出せる", "icon": "recycle" },
+      "komono-kinzoku": { "description": "なべ・やかん・フライパンなど、主に金属でできていて金属部分が30cm程度までのもの" },
+      "keiko-kan": { "description": "環型・直型の蛍光管。割れたもの・電球・電球型・LEDは対象外" },
+      "suigin": { "description": "水銀を使った体温計・血圧計・温度計。区役所・出張所の専用ボックスで回収" },
+      "kogata-denshi": { "description": "スマートフォン・デジタルカメラなど、25cm×8.5cmの投入口に入る小型の電化製品", "icon": "plug" },
+      "denchi": { "description": "乾電池・充電式電池・ボタン電池・モバイルバッテリーなど" },
+      "shokuyo-abura": { "description": "家庭で使い終わった、常温で液体の植物性の油" },
+      "furugi": { "description": "家庭で不用になった洗濯済みの衣類など。回収ボックスや地域の回収に出す" },
+      "koshi": { "description": "新聞・雑誌・段ボール・雑がみ。地域の集団資源回収、市民センター、店頭回収などに出す", "icon": "newspaper" },
+      "not-collected": { "description": "家電リサイクル法の対象品目や、消火器・灯油などの危険物", "icon": "box" }
+    }
   }
 }

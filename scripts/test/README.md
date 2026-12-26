@@ -41,6 +41,7 @@ out/ がない場合、SEOテストはスキップされる(skipped に表示)�
 | `municipalities/fukuoka-city/rule-change.test.mjs` | 福岡市: 2027年2月1日の切替、日本時間の日付境界、判定保留品目、ブラウザ側の日付の切り替え経路(閲覧時点の日本の日付・部品が独自に日付を求めない) |
 | `municipalities/fukuoka-city/plastic-checker.test.mjs` | 福岡市: プラスチック分別判定の全経路 |
 | `municipalities/fukuoka-city/profile.test.mjs` | 福岡市: 管理情報(基本情報・団体コード・よく調べる品目・機能)と、プラスチック分別の案内文が移行前の表示内容と一致すること |
+| `municipalities/kitakyushu-city/profile.test.mjs` | 北九州市(未公開): 公式の16区分と説明、福岡市の説明・制度変更・機能を引き継いでいないこと、出典の利用条件、公開対象のファイルに入らないこと |
 
 共通テストは `src/data/municipalities.json` の全自治体を自動で対象にする。自治体固有のテストは `municipalities/<自治体ID>/` に置く。
 

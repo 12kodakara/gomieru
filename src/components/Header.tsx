@@ -13,7 +13,7 @@ export default function Header() {
       <div className="relative mx-auto flex max-w-5xl items-center px-4 py-2 sm:px-6">
         <Link href="/" className="flex items-center gap-2 rounded-md text-brand-strong">
           <LogoMark className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
-          <span className="text-[26px] font-bold leading-none tracking-wide sm:text-[30px]">{SITE_NAME}</span>
+          <span className="font-logo text-[26px] font-bold leading-none tracking-wide sm:text-[30px]">{SITE_NAME}</span>
         </Link>
       </div>
     </header>

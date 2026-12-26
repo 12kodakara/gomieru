@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BIZ_UDPGothic } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,25 +11,26 @@ import { getSearchIndexVersion } from "@/lib/search";
 import { todayInJapan } from "@/lib/ruleChange";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
-// 自治体の生活情報冊子のような可読性・信頼感を優先し、UDフォントを採用。
-// このフォントは400/700しか提供されないため、見出しもfont-boldまでに留める。
+// 本文・見出しはOSの標準フォント(globals.cssの --font-sans。WindowsはBIZ UDPゴシックを優先)を使い、
+// Webフォントは配信しない(PERF-05B)。本文用のWebフォントは1ページ200〜530KBあり、
+// 低速回線で表示を大きく遅らせていたため。
 //
-// preload: false の理由(パフォーマンス改善 第1回)。
-// BIZ UDPGothicはGoogle Fonts側の subset 区分が "latin" しかなく、
-// この1subsetの中に日本語ではほぼ使われないCJK拡張漢字まで含む
-// 全Unicode-rangeが124ファイル×2ウェイト(計248ファイル)に分割されている。
-// next/font/googleは既定(preload: true)だと、そのうち実際のページ内容に
-// 関係なく大半のファイル(検証時点で122ファイル・約2MB)を毎回preloadしてしまう。
-// preload: false にしても@font-face自体は残るため、
-// 実際に画面上で使われる文字のUnicode-rangeに一致するファイルだけが
-// 通常の優先度でオンデマンドに読み込まれるようになり、日本語表示・
-// display:"swap"によるフォールバック挙動・レイアウトは変わらない。
-const bizUDPGothic = BIZ_UDPGothic({
-  weight: ["400", "700"],
-  subsets: ["latin"],
+// ロゴ「ごみえる」だけは現行のデザインを保つため、BIZ UDPGothic Bold から
+// この4文字だけを取り出したサブセット(約1.6KB・ヒンティングなし)を使う。
+// - 元: Google Fonts の BIZUDPGothic-Bold.ttf(SIL Open Font License 1.1、Reserved Font Name なし)
+// - 作成: fonttools の pyftsubset で「ごみえる」の4文字・WOFF2・ヒンティングなし。
+//   著作権表示とライセンス文はフォント内(name テーブル)に保持し、同じフォルダに OFL.txt を置く。
+// - サイト名を変える場合は、新しい文字でサブセットを作り直す。
+const logoFont = localFont({
+  src: "./fonts/biz-udpgothic-bold-logo.woff2",
+  weight: "700",
+  style: "normal",
   display: "swap",
-  preload: false,
-  variable: "--font-biz-udp",
+  // ロゴ用の1ファイルだけなので先読みする(全ページのヘッダーで使う)
+  preload: true,
+  // 4文字だけのフォントのため、Arialによる代替フォントの寸法調整は使わない(漢字・かなはOSのフォントで代替)
+  adjustFontFallback: false,
+  variable: "--font-logo-face",
 });
 
 const DEFAULT_TITLE = `${SITE_TAGLINE}｜${SITE_NAME}`;
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     : undefined;
 
   return (
-    <html lang="ja" className={`h-full ${bizUDPGothic.variable}`}>
+    <html lang="ja" className={`h-full ${logoFont.variable}`}>
       <head>
         {/* Google AdSense（サイト所有権確認用）。全ページ共通のためルートレイアウトに置く。 */}
         <script

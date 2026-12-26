@@ -26,18 +26,43 @@
   --color-decor: var(--decor);
   --color-field: var(--field);
   --color-line: var(--line);
+  /*
+   * 本文・見出しはOSの標準フォント(PERF-05B。Webフォントは配信しない)。
+   * Windows 10以降: BIZ UDPゴシック / macOS・iOS: ヒラギノ角ゴ / Android: Noto Sans CJK JP(Noto Sans JP)。
+   * BIZ UDPゴシックがない古いWindowsはメイリオ・游ゴシック。
+   */
   --font-sans:
-    var(--font-biz-udp),
     "BIZ UDPGothic",
     "BIZ UDPゴシック",
-    "Yu Gothic",
+    "Hiragino Sans",
     "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP",
+    "Noto Sans CJK JP",
+    Meiryo,
+    "Yu Gothic",
+    YuGothic,
     sans-serif;
+  /* ロゴ「ごみえる」だけ、BIZ UDPGothic Boldの4文字サブセット(layout.tsxのlogoFont) */
+  --font-logo: var(--font-logo-face), var(--font-sans);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  /*
+   * 約物(「」、。など)を詰めて組む。BIZ UDPゴシックは元々プロポーショナルで変化しないが、
+   * ヒラギノ・Noto Sans CJKでは約物が全角幅になり改行が増えるため(PERF-05Aで確認)。
+   */
+  font-feature-settings: "palt";
+}
+
+/* 入力欄・ボタン等のフォーム部品とロゴには約物詰めを適用しない(寸法・入力中の文字幅を変えない) */
+input,
+textarea,
+select,
+button,
+.font-logo {
+  font-feature-settings: normal;
 }
 
 /*

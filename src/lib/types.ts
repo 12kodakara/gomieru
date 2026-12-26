@@ -54,14 +54,40 @@ export type MunicipalityFeature =
   | "battery-devices-guide"
   | "rule-changes";
 
-/** 自治体データの出典。オープンデータを使う場合はライセンスを記録する。 */
+/**
+ * 資料ごとの利用条件。自治体から得た利用許可(MunicipalityProfile.usage_permission)とは別に、資料1件ずつ書く。
+ * - open_license: オープンライセンスの資料(CC BY 4.0 など)。ライセンスと帰属表示が必要
+ * - permission: 自治体から個別に得た利用許可の範囲に入ることを確認した資料
+ * - official_public: その他の公式公開情報。事実を独自の文章で書き、リンクで出典を示す
+ * - unconfirmed: 利用条件が未確認(未記入も同じ扱い)。この資料を根拠にした品目は公開できない
+ * 記載の内容が資料の間で食い違う場合は、利用条件ではなく品目の data_status を unverified にして表す。
+ */
+export const SOURCE_USAGE_TERMS = ["open_license", "permission", "official_public", "unconfirmed"] as const;
+export type SourceUsageTerms = (typeof SOURCE_USAGE_TERMS)[number];
+
+/**
+ * 自治体データの出典(資料単位)。確認できていないライセンス・日付は書かない(自動で補わない)。
+ * 公開されていない資料は出典にしない。
+ */
 export interface MunicipalityDataSource {
+  /** 品目の source_refs から参照するID(自治体の中で一意) */
+  id?: string;
   title: string;
   url: string;
   kind: "official_site" | "open_data";
+  /** 情報提供元(例: "北九州市") */
+  publisher?: string;
+  usage_terms?: SourceUsageTerms;
   /** 例: "CC BY 4.0"。公式に確認できたものだけを書く */
   license?: string;
   license_url?: string;
+  /** 当サイトで編集・加工しているか(open_license では必須) */
+  modified?: boolean;
+  /** 資料に指定された帰属表示(指定がある場合だけ、そのまま書く) */
+  attribution?: string;
+  /** 資料の発行日・更新日(YYYY-MM-DD) */
+  updated_at?: string;
+  /** 利用条件と内容を確認した日(YYYY-MM-DD) */
   checked_at?: string;
 }
 
@@ -102,6 +128,16 @@ export interface MunicipalityProfile {
   /** 「よく調べる品目」に出す品目ID(この自治体のverified品目) */
   popular_item_ids?: string[];
   data_sources?: MunicipalityDataSource[];
+  /**
+   * 自治体から個別に得た利用許可の状況(自治体単位)。資料ごとのライセンスではない。
+   * 状況だけを書き、個人の連絡先は書かない。
+   */
+  usage_permission?: { status: "requested" | "granted"; confirmed_at?: string };
+  /**
+   * 出典の利用条件の管理(usage_terms・source_refs)を始める前に公開した自治体だけ true。
+   * 品目の source_refs と出典の usage_terms を必須にしない。新しい自治体には付けない。
+   */
+  source_terms_legacy?: true;
   /** 分別区分ごとの説明・アイコン(キーはこの自治体の分別区分ID) */
   category_display?: Record<string, CategoryDisplay>;
 }
@@ -332,6 +368,8 @@ export interface WasteItem {
   source_url?: string;
   source_checked_at?: string;
   source_excerpt?: string;
+  /** 根拠にした資料のID(この自治体の data_sources の id)。source_url は、その資料の中の該当ページを書く */
+  source_refs?: string[];
   data_status: DataStatus;
   rule_change?: RuleChange;
   bulky_fee?: BulkyWasteFee;

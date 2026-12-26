@@ -5,7 +5,7 @@ import ItemConclusion from "@/components/ItemConclusion";
 import PageShell from "@/components/PageShell";
 import SearchBox from "@/components/SearchBox";
 import { getItemById, getItemsByMunicipality } from "@/lib/items";
-import { getRelatedItemLinks } from "@/lib/itemViewData";
+import { getAttributionsForItem, getRelatedItemLinks } from "@/lib/itemViewData";
 import { getCategoryById, getPrefectureById } from "@/lib/municipality";
 import { getMunicipalityFeatureSet, hasMunicipalityFeature } from "@/lib/municipalityProfile";
 import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
@@ -72,6 +72,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
 
   const prefecture = getPrefectureById(prefectureId);
   const featureSet = getMunicipalityFeatureSet(municipality.id);
+  const attributions = getAttributionsForItem(item);
 
   return (
     <PageShell municipalityId={municipality.id}>
@@ -95,6 +96,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
             related={getRelatedItemLinks(item, municipality, featureSet)}
             municipality={municipality}
             featureSet={featureSet}
+            {...(attributions && { attributions })}
           />
         </div>
 

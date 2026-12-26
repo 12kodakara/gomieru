@@ -178,6 +178,9 @@ export function checkMunicipality(id, dataDir, { asPublished = false } = {}) {
   const notes = [];
   for (const c of municipality.categories) if (!display[c.id]?.description) notes.push(`分別区分 "${c.id}" の説明(category_display)が未設定です(自治体ページの概要欄が空になります)`);
   if (items.some((i) => i.data_status !== "verified" && !i.draft_reason)) notes.push("下書き・未確認の品目に draft_reason がないものがあります");
+  for (const s of state.profiles[id]?.data_sources ?? []) {
+    if (!s.usage_terms || s.usage_terms === "unconfirmed") notes.push(`出典「${s.title}」の利用条件(usage_terms)が未確認です(この資料を根拠にした品目は公開できません)`);
+  }
   if (asPublished) {
     notes.push("公開するときは、データの登録表(src/lib/municipalityData.ts・municipalityRules.ts・searchExclusions.ts)への登録が必要です(手作業)");
     notes.push("公開するときは、その自治体の検索の確認テスト(scripts/test/municipalities/<自治体ID>/)を追加してください(手作業)");

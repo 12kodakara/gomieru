@@ -5,9 +5,11 @@ import { BULKY_FEE_DATA, ITEM_DATA, RULE_CHANGE_DATA, type BulkyWasteFeeFile, ty
 import { RULE_DATA } from "./municipalityRules";
 import { getMunicipalityProfiles } from "./municipalityProfile";
 import { DEFAULT_MUNICIPALITY_ID } from "./region";
+import { todayInJapan } from "./ruleChange";
 import { normalizeQuery } from "./searchCore";
 import { SEARCH_EXCLUSION_DATA, type SearchExclusionFile } from "./searchExclusions";
-import { CATEGORY_ICON_KEYS, COLLECTION_METHODS, type Municipality, type MunicipalityFeature, type MunicipalityProfile, type MunicipalityRules, type Prefecture, type WasteItem } from "./types";
+import { hasConfirmedTerms } from "./sourceAttribution";
+import { CATEGORY_ICON_KEYS, COLLECTION_METHODS, SOURCE_USAGE_TERMS, type Municipality, type MunicipalityFeature, type MunicipalityProfile, type MunicipalityRules, type Prefecture, type WasteItem } from "./types";
 import { validateItems } from "./validateItems";
 
 /**
@@ -86,6 +88,57 @@ export function isValidLocalGovernmentCode(code: string): boolean {
   if (!/^\d{6}$/.test(code)) return false;
   const sum = [6, 5, 4, 3, 2].reduce((total, weight, i) => total + Number(code[i]) * weight, 0);
   return (11 - (sum % 11)) % 10 === Number(code[5]);
+}
+
+/** 確認日・更新日として正しいか(実在する日付で、未来の日付ではない) */
+function isPastOrToday(value: string): boolean {
+  return isValidDate(value) && value <= todayInJapan();
+}
+
+/** 名前とURLの対応を確かめるライセンス(CC 4.0 国際)。例: "CC BY 4.0" → /licenses/by/4.0/ */
+const CC_LICENSE_PATTERN = /^CC (BY(?:-(?:NC|SA|ND))*) 4\.0$/;
+
+function isLicenseUrlConsistent(license: string, url: string): boolean {
+  const cc = CC_LICENSE_PATTERN.exec(license);
+  const u = new URL(url);
+  const isCcUrl = /(^|\.)creativecommons\.org$/.test(u.hostname);
+  if (!cc) return !isCcUrl;
+  return isCcUrl && u.pathname.startsWith(`/licenses/${cc[1].toLowerCase()}/4.0/`);
+}
+
+/** 出典(data_sources)と利用許可(usage_permission)の検証。資料単位の条件と自治体単位の許可を分けて確かめる。 */
+function validateSources(profile: MunicipalityProfile): string[] {
+  const messages: string[] = [];
+  const sources = profile.data_sources ?? [];
+  const permission = profile.usage_permission;
+  if (permission) {
+    if (permission.status !== "requested" && permission.status !== "granted") messages.push(`利用許可(usage_permission)の status "${String(permission.status)}" が不正です`);
+    if (permission.confirmed_at !== undefined && !isPastOrToday(permission.confirmed_at)) messages.push("利用許可(usage_permission)の confirmed_at は、今日までの実在する日付を YYYY-MM-DD で書いてください");
+  }
+  for (const dup of duplicates(sources.flatMap((s) => (s.id === undefined ? [] : [s.id])))) messages.push(`出典ID "${dup}" が重複しています`);
+  for (const s of sources) {
+    const label = `出典「${s.title || s.url}」`;
+    if (!s.title || !isHttpUrl(s.url)) messages.push("出典(data_sources)には title と URL が必要です");
+    if (s.id !== undefined && !ID_PATTERN.test(s.id)) messages.push(`${label}の id "${s.id}" は英小文字・数字・ハイフンで書いてください`);
+    for (const field of ["checked_at", "updated_at"] as const) {
+      const value = s[field];
+      if (value !== undefined && !isPastOrToday(value)) messages.push(`${label}の ${field} は、今日までの実在する日付を YYYY-MM-DD で書いてください`);
+    }
+    if (s.usage_terms !== undefined && !SOURCE_USAGE_TERMS.includes(s.usage_terms)) messages.push(`${label}の usage_terms "${String(s.usage_terms)}" が不正です`);
+    if (s.usage_terms === "open_license") {
+      const missing = (["publisher", "license", "license_url", "checked_at"] as const).filter((field) => !s[field]?.trim());
+      if (missing.length > 0) messages.push(`${label}はオープンライセンスですが、${missing.join("・")} がありません`);
+      if (typeof s.modified !== "boolean") messages.push(`${label}はオープンライセンスですが、加工・編集の有無(modified)がありません`);
+    } else if (s.license !== undefined || s.license_url !== undefined) {
+      messages.push(`${label}にライセンスがありますが、usage_terms が open_license ではありません`);
+    }
+    if (s.license_url !== undefined && !isHttpUrl(s.license_url)) messages.push(`${label}の license_url がURLの形式ではありません`);
+    else if (s.license && s.license_url && !isLicenseUrlConsistent(s.license, s.license_url)) messages.push(`${label}のライセンス "${s.license}" と license_url が一致しません`);
+    if (s.usage_terms === "permission" && permission?.status !== "granted") messages.push(`${label}は permission ですが、自治体の利用許可(usage_permission)が granted ではありません`);
+  }
+  // 出典・利用許可に個人の連絡先を残さない
+  if (/[^\s@"]+@[^\s@"]+\.[^\s@"]+/.test(JSON.stringify([sources, permission ?? null]))) messages.push("出典・利用許可にメールアドレスを書かないでください");
+  return messages;
 }
 
 function duplicates(values: string[]): string[] {
@@ -170,10 +223,7 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
         if (!KNOWN_FEATURES.includes(f)) add(id, `未知の機能 "${f}" が指定されています`);
       }
       for (const f of duplicates(profile.features ?? [])) add(id, `機能 "${f}" が重複しています`);
-      for (const s of profile.data_sources ?? []) {
-        if (!s.title || !isHttpUrl(s.url)) add(id, "出典(data_sources)には title と URL が必要です");
-        if (s.checked_at !== undefined && !DATE_PATTERN.test(s.checked_at)) add(id, "出典の checked_at は YYYY-MM-DD で書いてください");
-      }
+      for (const message of validateSources(profile)) add(id, message);
       // 分別区分の説明・アイコンは、この自治体の区分だけに書く(他の自治体の区分IDを混ぜない)
       for (const [categoryId, display] of Object.entries(profile.category_display ?? {})) {
         if (!categoryIds.has(categoryId)) add(id, `分別区分の表示(category_display)の区分 "${categoryId}" は ${id} に定義されていません`);
@@ -189,6 +239,7 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
     const itemById = new Map(rawItems.map((i) => [i.id, i]));
     const verifiedIds = new Set(rawItems.filter((i) => i.data_status === "verified").map((i) => i.id));
     for (const dup of duplicates(rawItems.map((i) => i.id))) add(id, `品目ID "${dup}" が重複しています`);
+    const sourceById = new Map((profile?.data_sources ?? []).flatMap((s) => (s.id === undefined ? [] : [[s.id, s] as const])));
     for (const item of rawItems) {
       if (item.municipality_id !== id) {
         add(id, `品目 "${item.id}" の municipality_id が "${item.municipality_id}" です(登録先は ${id})`);
@@ -207,7 +258,14 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
         const url = item.source_url ?? item.official_url;
         if (url !== undefined && !isHttpUrl(url)) add(id, `品目 "${item.id}" の出典URLがURLの形式ではありません`);
         const checked = item.source_checked_at ?? item.last_checked;
-        if (checked !== undefined && !isValidDate(checked)) add(id, `品目 "${item.id}" の確認日は実在する日付を YYYY-MM-DD で書いてください`);
+        if (checked !== undefined && !isPastOrToday(checked)) add(id, `品目 "${item.id}" の確認日は実在する日付を YYYY-MM-DD で書いてください(未来の日付は不可)`);
+        if (!item.source_refs?.length && profile && !profile.source_terms_legacy) add(id, `品目 "${item.id}" に、根拠にした資料(source_refs)がありません`);
+      }
+      // 根拠にした資料: この自治体の出典だけを参照し、公開する品目には利用条件を確認した資料だけを使う
+      for (const ref of item.source_refs ?? []) {
+        const source = sourceById.get(ref);
+        if (!source) add(id, `品目 "${item.id}" の出典 "${ref}" が ${id} の出典(data_sources)にありません`);
+        else if (item.data_status === "verified" && !hasConfirmedTerms(source)) add(id, `品目 "${item.id}" は、利用条件が未確認の出典 "${ref}" を根拠にしているため公開できません`);
       }
     }
 
@@ -305,6 +363,9 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
         if (typeof value !== "string" || value.trim() === "") add(id, `公開する自治体に${label}がありません`);
       }
       if (!profile.data_sources || profile.data_sources.length === 0) add(id, "公開する自治体に出典(data_sources)がありません");
+      if (!profile.source_terms_legacy) {
+        for (const s of profile.data_sources ?? []) if (!hasConfirmedTerms(s)) add(id, `公開する自治体の出典「${s.title}」の利用条件(usage_terms)が未確認です`);
+      }
       if (!profile.popular_item_ids || profile.popular_item_ids.length === 0) add(id, "公開する自治体によく調べる品目(popular_item_ids)がありません");
       if (m.categories.length === 0) add(id, "公開する自治体に分別区分がありません");
       if (verifiedIds.size === 0) add(id, "公開する自治体に公開できる(verified)品目がありません");

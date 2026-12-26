@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { withoutDisabledRuleChange, type MunicipalityFeatureSet } from "./features";
 import { getItemById, getItemPath, getItemsByMunicipality, getChangedItems, getRelatedItems } from "./items";
-import { getMunicipalityFeatureSet } from "./municipalityProfile";
+import { getMunicipalityFeatureSet, getMunicipalityProfile } from "./municipalityProfile";
 import { isMunicipalityPublished } from "./publication";
 import { getMunicipalityById } from "./municipality";
 import { toIndexChange } from "./searchCore";
+import { getItemAttributions, type SourceAttributionView } from "./sourceAttribution";
 import type { ItemLink, ItemSummary, RelatedItemLinks } from "./itemViews";
 import type { Municipality, WasteItem } from "./types";
 
@@ -71,6 +72,13 @@ export interface ItemDetailPayload {
   municipality_id: string;
   item: WasteItem;
   related: RelatedItemLinks;
+  /** 帰属表示が必要な出典(CC BY 4.0 など)がある品目だけ */
+  attributions?: SourceAttributionView[];
+}
+
+/** 品目の帰属表示(同じ自治体の出典だけを見る)。対象の出典がなければ undefined */
+export function getAttributionsForItem(item: WasteItem): SourceAttributionView[] | undefined {
+  return getItemAttributions(item, getMunicipalityProfile(item.municipality_id)?.data_sources);
 }
 
 /** 公開中の自治体の公開品目だけ。それ以外は undefined(他の自治体の品目で補わない)。 */
@@ -79,10 +87,12 @@ export function getItemDetail(municipalityId: string, itemId: string): ItemDetai
   const municipality = getMunicipalityById(municipalityId);
   const item = getItemById(municipalityId, itemId);
   if (!municipality || !item) return undefined;
+  const attributions = getAttributionsForItem(item);
   return {
     municipality_id: municipalityId,
     item,
     related: getRelatedItemLinks(item, municipality, getMunicipalityFeatureSet(municipalityId)),
+    ...(attributions && { attributions }),
   };
 }
 

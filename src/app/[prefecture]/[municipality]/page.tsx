@@ -8,15 +8,17 @@ import PageShell from "@/components/PageShell";
 import PlasticSortingSection from "@/components/PlasticSortingSection";
 import PracticalGuides from "@/components/PracticalGuides";
 import SearchBox from "@/components/SearchBox";
+import SourceAttribution from "@/components/SourceAttribution";
 import { getPrefectureById } from "@/lib/municipality";
 import { getItemsByMunicipality } from "@/lib/items";
 import { getChangedItemLinks, getItemLinksByIds, getItemSummaries } from "@/lib/itemViewData";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
-import { getCategoryDescriptions, getMunicipalityFeatureSet, getPopularItemIds } from "@/lib/municipalityProfile";
+import { getCategoryDescriptions, getMunicipalityFeatureSet, getMunicipalityProfile, getPopularItemIds } from "@/lib/municipalityProfile";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
 import { getSearchIndexVersion } from "@/lib/search";
 import { buildOpenGraph } from "@/lib/site";
+import { toAttributionViews } from "@/lib/sourceAttribution";
 import { assertValidMunicipalityData } from "@/lib/validateMunicipalities";
 
 interface MunicipalityPageProps {
@@ -65,6 +67,8 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
 
   const prefecture = getPrefectureById(prefectureId);
   const basicInfo = getMunicipalityBasicInfo(municipality.id);
+  // 帰属表示が必要な出典(CC BY 4.0 など)。なければ出さない
+  const attributions = toAttributionViews(getMunicipalityProfile(municipality.id)?.data_sources ?? []);
   // 判定結果に出す品目へのリンク(判定の設定にある品目IDの分だけ)
   const checkerItemIds = Object.values(getMunicipalityRules(municipality.id)?.plasticSorting?.checker?.results ?? {}).flatMap(
     (result) => result.item_ids ?? [],
@@ -161,6 +165,13 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
                 </tbody>
               </table>
             </div>
+          </section>
+        )}
+
+        {attributions.length > 0 && (
+          <section className="mt-8">
+            <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">出典・ライセンス</h2>
+            <SourceAttribution sources={attributions} />
           </section>
         )}
       </div>

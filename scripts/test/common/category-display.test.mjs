@@ -87,12 +87,12 @@ describe("出し方の種類(collection_method)", () => {
 function twoCities() {
   const item = (m, id, category) => ({
     id, name: id, aliases: [], category, municipality_id: m, description: "説明", notes: "",
-    source_url: "https://example.invalid/", source_checked_at: "2026-01-01", data_status: "verified",
+    source_url: "https://example.invalid/", source_checked_at: "2026-01-01", source_refs: ["site"], data_status: "verified",
   });
   const profile = (display, code) => ({
     local_government_code: code, official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
     contact: { name: "環境課" }, publication_status: "published", features: [], popular_item_ids: ["a"],
-    data_sources: [{ title: "ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site" }],
+    data_sources: [{ title: "ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site", id: "site", usage_terms: "official_public" }],
     category_display: display,
   });
   return {

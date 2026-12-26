@@ -21,5 +21,13 @@ export default function SearchResultDetail({
   featureSet: MunicipalityFeatureSet;
 }) {
   if (detail.municipality_id !== municipality.id || detail.item.municipality_id !== municipality.id) return null;
-  return <ItemConclusion item={detail.item} related={detail.related} municipality={municipality} featureSet={featureSet} />;
+  return (
+    <ItemConclusion
+      item={detail.item}
+      related={detail.related}
+      municipality={municipality}
+      featureSet={featureSet}
+      attributions={detail.attributions}
+    />
+  );
 }

@@ -20,11 +20,11 @@ const city = (id, prefecture_id) => ({ id, prefecture_id, name: id, name_kana: i
 const profile = (status, code = "999997") => ({
   local_government_code: code, official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
   contact: { name: "環境課" }, publication_status: status, features: [], popular_item_ids: status === "published" ? ["a"] : [],
-  data_sources: [{ title: "出典", url: "https://example.invalid/gomi/", kind: "official_site" }],
+  data_sources: [{ title: "出典", url: "https://example.invalid/gomi/", kind: "official_site", id: "site", usage_terms: "official_public" }],
 });
 const item = (id, municipality_id, extra = {}) => ({
   id, name: id, aliases: [], category: "burnable", municipality_id, description: "説明", notes: "",
-  source_url: "https://example.invalid/", source_checked_at: "2026-01-01", data_status: "verified", ...extra,
+  source_url: "https://example.invalid/", source_checked_at: "2026-01-01", source_refs: ["site"], data_status: "verified", ...extra,
 });
 
 function dataSet() {

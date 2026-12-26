@@ -1,6 +1,7 @@
 "use client";
 
 import type { RelatedItemLinks } from "./itemViews";
+import type { SourceAttributionView } from "./sourceAttribution";
 import type { WasteItem } from "./types";
 
 /**
@@ -13,6 +14,7 @@ export interface ItemDetail {
   municipality_id: string;
   item: WasteItem;
   related: RelatedItemLinks;
+  attributions?: SourceAttributionView[];
 }
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

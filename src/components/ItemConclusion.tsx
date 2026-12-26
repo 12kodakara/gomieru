@@ -5,6 +5,7 @@ import ItemLinkGrid from "./ItemLinkGrid";
 import FormattedText from "./FormattedText";
 import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
+import SourceAttribution from "./SourceAttribution";
 import { categoryColorClasses } from "@/lib/categoryColor";
 import { getCollectionMethodLabel } from "@/lib/collectionMethod";
 import { getItemCheckedAt, getItemSourceTitle, getItemSourceUrl } from "@/lib/itemHelpers";
@@ -13,6 +14,7 @@ import { getItemGuides, withoutDisabledRuleChange, type MunicipalityFeatureSet }
 import { getCategoryById } from "@/lib/municipalityHelpers";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { formatJapaneseDate, getLastDayBefore, isInEffect, resolveItem } from "@/lib/ruleChange";
+import type { SourceAttributionView } from "@/lib/sourceAttribution";
 import type { Municipality, WasteItem } from "@/lib/types";
 
 interface ItemConclusionProps {
@@ -22,6 +24,8 @@ interface ItemConclusionProps {
   municipality: Pick<Municipality, "id" | "prefecture_id" | "name" | "categories">;
   /** 機能の設定。自治体IDが一致しない・未指定なら、自治体固有の案内は出さない */
   featureSet?: MunicipalityFeatureSet;
+  /** 帰属表示が必要な出典(CC BY 4.0 など)。対象の出典がある品目だけ渡す */
+  attributions?: SourceAttributionView[];
 }
 
 // 結論文字が長い場合でもスマホ幅ではみ出さないよう調整する。
@@ -37,7 +41,7 @@ function getConclusionTextSizeClass(text: string): string {
  * 補足情報として小さな表にまとめ、役割を分けて重複表示を避ける。
  * そのあとに出し方・注意点・捨てる以外の方法・公式情報・関連する品目を続ける。
  */
-export default function ItemConclusion({ item: rawItem, related, municipality, featureSet }: ItemConclusionProps) {
+export default function ItemConclusion({ item: rawItem, related, municipality, featureSet, attributions }: ItemConclusionProps) {
   const today = useJapanToday();
   const baseItem = withoutDisabledRuleChange(featureSet, rawItem);
   const item = resolveItem(baseItem, today);
@@ -214,6 +218,7 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
                 <span className="sr-only">(外部サイトが新しいタブで開きます)</span>
               </p>
             ))}
+            {attributions && <SourceAttribution sources={attributions} />}
           </div>
         )}
 

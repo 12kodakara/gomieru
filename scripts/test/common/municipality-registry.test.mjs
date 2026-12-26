@@ -49,7 +49,7 @@ test("管理情報はクライアントのJSに含まれていない(ビルド�
 function baseDataSet() {
   const item = (id, extra = {}) => ({
     id, name: id, aliases: [], category: "burnable", municipality_id: "test-city", description: "説明",
-    notes: "", source_url: "https://example.invalid/", source_checked_at: "2026-01-01", data_status: "verified", ...extra,
+    notes: "", source_url: "https://example.invalid/", source_checked_at: "2026-01-01", source_refs: ["site"], data_status: "verified", ...extra,
   });
   return {
     prefectures: [{ id: "test-pref", name: "テスト県", name_kana: "てすとけん" }],
@@ -58,7 +58,7 @@ function baseDataSet() {
     profiles: { "test-city": {
       local_government_code: "999997", official_site_url: "https://example.invalid/", waste_info_url: "https://example.invalid/gomi/",
       contact: { name: "テスト市 環境課" }, publication_status: "published", features: [], popular_item_ids: ["a"],
-      data_sources: [{ title: "テスト市 ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site" }],
+      data_sources: [{ title: "テスト市 ごみ分別", url: "https://example.invalid/gomi/", kind: "official_site", id: "site", usage_terms: "official_public" }],
     } },
     items: { "test-city": [item("a"), item("b")] },
     ruleChanges: {},

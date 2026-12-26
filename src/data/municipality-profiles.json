@@ -24,6 +24,7 @@
         "kind": "official_site"
       }
     ],
+    "source_terms_legacy": true,
     "category_display": {
       "moeru": { "description": "生ごみ、紙くず、木くず等", "icon": "flame" },
       "plastic": { "description": "プラスチックだけでできた一辺50cm未満のもの（容器包装・製品）", "icon": "recycle" },

@@ -43,3 +43,9 @@ test("自治体ページの機能(制度変更の案内・判定・実用ガイ�
   assert.equal(g.plasticSorting.notice_before, "それまでは、これまでどおりの分別で出してください。");
   assert.equal(g.plasticSorting.notice_after, "プラスチックだけでできた一辺50cm未満のものは「プラスチック」として出します。");
 });
+
+test("出典の利用条件の管理を始める前の扱い(source_terms_legacy)は福岡市だけで、根拠のないライセンスを書いていない", async () => {
+  const { getMunicipalityProfiles } = await import("@/lib/municipalityProfile");
+  assert.deepEqual(Object.entries(getMunicipalityProfiles()).filter(([, p]) => p.source_terms_legacy).map(([id]) => id), [ID]);
+  for (const s of getMunicipalityProfile(ID).data_sources) assert.ok(s.license === undefined && s.license_url === undefined && s.usage_terms === undefined);
+});

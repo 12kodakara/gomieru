@@ -33,7 +33,7 @@ out/ がない場合、SEOテストはスキップされる(skipped に表示)�
 | `common/seo.test.mjs` | out/: sitemap とページの一致、canonical、title・description、noindex、構造化データ、AdSenseコード、ads.txt、robots.txt、リンク切れ |
 | `municipalities/fukuoka-city/search-regression.test.mjs` | 福岡市: 基準データ(`search-baseline.json`)との比較(施行日の前日・当日) |
 | `municipalities/fukuoka-city/search-cases.test.mjs` | 福岡市: 誤ヒット防止・除外条件・0件/1件/複数件の個別ケース |
-| `municipalities/fukuoka-city/rule-change.test.mjs` | 福岡市: 2027年2月1日の切替、日本時間の日付境界、判定保留品目 |
+| `municipalities/fukuoka-city/rule-change.test.mjs` | 福岡市: 2027年2月1日の切替、日本時間の日付境界、判定保留品目、ブラウザ側の日付の切り替え経路(閲覧時点の日本の日付・部品が独自に日付を求めない) |
 | `municipalities/fukuoka-city/plastic-checker.test.mjs` | 福岡市: プラスチック分別判定の全経路 |
 | `municipalities/fukuoka-city/profile.test.mjs` | 福岡市: 管理情報(基本情報・団体コード・よく調べる品目・機能)と、プラスチック分別の案内文が移行前の表示内容と一致すること |
 

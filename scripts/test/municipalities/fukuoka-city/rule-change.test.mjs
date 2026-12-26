@@ -1,7 +1,9 @@
 // 福岡市のプラスチック分別収集(2027年2月1日開始)の切替を検査する。件数は固定せず、データから導く。
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getMunicipalityById, items, ruleChange, readMunicipalityData, listOf } from "../../helpers.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { ROOT, getMunicipalityById, items, ruleChange, readMunicipalityData, listOf } from "../../helpers.mjs";
 
 const M = "fukuoka-city";
 const m = getMunicipalityById(M);
@@ -63,4 +65,24 @@ test("「プラスチック」区分は施行前は表示されず、施行後�
 test("施行後の「プラスチック」区分の品目は、すべて changed の品目", () => {
   const bad = items.getItemsByCategoryOn(M, "plastic", NEW).filter((i) => kind(i) !== "changed");
   assert.equal(bad.length, 0, listOf(bad.map((i) => i.id)));
+});
+
+// ブラウザ側の切り替え経路。静的HTMLはビルド日で固定されるため、閲覧時点の日本の日付で切り替わることを確かめる。
+// (時刻は固定値で検査する。実時間で進む時計を使うと、比較の途中で施行日の0時を越えて結果が揺れる)
+const readSrc = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+
+test("ブラウザ側の日付: ハイドレーション時はビルド日、その後は閲覧時点の日本の日付(todayInJapan)を使う", () => {
+  const src = readSrc("src/components/JapanDateProvider.tsx");
+  assert.match(src, /useSyncExternalStore\(\s*subscribe,\s*\(\) => todayInJapan\(\),\s*\(\) => buildDate,?\s*\)/);
+  assert.match(readSrc("src/app/layout.tsx"), /<JapanDateProvider buildDate=\{todayInJapan\(\)\}>/);
+});
+
+test("日付で表示を変えるクライアント部品は useJapanToday だけを使い、独自に日付を求めない", () => {
+  const dir = path.join(ROOT, "src");
+  const files = fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f)).map((f) => path.join(dir, f));
+  const client = files.filter((f) => /^\s*["']use client["']/.test(fs.readFileSync(f, "utf8")));
+  const own = client.filter((f) => !f.endsWith("JapanDateProvider.tsx")).filter((f) => /todayInJapan\(|new Date\(\s*\)|Date\.now\(/.test(fs.readFileSync(f, "utf8")));
+  assert.deepEqual(own.map((f) => path.relative(ROOT, f)), []);
+  const users = client.filter((f) => /useJapanToday\(\)/.test(fs.readFileSync(f, "utf8")));
+  assert.ok(users.length >= 5, `useJapanToday を使う部品: ${users.length}`);
 });

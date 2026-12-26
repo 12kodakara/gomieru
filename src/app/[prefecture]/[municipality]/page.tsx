@@ -12,7 +12,7 @@ import { getPrefectureById } from "@/lib/municipality";
 import { getItemsByMunicipality } from "@/lib/items";
 import { getChangedItemLinks, getItemLinksByIds, getItemSummaries } from "@/lib/itemViewData";
 import { getMunicipalityBasicInfo } from "@/lib/municipalityInfo";
-import { getMunicipalityFeatureSet, getPopularItemIds } from "@/lib/municipalityProfile";
+import { getCategoryDescriptions, getMunicipalityFeatureSet, getPopularItemIds } from "@/lib/municipalityProfile";
 import { getMunicipalityRules } from "@/lib/municipalityRules";
 import { getPublishedMunicipalities, getPublishedMunicipality } from "@/lib/publication";
 import { getSearchIndexVersion } from "@/lib/search";
@@ -102,7 +102,7 @@ export default async function MunicipalityPage({ params }: MunicipalityPageProps
 
         <section id="categories" className="mt-8 scroll-mt-16">
           <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">ごみの種類</h2>
-          <CategoryTable municipality={municipality} />
+          <CategoryTable municipality={municipality} descriptions={getCategoryDescriptions(municipality.id)} />
         </section>
 
         <Suspense fallback={<ItemsSectionFallback />}>

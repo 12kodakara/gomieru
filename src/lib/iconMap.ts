@@ -20,23 +20,24 @@ import {
   WashingMachineIcon,
 } from "@/components/icons/ItemIcons";
 
+import type { CategoryIconKey } from "./types";
+
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 /**
- * カテゴリidごとのイラストアイコン。未登録のidは呼び出し側で
- * 従来の色点表示にフォールバックする(新しい自治体・カテゴリを
- * 追加してもレイアウトが壊れないようにするため)。
+ * 分別区分のアイコンの種類ごとのイラスト。区分IDとの対応は自治体ごとの管理情報
+ * (category_display、getCategoryIconKeys)で決める。対応のない区分は、呼び出し側で
+ * 従来の色点表示にする(他の自治体のアイコンで補わない)。
  */
-export const categoryIconComponents: Record<string, IconComponent> = {
-  moeru: FlameIcon,
-  plastic: RecycleIcon,
-  moenai: TrashBagIcon,
-  recycle: BottleIcon,
-  sodai: SofaIcon,
-  "kogata-kaden": PlugIcon,
-  "kaden-recycle": RecycleIcon,
-  koshi: NewspaperIcon,
-  "not-collected": BoxIcon,
+export const categoryIconsByKey: Record<CategoryIconKey, IconComponent> = {
+  flame: FlameIcon,
+  recycle: RecycleIcon,
+  "trash-bag": TrashBagIcon,
+  bottle: BottleIcon,
+  sofa: SofaIcon,
+  plug: PlugIcon,
+  newspaper: NewspaperIcon,
+  box: BoxIcon,
 };
 
 /**

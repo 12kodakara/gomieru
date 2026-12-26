@@ -2,12 +2,21 @@
 
 import { useJapanToday } from "./JapanDateProvider";
 import { categoryColorClasses } from "@/lib/categoryColor";
-import { getCategoryDescription } from "@/lib/categoryDescriptions";
+import { getCollectionMethodLabel } from "@/lib/collectionMethod";
 import { getActiveCategories } from "@/lib/ruleChange";
 import type { Municipality } from "@/lib/types";
 
-/** 自治体ページ「ごみの種類」の表。施行日前の分類は表示しない。 */
-export default function CategoryTable({ municipality }: { municipality: Municipality }) {
+/**
+ * 自治体ページ「ごみの種類」の表。施行日前の分類は表示しない。
+ * 概要(descriptions)は、この自治体の管理情報にある分だけをページ側から渡す(他の自治体の説明で補わない)。
+ */
+export default function CategoryTable({
+  municipality,
+  descriptions,
+}: {
+  municipality: Municipality;
+  descriptions: Record<string, string>;
+}) {
   const today = useJapanToday();
 
   return (
@@ -21,18 +30,22 @@ export default function CategoryTable({ municipality }: { municipality: Municipa
           </tr>
         </thead>
         <tbody>
-          {getActiveCategories(municipality, today).map((category) => (
+          {getActiveCategories(municipality, today).map((category) => {
+            const description = descriptions[category.id] ?? "";
+            const method = getCollectionMethodLabel(category.collection_method, municipality.name);
+            return (
             <tr key={category.id} className="border-b border-gray-200">
               <td className="py-2.5 pr-3">
                 <span className="flex items-center gap-1.5 font-medium text-gray-900">
                   <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${categoryColorClasses[category.color].dot}`} />
                   {category.name}
                 </span>
-                {getCategoryDescription(category.id) && (
-                  <span className="mt-0.5 block text-xs text-gray-400 sm:hidden">{getCategoryDescription(category.id)}</span>
+                {method && <span className="mt-0.5 block text-xs text-gray-500">{method}</span>}
+                {description && (
+                  <span className="mt-0.5 block text-xs text-gray-400 sm:hidden">{description}</span>
                 )}
               </td>
-              <td className="hidden py-2.5 pr-3 text-gray-500 sm:table-cell">{getCategoryDescription(category.id) || "－"}</td>
+              <td className="hidden py-2.5 pr-3 text-gray-500 sm:table-cell">{description || "－"}</td>
               <td className="py-2.5">
                 <a
                   href={`/${municipality.prefecture_id}/${municipality.id}/?category=${category.id}`}
@@ -42,7 +55,8 @@ export default function CategoryTable({ municipality }: { municipality: Municipa
                 </a>
               </td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

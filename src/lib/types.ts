@@ -17,6 +17,26 @@ export interface Category {
 /** station: ごみステーション等で収集 / collection_box: 回収ボックス等へ持ち込み / application: 事前申込み制 / not_collected: 市で収集しない */
 export type CollectionMethod = "station" | "collection_box" | "application" | "not_collected";
 
+export const COLLECTION_METHODS: readonly CollectionMethod[] = ["station", "collection_box", "application", "not_collected"];
+
+/**
+ * 分別区分のアイコンの種類(既存のアイコン素材 components/icons/CategoryIcons.tsx に対応)。
+ * どの区分にどのアイコンを使うかは、自治体ごとの管理情報(category_display)で決める。
+ */
+export const CATEGORY_ICON_KEYS = ["flame", "recycle", "trash-bag", "bottle", "sofa", "plug", "newspaper", "box"] as const;
+export type CategoryIconKey = (typeof CATEGORY_ICON_KEYS)[number];
+
+/**
+ * 分別区分の表示用の補足(自治体ごと)。同じ区分IDでも自治体によって中身が違うため、
+ * 区分IDだけで決めず、その自治体の管理情報に書く。未設定なら説明は空欄、アイコンは色の点で表示する
+ * (他の自治体の説明・アイコンで補わない)。
+ */
+export interface CategoryDisplay {
+  /** 自治体ページ「ごみの種類」の概要 */
+  description?: string;
+  icon?: CategoryIconKey;
+}
+
 /** 自治体のデータ公開状態。published 以外の自治体は公開対象にしない(公開制限は後の段階で実装)。 */
 export type MunicipalityPublicationStatus = "published" | "unpublished";
 
@@ -82,6 +102,8 @@ export interface MunicipalityProfile {
   /** 「よく調べる品目」に出す品目ID(この自治体のverified品目) */
   popular_item_ids?: string[];
   data_sources?: MunicipalityDataSource[];
+  /** 分別区分ごとの説明・アイコン(キーはこの自治体の分別区分ID) */
+  category_display?: Record<string, CategoryDisplay>;
 }
 
 /**

@@ -6,6 +6,7 @@ import FormattedText from "./FormattedText";
 import { useJapanToday } from "./JapanDateProvider";
 import { PlasticSortingGuide, RuleChangeNotice } from "./RuleChangeNotice";
 import { categoryColorClasses } from "@/lib/categoryColor";
+import { getCollectionMethodLabel } from "@/lib/collectionMethod";
 import { getItemCheckedAt, getItemSourceTitle, getItemSourceUrl } from "@/lib/itemHelpers";
 import type { RelatedItemLinks } from "@/lib/itemViews";
 import { getItemGuides, withoutDisabledRuleChange, type MunicipalityFeatureSet } from "@/lib/features";
@@ -54,6 +55,8 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
   const sourceUrl = getItemSourceUrl(item);
   const checkedAt = getItemCheckedAt(item);
   const conclusionText = item.disposal_method ?? category?.name ?? "分類情報準備中";
+  // 出し方の種類は、区分に設定がある場合だけ表に出す(未設定の区分では何も表示しない)
+  const collectionMethod = getCollectionMethodLabel(category?.collection_method, municipality.name);
   // 施行日以降は変更後の分類で選んだ候補を使う(ビルド時に両方を用意してある)
   const relatedItems = item !== baseItem && related.changed ? related.changed : related.current;
 
@@ -89,6 +92,12 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
             <th className="w-[9.5rem] py-1.5 pr-3 text-left align-top font-semibold text-gray-500 sm:w-40">自治体</th>
             <td className="py-1.5 text-gray-900">{municipality.name}</td>
           </tr>
+          {collectionMethod && (
+            <tr className="border-b border-gray-200">
+              <th className="py-1.5 pr-3 text-left align-top font-semibold text-gray-500">出し方の種類</th>
+              <td className="py-1.5 text-gray-900">{collectionMethod}</td>
+            </tr>
+          )}
           {checkedAt && (
             <tr className="border-b border-gray-200">
               <th className="py-1.5 pr-3 text-left align-top font-semibold text-gray-500">最終確認日</th>

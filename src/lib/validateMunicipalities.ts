@@ -7,7 +7,7 @@ import { getMunicipalityProfiles } from "./municipalityProfile";
 import { DEFAULT_MUNICIPALITY_ID } from "./region";
 import { normalizeQuery } from "./searchCore";
 import { SEARCH_EXCLUSION_DATA, type SearchExclusionFile } from "./searchExclusions";
-import type { Municipality, MunicipalityFeature, MunicipalityProfile, MunicipalityRules, Prefecture, WasteItem } from "./types";
+import { CATEGORY_ICON_KEYS, COLLECTION_METHODS, type Municipality, type MunicipalityFeature, type MunicipalityProfile, type MunicipalityRules, type Prefecture, type WasteItem } from "./types";
 import { validateItems } from "./validateItems";
 
 /**
@@ -125,6 +125,11 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
     if (!prefectureIds.has(m.prefecture_id)) add(id, `都道府県ID "${m.prefecture_id}" が存在しません`);
     for (const c of duplicates(m.categories.map((c) => c.id))) add(id, `分別区分ID "${c}" が重複しています`);
     const categoryIds = new Set(m.categories.map((c) => c.id));
+    for (const c of m.categories) {
+      if (c.collection_method !== undefined && !COLLECTION_METHODS.includes(c.collection_method)) {
+        add(id, `分別区分 "${c.id}" の出し方の種類 "${String(c.collection_method)}" が不正です`);
+      }
+    }
 
     // 管理情報
     const profile = d.profiles[id];
@@ -150,6 +155,14 @@ export function validateMunicipalityData(d: MunicipalityDataSet): MunicipalityDa
       for (const s of profile.data_sources ?? []) {
         if (!s.title || !isHttpUrl(s.url)) add(id, "出典(data_sources)には title と URL が必要です");
         if (s.checked_at !== undefined && !DATE_PATTERN.test(s.checked_at)) add(id, "出典の checked_at は YYYY-MM-DD で書いてください");
+      }
+      // 分別区分の説明・アイコンは、この自治体の区分だけに書く(他の自治体の区分IDを混ぜない)
+      for (const [categoryId, display] of Object.entries(profile.category_display ?? {})) {
+        if (!categoryIds.has(categoryId)) add(id, `分別区分の表示(category_display)の区分 "${categoryId}" は ${id} に定義されていません`);
+        if (display.description !== undefined && !display.description.trim()) add(id, `分別区分 "${categoryId}" の説明が空です`);
+        if (display.icon !== undefined && !(CATEGORY_ICON_KEYS as readonly string[]).includes(display.icon)) {
+          add(id, `分別区分 "${categoryId}" のアイコン "${String(display.icon)}" は未知の種類です`);
+        }
       }
     }
 

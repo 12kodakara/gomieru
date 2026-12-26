@@ -23,6 +23,17 @@
         "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/",
         "kind": "official_site"
       }
-    ]
+    ],
+    "category_display": {
+      "moeru": { "description": "生ごみ、紙くず、木くず等", "icon": "flame" },
+      "plastic": { "description": "プラスチックだけでできた一辺50cm未満のもの（容器包装・製品）", "icon": "recycle" },
+      "moenai": { "description": "金属類、陶器・ガラス類、小型の電化製品等", "icon": "trash-bag" },
+      "recycle": { "description": "飲料・酒類・調味料等の空きびん、ペットボトル", "icon": "bottle" },
+      "sodai": { "description": "指定袋に入らない大きさ・重さの家具・家電等", "icon": "sofa" },
+      "kogata-kaden": { "description": "小型家電回収ボックスで回収する製品", "icon": "plug" },
+      "kaden-recycle": { "description": "家電リサイクル法対象の4品目（テレビ・冷蔵庫等）", "icon": "recycle" },
+      "not-collected": { "description": "事業系ごみ・処理困難物等、市で収集しないもの", "icon": "box" },
+      "koshi": { "description": "新聞・雑誌・段ボール等の古紙類", "icon": "newspaper" }
+    }
   }
 }

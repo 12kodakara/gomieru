@@ -4,10 +4,10 @@ import ItemLinkGrid from "@/components/ItemLinkGrid";
 import PageShell from "@/components/PageShell";
 import PlasticSortingBanner from "@/components/PlasticSortingBanner";
 import SearchBox from "@/components/SearchBox";
-import { categoryIconComponents, itemIconComponents } from "@/lib/iconMap";
+import { categoryIconsByKey, itemIconComponents } from "@/lib/iconMap";
 import { getItemById, getItemPath, getItemsByMunicipality } from "@/lib/items";
 import { getCategoryById, getMunicipalityById, getMunicipalityPath } from "@/lib/municipality";
-import { getPopularItemIds, hasMunicipalityFeature } from "@/lib/municipalityProfile";
+import { getCategoryIconKeys, getPopularItemIds, hasMunicipalityFeature } from "@/lib/municipalityProfile";
 import { getPublishedMunicipalitiesByPrefecture, getPublishedPrefectures } from "@/lib/publication";
 import { getRegionLinks } from "@/lib/region";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -136,7 +136,7 @@ export default function HomePage() {
         {regionMunicipality && (
           <section className="mt-8">
             <h2 className="border-l-2 border-green-700 pl-2 text-sm font-bold text-gray-900">ごみの種類</h2>
-            <HomeCategoryGrid municipality={regionMunicipality} />
+            <HomeCategoryGrid municipality={regionMunicipality} iconKeys={getCategoryIconKeys(regionMunicipality.id)} />
           </section>
         )}
 
@@ -149,13 +149,14 @@ export default function HomePage() {
                   const municipality = getMunicipalityById(item.municipality_id);
                   if (!municipality) return [];
                   const category = getCategoryById(municipality, item.category);
+                  const categoryIconKey = category ? getCategoryIconKeys(municipality.id)[category.id] : undefined;
                   return [
                     {
                       name: item.name,
                       href: getItemPath(item, municipality),
                       categoryName: category?.name,
                       categoryColor: category?.color,
-                      icon: itemIconComponents[item.id] ?? (category ? categoryIconComponents[category.id] : undefined),
+                      icon: itemIconComponents[item.id] ?? (categoryIconKey ? categoryIconsByKey[categoryIconKey] : undefined),
                     },
                   ];
                 })}

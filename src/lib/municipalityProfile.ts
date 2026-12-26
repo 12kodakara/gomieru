@@ -1,6 +1,6 @@
 import profilesData from "@/data/municipality-profiles.json";
 import type { MunicipalityFeatureSet } from "./features";
-import type { MunicipalityFeature, MunicipalityProfile } from "./types";
+import type { CategoryIconKey, MunicipalityFeature, MunicipalityProfile } from "./types";
 
 /**
  * 自治体マスターの管理情報(公開状態・機能・問い合わせ先・出典など)。
@@ -27,6 +27,26 @@ export function hasMunicipalityFeature(municipalityId: string, feature: Municipa
  */
 export function getPopularItemIds(municipalityId: string): string[] {
   return profiles[municipalityId]?.popular_item_ids ?? [];
+}
+
+/**
+ * 分別区分の説明(区分ID → 説明)。この自治体の管理情報に書かれたものだけを返す。
+ * 他の自治体の説明で補わない。
+ */
+export function getCategoryDescriptions(municipalityId: string): Record<string, string> {
+  const display = profiles[municipalityId]?.category_display ?? {};
+  return Object.fromEntries(
+    Object.entries(display).flatMap(([id, d]) => (d.description ? [[id, d.description]] : [])),
+  );
+}
+
+/**
+ * 分別区分のアイコンの種類(区分ID → アイコン)。この自治体の管理情報に書かれたものだけを返す。
+ * 他の自治体のアイコンで補わない。
+ */
+export function getCategoryIconKeys(municipalityId: string): Record<string, CategoryIconKey> {
+  const display = profiles[municipalityId]?.category_display ?? {};
+  return Object.fromEntries(Object.entries(display).flatMap(([id, d]) => (d.icon ? [[id, d.icon]] : [])));
 }
 
 /**

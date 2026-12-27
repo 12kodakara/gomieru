@@ -725,14 +725,20 @@
     "municipality_id": "fukuoka-city",
     "description": "使い捨てライターは「燃えるごみ」として出してください。",
     "steps": [
-      "レバーを下げた状態にしてゴムなどで固定する",
-      "ガスを出し切る",
-      "「燃えるごみ」として指定袋に入れて出す"
+      "【安全確認】ガスが残っている場合は、周囲に火の気がないことを確かめ、風通しのよい屋外でガスを抜く",
+      "操作レバーを押し下げ、火がついたらすぐに吹き消す。押し下げたまま、ゴムやテープで固定する",
+      "火の気のない風通しのよい屋外に、そのまま半日から1日置いてガスを抜き切る",
+      "着火操作をして、火がつかないことを確認する",
+      "福岡市指定の「燃えるごみ用」袋に入れ、口をしっかり結んで「燃えるごみ」として出す"
     ],
-    "notes": "詳しくは(一社)日本喫煙具協会のホームページでも案内されています。",
+    "notes": "この手順は使い捨てライターのものです。ガスを注入して使うライターは、ガスの抜き方が異なります。\nガスの抜き方は、福岡市が案内している日本喫煙具協会のページで確認できます。",
+    "related_links": [
+      { "title": "ライターの正しい捨て方 - 日本喫煙具協会", "url": "http://jsaca.or.jp/knowledge/throwaway/" },
+      { "title": "燃えるごみの出し方 - 福岡市", "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage" }
+    ],
     "source_title": "ライター｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%A9%E3%82%A4%E3%82%BF%E3%83%BC",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-27",
     "data_status": "verified"
   },
   {
@@ -1056,20 +1062,31 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "充電式電池を内蔵したものは、ごみ袋には出せません"
+      },
+      {
+        "condition": "「燃えないごみ」の指定袋に入れて口が結べない大きさの場合や、重さで袋が破れる場合",
+        "disposal_method": "粗大ごみ"
+      },
+      {
+        "condition": "充電式電池を内蔵し、電池を取り外せないものの場合",
+        "disposal_method": "本体ごと小型家電回収ボックスか資源物回収ボックスへ",
+        "note": "無理に分解しないでください。投入口に入らない大きさのものは、家電量販店の回収サービスや宅配回収(有料)を利用してください"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
-    "description": "ドライヤーは「小型家電」として回収ボックスの対象です。",
-    "notes": "プラスチック製の部分が多くても、2027年2月1日からの「プラスチック」の分別では対象外です。",
+    "description": "ドライヤーは「小型家電」です。区役所や公民館等の小型家電回収ボックスへ持ち込んでください。",
+    "notes": "充電式電池は火災の原因になります。電池を内蔵したものは、「燃えないごみ」などのごみ袋に入れないでください。\nプラスチック製の部分が多くても、2027年2月1日からの「プラスチック」の分別では対象外です。",
     "related_links": [
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" },
       { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
     ],
     "source_title": "ドライヤー｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%89%E3%83%A9%E3%82%A4%E3%83%A4%E3%83%BC",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-27",
     "data_status": "verified"
   },
   {
@@ -2051,29 +2068,30 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "有線タイプで、回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "condition": "【有線】回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
         "disposal_method": "燃えないごみ"
       },
       {
-        "condition": "ワイヤレスタイプで、回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "家電量販店の回収サービス・宅配回収(有料)へ"
+        "condition": "【ワイヤレス】投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "家電量販店の回収サービス・宅配回収(有料)へ",
+        "note": "充電式電池を含むものは、ごみ袋には出せません"
       },
       {
-        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "condition": "【ワイヤレス】充電式電池が膨張・液漏れ・破損している場合",
         "disposal_method": "資源物回収ボックスへ",
         "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
-    "description": "イヤホン・ヘッドホンは「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "ワイヤレスタイプは充電式電池を含むため、ごみ袋では出せません。電池を取り外せないものは、分解せずに本体ごと回収ボックスへ出してください。充電ケースに電池が入っている場合も同じです。",
+    "description": "イヤホン・ヘッドホンは「小型家電」です。有線・ワイヤレスとも、区役所や公民館等の小型家電回収ボックスへ持ち込んでください。\n【有線】持ち込めない場合は、「燃えないごみ」にも出せます。\n【ワイヤレス】充電式電池を含むものは、ごみ袋には出せません。",
+    "notes": "ワイヤレスタイプの充電式電池は、火災の原因になります。電池を取り外せないものは、無理に分解せず、本体ごと回収ボックスへ持ち込んでください。充電ケースに電池が入っている場合も同じです。",
     "related_links": [
       { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
     ],
     "source_title": "イヤホン｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3",
-    "source_checked_at": "2026-09-21",
+    "source_checked_at": "2026-12-27",
     "data_status": "verified"
   },
   {

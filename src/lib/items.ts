@@ -107,6 +107,8 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["frying-pan", "pot", "kettle", "kitchen-knife"],
   // 食器(いずれもmoenai。欠け・割れを機にまとめて処分を検討しやすい)
   ["cup", "rice-bowl", "plate"],
+  // 飲料・食品の缶(いずれもmoenai。資源物回収に出せる缶の種類が異なるため併記する。スプレー缶等は出し方が違うため含めない)
+  ["aluminum-can", "steel-can"],
 ];
 
 const relatedClusterByItemId = new Map<string, string[]>();

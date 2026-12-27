@@ -609,6 +609,14 @@
         "aluminum-foil"
       ]
     ],
+    "アルミ空き缶": [
+      [
+        "aluminum-can"
+      ],
+      [
+        "aluminum-can"
+      ]
+    ],
     "アルミ缶": [
       [
         "aluminum-can"
@@ -946,6 +954,14 @@
       ]
     ],
     "スチールかん": [
+      [
+        "steel-can"
+      ],
+      [
+        "steel-can"
+      ]
+    ],
+    "スチール空き缶": [
       [
         "steel-can"
       ],

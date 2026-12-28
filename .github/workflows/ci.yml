@@ -1,0 +1,61 @@
+name: CI
+
+# 開発ブランチの検証専用。公開(デプロイ)の処理は含めない。公開は deploy.yml(main のみ)。
+on:
+  push:
+    branches: ["handoff/seo-development"]
+
+permissions:
+  contents: read
+
+# 同じブランチに続けて push したときは、古い検証を打ち切る。
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: |
+          npm test 2>&1 | tee "$RUNNER_TEMP/test.log"
+          echo "::notice title=test::$(grep -E '(tests|pass|fail|cancelled|skipped|todo) [0-9]+$' "$RUNNER_TEMP/test.log" | sed 's/^[^a-z]*//' | tr '\n' ' ')"
+
+      - name: Audit
+        run: npm audit
+
+      # 画面のログを開かなくても確認できるように、成果物の要点を通知に出す(合否の判定はしない)。
+      - name: Summary
+        run: |
+          sitemap=$(grep -o '<loc>' out/sitemap.xml | wc -l)
+          kitakyushu=$( (grep -rlE 'kitakyushu|北九州' out; find out -name '*kitakyushu*') | sort -u | wc -l)
+          prefetch=$([ -f out/about/__next.about.__PAGE__.txt ] && echo ok || echo missing)
+          echo "::notice title=build::node $(node -v) sitemap $sitemap kitakyushu $kitakyushu prefetch $prefetch ads.txt $([ -f out/ads.txt ] && echo ok || echo missing)"

@@ -15,7 +15,10 @@
           }
         ],
         "description": "プラマークが付いたプラスチック製容器包装は「プラスチック」として出してください。",
-        "notes": "チューブ類は中身を使い切るだけで出せます。剥がせるラベルやシールは剥がし、剥がせないものはそのままで構いません。ペットボトルは「空きびん・ペットボトル」です。"
+        "notes": "チューブ類は中身を使い切るだけで出せます。剥がせるラベルやシールは剥がし、剥がせないものはそのままで構いません。ペットボトルは「空きびん・ペットボトル」です。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "styrofoam": {
@@ -37,7 +40,10 @@
           }
         ],
         "description": "発泡スチロールは「プラスチック」として出してください。",
-        "notes": "対象は一辺の長さが50cm未満のものです。白色トレイは、スーパーなどの店頭回収に出すこともできます。"
+        "notes": "対象は一辺の長さが50cm未満のものです。白色トレイは、スーパーなどの店頭回収に出すこともできます。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "detergent-container": {
@@ -54,7 +60,10 @@
           }
         ],
         "description": "プラスチック製の洗剤容器は「プラスチック」として出してください。",
-        "notes": "中身を使い切り、軽くすすぐなどしてから出してください。詰め替えパウチなど銀色の部分があるものも、プラマークが付いていれば対象です。"
+        "notes": "中身を使い切り、軽くすすぐなどしてから出してください。詰め替えパウチなど銀色の部分があるものも、プラマークが付いていれば対象です。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "plastic-bag": {
@@ -75,7 +84,10 @@
           }
         ],
         "description": "ビニール袋は「プラスチック」として出してください。",
-        "notes": "生ごみを分けるために使った汚れた袋は、そのまま「燃えるごみ」に出して構いません。大きな袋は、折りたたむのではなく一辺50cm未満に切断すれば「プラスチック」として出せます。"
+        "notes": "生ごみを分けるために使った汚れた袋は、そのまま「燃えるごみ」に出して構いません。大きな袋は、折りたたむのではなく一辺50cm未満に切断すれば「プラスチック」として出せます。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "cd": {
@@ -122,12 +134,19 @@
             "note": "指定袋に入らない大きさ・重さのものは「粗大ごみ」です。50cm未満に切断すれば「プラスチック」として出せます。"
           },
           {
+            "condition": "5mm以上の厚みがあって固い場合",
+            "disposal_method": "燃えるごみ"
+          },
+          {
             "condition": "固形物などの汚れが取れない場合",
             "disposal_method": "燃えるごみ"
           }
         ],
         "description": "プラスチック製のプランターは「プラスチック」として出してください。",
-        "notes": "プランターの土は「燃えないごみ」です。土などの汚れを落としてから出してください。"
+        "notes": "プランターの土は「燃えないごみ」です。土などの汚れを落としてから出してください。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "bath-stool": {
@@ -146,10 +165,17 @@
             "condition": "一辺の長さが50cm以上の場合",
             "disposal_method": "燃えるごみ",
             "note": "指定袋に入らない大きさ・重さのものは「粗大ごみ」です。50cm未満に切断すれば「プラスチック」として出せます。"
+          },
+          {
+            "condition": "5mm以上の厚みがあって固い場合",
+            "disposal_method": "燃えるごみ"
           }
         ],
         "description": "プラスチックだけでできた風呂いすは「プラスチック」として出してください。",
-        "notes": "金属製の脚がついている場合は「燃えないごみ」です。"
+        "notes": "金属製の脚がついている場合は「燃えないごみ」です。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "hanger": {
@@ -173,7 +199,10 @@
             "note": "大部分が金属のものは「燃えないごみ」です。"
           }
         ],
-        "notes": "木製ハンガーなど、異なる素材を組み合わせたものは、素材の割合が多い方の分別で出してください。"
+        "notes": "木製ハンガーなど、異なる素材を組み合わせたものは、素材の割合が多い方の分別で出してください。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "toy": {
@@ -190,7 +219,7 @@
             "disposal_method": "燃えるごみ"
           },
           {
-            "condition": "プラスチック製で、一辺の長さが50cm以上の場合や、金属・ゴムなど他の素材を含む場合",
+            "condition": "プラスチック製で、一辺の長さが50cm以上の場合、5mm以上の厚みがあって固い場合、金属・ゴムなど他の素材を含む場合",
             "disposal_method": "燃えるごみ",
             "note": "指定袋に入らない大きさ・重さのものは「粗大ごみ」です。"
           },
@@ -204,7 +233,10 @@
             "note": "充電式電池が取り外せないものは、ごみ袋では出せません。"
           }
         ],
-        "notes": "「おもちゃ」は、材質や電池の有無によって分別が分かれています。電池や金属の部品が入ったものは「プラスチック」には出せません。"
+        "notes": "「おもちゃ」は、材質や電池の有無によって分別が分かれています。電池や金属の部品が入ったものは「プラスチック」には出せません。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "plate": {
@@ -226,7 +258,10 @@
             "condition": "プラスチック製で、一辺の長さが50cm以上の場合や、金属・ゴムなど他の素材を含む場合",
             "disposal_method": "燃えるごみ"
           }
-        ]
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       }
     },
     "flower-pot": {
@@ -245,7 +280,10 @@
             "disposal_method": "燃えるごみ",
             "note": "指定袋に入らない大きさ・重さのものは「粗大ごみ」です。"
           }
-        ]
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -265,7 +303,10 @@
             "disposal_method": "燃えるごみ"
           }
         ],
-        "notes": "割れたもの・割れやすいものは厚い紙で包み、「危険」と表示してから出してください。"
+        "notes": "割れたもの・割れやすいものは厚い紙で包み、「危険」と表示してから出してください。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -293,7 +334,10 @@
             "disposal_method": "燃えるごみ"
           }
         ],
-        "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。"
+        "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -322,7 +366,10 @@
           }
         ],
         "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。",
-        "notes": "一辺50cm以上の衣装ケースは「プラスチック」では出せませんが、切断して50cm未満になっていれば出せます。"
+        "notes": "一辺50cm以上の衣装ケースは「プラスチック」では出せませんが、切断して50cm未満になっていれば出せます。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       }
     },
     "shoe-cabinet": {
@@ -349,7 +396,10 @@
             "disposal_method": "燃えるごみ"
           }
         ],
-        "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。"
+        "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -374,7 +424,10 @@
           }
         ],
         "description": "基本は「粗大ごみ」ですが、材質とサイズによって「プラスチック」「燃えるごみ」「燃えないごみ」として出せる場合があります。",
-        "notes": "一辺50cm以上のふたも、切断して50cm未満になっていれば「プラスチック」として出せます。"
+        "notes": "一辺50cm以上のふたも、切断して50cm未満になっていれば「プラスチック」として出せます。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -394,7 +447,10 @@
             "disposal_method": "粗大ごみ"
           }
         ],
-        "notes": "材質にかかわらず1メートル以上は「粗大ごみ」となります。"
+        "notes": "材質にかかわらず1メートル以上は「粗大ごみ」となります。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },
@@ -408,11 +464,14 @@
         "description": "プラスチックだけでできた、一辺50cm未満の洗面器は「プラスチック」として出してください。",
         "conditions": [
           {
-            "condition": "プラスチック製で、一辺の長さが50cm以上の場合や、金属・ゴムなど他の素材を含む場合",
+            "condition": "プラスチック製で、一辺の長さが50cm以上の場合、5mm以上の厚みがあって固い場合、金属・ゴムなど他の素材を含む場合",
             "disposal_method": "燃えるごみ"
           }
         ],
-        "notes": "異なる素材を組み合わせたものは、素材の割合が多い方の分別で出してください。"
+        "notes": "異なる素材を組み合わせたものは、素材の割合が多い方の分別で出してください。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       }
     },
     "cooler-box": {
@@ -431,7 +490,10 @@
             "condition": "指定袋に入れて口が結べない大きさ、重さで袋が破ける場合",
             "disposal_method": "粗大ごみ"
           }
-        ]
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       }
     },
     "pet-bottle": {
@@ -444,7 +506,10 @@
           "中を軽くすすぐ(ため水で結構です)",
           "横に平たくつぶして「空きびん・ペットボトル」の日に出す"
         ],
-        "notes": "対象は、ペットボトル識別マークが付いた飲料・酒類・調味料のペットボトルです。マークがついていない食用油や洗剤などのプラスチックボトルは「プラスチック」に出してください。"
+        "notes": "対象は、ペットボトル識別マークが付いた飲料・酒類・調味料のペットボトルです。マークがついていない食用油や洗剤などのプラスチックボトルは「プラスチック」に出してください。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 14ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "ペットボトル本体は、これまでどおり「空きびん・ペットボトル」です。"
     },
@@ -453,7 +518,10 @@
       "before": "プラスチック製のキャップ・ラベルは「燃えるごみ」",
       "after": "プラスチック製のキャップ・ラベルは「プラスチック」",
       "patch": {
-        "notes": "割れたびんは「燃えないごみ」として出してください。外したキャップ・ラベルは、プラスチック製なら「プラスチック」、金属製のキャップなら「燃えないごみ」です。"
+        "notes": "割れたびんは「燃えないごみ」として出してください。外したキャップ・ラベルは、プラスチック製なら「プラスチック」、金属製のキャップなら「燃えないごみ」です。",
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 14ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "ガラスびん本体は、これまでどおり「空きびん・ペットボトル」です。"
     },
@@ -473,7 +541,10 @@
             "condition": "金属製・レンガ製の場合",
             "disposal_method": "燃えないごみ"
           }
-        ]
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-28"
       },
       "note": "公式の案内にこの品目名の例示はないため、「プラスチック」の共通の条件にもとづいて案内しています。判断できない場合は、これまでどおりの分別で出してください。"
     },

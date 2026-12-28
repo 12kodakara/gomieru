@@ -803,17 +803,33 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "電池を外してから出してください。"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "電子式の体温計は「小型家電」として回収ボックスの対象です。",
-    "notes": "水銀体温計は扱いが異なります。",
+    "notes": "水銀体温計は扱いが異なります。\n取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。\n充電式電池を取り外せないものは、無理に分解せず、本体ごと回収ボックスへ持ち込んでください。\nボタン電池やコイン電池を取り外せないものは、無理に分解せず、出し方を福岡市に確認してください。",
+    "related_links": [
+      { "title": "小型電子機器と小型充電式電池の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
+    ],
     "source_title": "体温計｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%BD%93%E6%B8%A9%E8%A8%88",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -997,17 +1013,38 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "電池を外してから出してください。指定袋に入る大きさ・重さのものに限ります。"
+      },
+      {
+        "condition": "指定袋に入れて口が結べない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "時計は「小型家電」として回収ボックスの対象です。",
-    "notes": "掛け時計など、回収ボックスの投入口に入らない大きさのものは「燃えないごみ」です。取り外せる電池は抜いてから出してください。",
+    "notes": "掛け時計など、回収ボックスの投入口に入らない大きさで、指定袋に入るものは「燃えないごみ」です。\n取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。\n充電式電池を取り外せないものは、無理に分解せず、本体ごと回収ボックスへ持ち込んでください。\nボタン電池やコイン電池を取り外せないものは、無理に分解せず、出し方を福岡市に確認してください。",
+    "related_links": [
+      { "title": "小型電子機器と小型充電式電池の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
+    ],
     "source_title": "時計｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%99%82%E8%A8%88",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -1791,7 +1828,7 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "condition": "回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
         "disposal_method": "燃えないごみ"
       }
     ],
@@ -1804,7 +1841,7 @@
     ],
     "source_title": "USBメモリ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:USB%E3%83%A1%E3%83%A2%E3%83%AA",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -1815,21 +1852,32 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
         "disposal_method": "燃えないごみ"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "Wi-Fiルーターは「小型家電」として回収ボックスの対象です。",
-    "notes": "一緒に使っていたACアダプターやケーブル類も、小型家電回収ボックスに出せます。充電式の持ち運び用ルーターで電池を取り外せないものは、ごみ袋では出せません。",
+    "notes": "一緒に使っていたACアダプターやケーブル類も、小型家電回収ボックスに出せます。\n持ち運び用ルーターの取り外せる充電式電池は外してください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。\n充電式の持ち運び用ルーターで電池を取り外せないものは、ごみ袋では出せません。",
     "meta_description": "福岡市でWi-Fiルーターを捨てる場合は「小型家電」として区役所や公民館等の回収ボックスへ出します。福岡市の公式情報をもとに出し方をまとめています。",
     "related_links": [
-      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
     ],
     "source_title": "Wi-Fiルーター｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:Wi-Fi%E3%83%AB%E3%83%BC%E3%82%BF%E3%83%BC",
-    "source_checked_at": "2026-10-01",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -1999,8 +2047,13 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "充電式電池を含まない家庭用ゲーム機で、回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "condition": "充電式電池を含まない家庭用ゲーム機で、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
         "disposal_method": "燃えないごみ"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
       },
       {
         "condition": "充電式電池が膨張・液漏れ・破損している場合",
@@ -2011,13 +2064,14 @@
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "ゲーム機は「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "携帯型ゲーム機など充電式電池を含むものは、ごみ袋では出せません。電池を取り外せない場合は、分解せずに本体ごと出してください。個人情報はあらかじめ消去してください。",
+    "notes": "携帯型ゲーム機など充電式電池を含むものは、ごみ袋では出せません。電池を取り外せない場合は、分解せずに本体ごと出してください。個人情報はあらかじめ消去してください。\n取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。",
     "related_links": [
-      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
     ],
     "source_title": "ゲーム機｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%B2%E3%83%BC%E3%83%A0%E6%A9%9F",
-    "source_checked_at": "2026-09-21",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -2444,17 +2498,22 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "電池を外してから出してください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "電卓は「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "取り外せる電池は抜いてから出してください。ボタン電池はごみ袋では出せないため、電器店などの回収場所へ出します。",
+    "notes": "取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\nボタン電池やコイン電池を取り外せないものは、無理に分解せず、出し方を福岡市に確認してください。",
+    "related_links": [
+      { "title": "小型電子機器と小型充電式電池の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
+    ],
     "source_title": "電卓｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%9B%BB%E5%8D%93",
-    "source_checked_at": "2026-09-21",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -2663,18 +2722,34 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "電池を外してから出してください。"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "リモコンは「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "取り外せる電池は外してから出してください。取り外せない場合は、無理に分解せずそのまま投入してください。",
+    "notes": "取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。\n充電式電池を取り外せないものは、無理に分解せず、本体ごと回収ボックスへ持ち込んでください。\nボタン電池やコイン電池を取り外せないものは、無理に分解せず、出し方を福岡市に確認してください。",
     "meta_description": "福岡市でリモコンを捨てる場合は「小型家電」として回収ボックスへ出します。電池の取り外しなど出し方のポイントを福岡市の公式情報をもとにまとめています。",
+    "related_links": [
+      { "title": "小型電子機器と小型充電式電池の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
+    ],
     "source_title": "リモコン｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%AA%E3%83%A2%E3%82%B3%E3%83%B3",
-    "source_checked_at": "2026-10-01",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -2722,17 +2797,33 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
-        "disposal_method": "燃えないごみ"
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "電池を外してから出してください。"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "電気式の血圧計は「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "水銀血圧計は扱いが異なります。",
+    "notes": "水銀血圧計は扱いが異なります。\n取り外せる電池は外してから出してください。\n乾電池・コイン電池(型式CR・BR):端子部分にテープを貼って絶縁し、「燃えないごみ」に出せます。\nボタン電池(型式SR・LR・PR):ごみ袋には出せません。資源物回収ボックスや電器店などの回収ボックスへ持ち込んでください。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。\n充電式電池を取り外せないものは、無理に分解せず、本体ごと回収ボックスへ持ち込んでください。\nボタン電池やコイン電池を取り外せないものは、無理に分解せず、出し方を福岡市に確認してください。",
+    "related_links": [
+      { "title": "小型電子機器と小型充電式電池の回収 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
+    ],
     "source_title": "血圧計｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%A1%80%E5%9C%A7%E8%A8%88",
-    "source_checked_at": "2026-09-22",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -2924,20 +3015,31 @@
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
       {
-        "condition": "回収ボックスの投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "condition": "充電式電池を含まないもので、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
         "disposal_method": "燃えないごみ"
+      },
+      {
+        "condition": "充電式電池が内蔵されていて、取り外せない場合",
+        "disposal_method": "小型家電回収ボックスへ",
+        "note": "ごみ袋には出せません。投入口に入らないものは、販売店やメーカーに相談するか、宅配回収(有料)を利用してください。"
+      },
+      {
+        "condition": "充電式電池が膨張・液漏れ・破損している場合",
+        "disposal_method": "資源物回収ボックスへ",
+        "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "カーナビは「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "自宅の場所などの登録情報は、あらかじめ消去してください。回収ボックスに入れたものは、取り出しや返却ができません。\n充電式電池を含み、取り外せないものは、投入口に入らない場合でも「燃えないごみ」では出せません。",
+    "notes": "自宅の場所などの登録情報は、あらかじめ消去してください。回収ボックスに入れたものは、取り出しや返却ができません。\n充電式電池を含み、取り外せないものは、投入口に入らない場合でも「燃えないごみ」では出せません。\n取り外した充電式電池:ごみ袋には出せません。資源物回収ボックスや小型充電式電池回収ペール缶へ持ち込んでください。",
     "related_links": [
-      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" }
+      { "title": "福岡市 家庭ごみルールブック(PDF)", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf" },
+      { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
     ],
     "source_title": "カーナビ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%AB%E3%83%BC%E3%83%8A%E3%83%93",
-    "source_checked_at": "2026-09-22",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {

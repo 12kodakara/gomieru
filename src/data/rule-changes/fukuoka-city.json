@@ -86,8 +86,11 @@
         "category": "plastic",
         "disposal_method": "プラスチック",
         "conditions": [],
-        "description": "CDは「プラスチック」として出してください。",
-        "notes": "CDのケースも「プラスチック」の対象です。"
+        "description": "CDは「プラスチック」として出してください。福岡市指定の「プラスチック用」袋（水色）に入れて、口をしっかり結びます。",
+        "notes": "CDのケースも「プラスチック」の対象です。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "dvd": {
@@ -98,8 +101,11 @@
         "category": "plastic",
         "disposal_method": "プラスチック",
         "conditions": [],
-        "description": "DVDは「プラスチック」として出してください。",
-        "notes": "DVDのケースも「プラスチック」の対象です。"
+        "description": "DVDは「プラスチック」として出してください。福岡市指定の「プラスチック用」袋（水色）に入れて、口をしっかり結びます。",
+        "notes": "DVDのケースも「プラスチック」の対象です。",
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-28"
       }
     },
     "planter": {

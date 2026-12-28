@@ -191,15 +191,15 @@
   {
     "id": "rice-cooker",
     "name": "炊飯器",
-    "aliases": ["すいはんき", "電気釜"],
+    "aliases": ["すいはんき", "電気釜", "炊飯ジャー"],
     "category": "moenai",
     "disposal_method": "燃えないごみ",
     "municipality_id": "fukuoka-city",
-    "description": "指定袋に入る大きさで、袋を持ち上げても破れない重さであれば「燃えないごみ」として収集日にごみステーションへ出せます。",
-    "notes": "指定袋に入らない大きさ・重さのものは「粗大ごみ」として申し込みが必要です。",
+    "description": "福岡市指定の「燃えないごみ用」袋に入れて口が結べる大きさで、重さで袋が破けないものは、「燃えないごみ」として収集日にごみステーションへ出せます。",
+    "notes": "指定袋に入れて口が結べない大きさのものや、重さで袋が破けてしまうものは「粗大ごみ」です。事前の申し込みが必要です。",
     "source_title": "燃えないごみ｜福岡市ごみと資源の分け方・出し方情報サイト",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -1428,11 +1428,11 @@
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",
-    "description": "「燃えるごみ」として出してください。",
+    "description": "「燃えるごみ」として出してください。福岡市指定の「燃えるごみ用」袋に入れて、袋の口をしっかり結びます。",
     "notes": "CDのケースも「燃えるごみ」として出せます。",
     "source_title": "燃えるごみの出し方 - 福岡市",
     "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/moerugomi.html",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {
@@ -1442,11 +1442,11 @@
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",
-    "description": "「燃えるごみ」として出してください。",
+    "description": "「燃えるごみ」として出してください。福岡市指定の「燃えるごみ用」袋に入れて、袋の口をしっかり結びます。",
     "notes": "DVDのケースも「燃えるごみ」として出せます。",
     "source_title": "燃えるごみの出し方 - 福岡市",
     "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/moerugomi.html",
-    "source_checked_at": "2026-09-12",
+    "source_checked_at": "2026-12-28",
     "data_status": "verified"
   },
   {

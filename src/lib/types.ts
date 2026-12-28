@@ -321,7 +321,21 @@ export interface RuleChange {
   after?: string;
   note?: string;
   /** 施行日以降に品目へ上書きする内容 */
-  patch?: Partial<Pick<WasteItem, "category" | "disposal_method" | "conditions" | "description" | "steps" | "notes">>;
+  patch?: Partial<
+    Pick<
+      WasteItem,
+      | "category"
+      | "disposal_method"
+      | "conditions"
+      | "description"
+      | "steps"
+      | "notes"
+      // 施行日以降の案内の根拠が別の公式ページになる場合
+      | "source_title"
+      | "source_url"
+      | "source_checked_at"
+    >
+  >;
 }
 
 export interface WasteItem {

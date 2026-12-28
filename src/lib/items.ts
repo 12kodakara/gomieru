@@ -109,6 +109,8 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["cup", "rice-bowl", "plate"],
   // 飲料・食品の缶(いずれもmoenai。資源物回収に出せる缶の種類が異なるため併記する。スプレー缶等は出し方が違うため含めない)
   ["aluminum-can", "steel-can"],
+  // 光ディスク(分別が同じで、まとめて処分することが多い)
+  ["cd", "dvd"],
 ];
 
 const relatedClusterByItemId = new Map<string, string[]>();

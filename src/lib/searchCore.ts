@@ -62,24 +62,47 @@ export function normalizeQuery(value: string): string {
 }
 
 /**
+ * 検索語の末尾に付いても、調べたい品目が変わらない言い回し(正規化後の文字列)。
+ * 末尾だけを外し、語の途中は変えない。「ごみ」は「生ごみ」などの品目名があるため含めない。
+ */
+const QUERY_SUFFIX = /の?(?:捨て方|捨てかた|すてかた|処分の仕方|処分方法|処分|出し方|分別方法|分別)$/;
+
+/**
+ * 照合に使う検索語(正規化 + 末尾の言い回しの除去)。
+ * 品目名・別名と完全に一致する語(例: 別名「自転車の処分」)は、そのまま使う。
+ * 外すと何も残らない語や「ごみ」だけになる語も、そのまま使う。
+ */
+function toSearchTerm(index: SearchIndex, rawQuery: string): string {
+  const query = normalizeQuery(rawQuery);
+  if (!QUERY_SUFFIX.test(query)) return query;
+  if (index.items.some((item) => candidatesOf(item).includes(query))) return query;
+  const term = query.replace(QUERY_SUFFIX, "");
+  return term === "" || term === "ごみ" ? query : term;
+}
+
+function candidatesOf(item: SearchIndexItem): string[] {
+  return [item.name, ...item.aliases].map(normalizeQuery);
+}
+
+/**
  * 1文字(品目名またはalias)は完全一致の場合だけマッチさせる。
  * 「石」が「石油ファンヒーター」のような無関係な複合語に部分一致してしまう
  * ような誤誘導を防ぐための一般ルール。特定の品目名をハードコードするのでは
  * なく、候補の文字数だけで判定するため、将来1文字の品目・aliasが増えても
  * 自動的に適用される。2文字以上の候補は従来通り双方向の部分一致を許可する。
  */
-function isMatch(item: SearchIndexItem, query: string): boolean {
-  const candidates = [item.name, ...item.aliases].map(normalizeQuery);
-  return candidates.some((candidate) => {
+function matchedCandidates(item: SearchIndexItem, term: string): string[] {
+  return candidatesOf(item).filter((candidate) => {
     if (Array.from(candidate).length === 1) {
-      return candidate === query;
+      return candidate === term;
     }
-    return candidate.includes(query) || query.includes(candidate);
+    return candidate.includes(term) || term.includes(candidate);
   });
 }
 
-function isExcluded(index: SearchIndex, itemId: string, normalizedQuery: string): boolean {
-  return index.exclusions[normalizedQuery]?.includes(itemId) ?? false;
+/** 除外条件は、入力された語と、照合に使う語のどちらで指定されていても適用する */
+function isExcluded(index: SearchIndex, itemId: string, ...queries: string[]): boolean {
+  return queries.some((query) => index.exclusions[query]?.includes(itemId) ?? false);
 }
 
 /** today(日本時間の日付)時点の分類と出し方 */
@@ -108,30 +131,54 @@ export function toIndexResult(index: SearchIndex, item: SearchIndexItem, today: 
   };
 }
 
-/** 検索結果(索引の並び順のまま)。today 時点で有効な分別を反映する。 */
+/**
+ * 検索結果。品目名の完全一致、別名の完全一致、部分一致の順(同じ順位は索引の並び順)。
+ * today 時点で有効な分別を反映する。
+ *
+ * 検索語の中に、ある品目の名前と、それを含むより長い名前の両方がある場合
+ * (例:「ガステーブル」の中の「テーブル」)は、短い名前だけで一致した品目を出さない。
+ */
 export function searchIndex(index: SearchIndex, rawQuery: string, today: string): IndexSearchResult[] {
   const query = normalizeQuery(rawQuery);
   if (!query) return [];
-  return index.items
-    .filter((item) => isMatch(item, query) && !isExcluded(index, item.id, query))
-    .map((item) => toIndexResult(index, item, today));
+  const term = toSearchTerm(index, rawQuery);
+  const matches = index.items
+    .filter((item) => !isExcluded(index, item.id, query, term))
+    .map((item) => ({ item, candidates: matchedCandidates(item, term) }))
+    .filter((match) => match.candidates.length > 0);
+  const contained = matches.flatMap((match) => match.candidates.filter((candidate) => term.includes(candidate)));
+  // 短い名前が、長い名前の外側にも現れる場合は残す
+  const isShadowed = (candidate: string) =>
+    candidate !== term &&
+    term.includes(candidate) &&
+    contained.some((longer) => longer !== candidate && longer.includes(candidate) && !term.split(longer).join(" ").includes(candidate));
+  const rank = ({ item }: { item: SearchIndexItem }) =>
+    normalizeQuery(item.name) === term ? 0 : candidatesOf(item).includes(term) ? 1 : 2;
+  return matches
+    .filter((match) => !match.candidates.every(isShadowed))
+    .sort((a, b) => rank(a) - rank(b))
+    .map(({ item }) => toIndexResult(index, item, today));
 }
 
 /**
- * 検索候補。スコアが低いほど優先表示: 0=name完全一致 1=name前方一致 2=nameに含む 3=aliasに一致。
- * いずれにも一致しない品目は出さない。
+ * 検索候補。スコアが低いほど優先表示:
+ * 0=name完全一致 1=alias完全一致 2=name前方一致 3=nameに含む 4=aliasに含む。
+ * いずれにも一致しない品目は出さない。検索語の扱いと除外は、検索結果と同じ。
  */
 export function suggestFromIndex(index: SearchIndex, rawQuery: string, today: string, limit: number): IndexSearchResult[] {
   const query = normalizeQuery(rawQuery);
   if (!query) return [];
+  const term = toSearchTerm(index, rawQuery);
   const matches: { item: SearchIndexItem; score: number }[] = [];
   for (const item of index.items) {
-    if (isExcluded(index, item.id, query)) continue;
+    if (isExcluded(index, item.id, query, term)) continue;
     const name = normalizeQuery(item.name);
-    if (name === query) matches.push({ item, score: 0 });
-    else if (name.startsWith(query)) matches.push({ item, score: 1 });
-    else if (name.includes(query)) matches.push({ item, score: 2 });
-    else if (item.aliases.some((alias) => normalizeQuery(alias).includes(query))) matches.push({ item, score: 3 });
+    const aliases = item.aliases.map(normalizeQuery);
+    if (name === term) matches.push({ item, score: 0 });
+    else if (aliases.includes(term)) matches.push({ item, score: 1 });
+    else if (name.startsWith(term)) matches.push({ item, score: 2 });
+    else if (name.includes(term)) matches.push({ item, score: 3 });
+    else if (aliases.some((alias) => alias.includes(term))) matches.push({ item, score: 4 });
   }
   return matches
     .sort((a, b) => a.score - b.score)

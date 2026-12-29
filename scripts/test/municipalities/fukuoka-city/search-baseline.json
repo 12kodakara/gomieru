@@ -135,11 +135,9 @@
     ],
     "LED電球": [
       [
-        "light-bulb",
         "led-bulb"
       ],
       [
-        "light-bulb",
         "led-bulb"
       ]
     ],
@@ -363,12 +361,12 @@
     ],
     "しょっき": [
       [
-        "cupboard",
-        "tableware"
+        "tableware",
+        "cupboard"
       ],
       [
-        "cupboard",
-        "tableware"
+        "tableware",
+        "cupboard"
       ]
     ],
     "しょっきだな": [
@@ -683,11 +681,9 @@
     ],
     "アイロン台": [
       [
-        "iron",
         "ironing-board"
       ],
       [
-        "iron",
         "ironing-board"
       ]
     ],
@@ -997,33 +993,29 @@
     ],
     "ガラス": [
       [
-        "glass-bottle",
         "glass",
+        "glass-bottle",
         "cup"
       ],
       [
-        "glass-bottle",
         "glass",
+        "glass-bottle",
         "cup"
       ]
     ],
     "ガラスびん": [
       [
-        "glass-bottle",
-        "glass"
+        "glass-bottle"
       ],
       [
-        "glass-bottle",
-        "glass"
+        "glass-bottle"
       ]
     ],
     "ガラスコップ": [
       [
-        "glass",
         "cup"
       ],
       [
-        "glass",
         "cup"
       ]
     ],
@@ -1289,11 +1281,9 @@
     ],
     "スプレー式消火器": [
       [
-        "fire-extinguisher",
         "simple-extinguisher"
       ],
       [
-        "fire-extinguisher",
         "simple-extinguisher"
       ]
     ],
@@ -1641,12 +1631,12 @@
     ],
     "ピアノ": [
       [
-        "electronic-piano",
-        "piano"
+        "piano",
+        "electronic-piano"
       ],
       [
-        "electronic-piano",
-        "piano"
+        "piano",
+        "electronic-piano"
       ]
     ],
     "ファンヒーター": [
@@ -1763,13 +1753,13 @@
     ],
     "ベッド": [
       [
-        "mattress",
         "bed",
+        "mattress",
         "baby-bed"
       ],
       [
-        "mattress",
         "bed",
+        "mattress",
         "baby-bed"
       ]
     ],
@@ -1783,12 +1773,10 @@
     ],
     "ベッドマットレス": [
       [
-        "mattress",
-        "bed"
+        "mattress"
       ],
       [
-        "mattress",
-        "bed"
+        "mattress"
       ]
     ],
     "ベビーカー": [
@@ -1801,11 +1789,9 @@
     ],
     "ベビーベッド": [
       [
-        "bed",
         "baby-bed"
       ],
       [
-        "bed",
         "baby-bed"
       ]
     ],
@@ -1859,11 +1845,9 @@
     ],
     "ホットカーペット": [
       [
-        "carpet",
         "electric-carpet"
       ],
       [
-        "carpet",
         "electric-carpet"
       ]
     ],
@@ -2437,11 +2421,9 @@
     ],
     "座椅子": [
       [
-        "chair",
         "floor-chair"
       ],
       [
-        "chair",
         "floor-chair"
       ]
     ],
@@ -2969,23 +2951,17 @@
     ],
     "簡易消火器": [
       [
-        "fire-extinguisher",
         "simple-extinguisher"
       ],
       [
-        "fire-extinguisher",
         "simple-extinguisher"
       ]
     ],
     "簡易消火器(スプレー缶タイプ)": [
       [
-        "spray-can",
-        "fire-extinguisher",
         "simple-extinguisher"
       ],
       [
-        "spray-can",
-        "fire-extinguisher",
         "simple-extinguisher"
       ]
     ],
@@ -3207,21 +3183,17 @@
     ],
     "衣類乾燥機": [
       [
-        "washing-machine",
-        "clothing"
+        "washing-machine"
       ],
       [
-        "washing-machine",
-        "clothing"
+        "washing-machine"
       ]
     ],
     "衣類用アイロン": [
       [
-        "clothing",
         "iron"
       ],
       [
-        "clothing",
         "iron"
       ]
     ],
@@ -3529,11 +3501,9 @@
     ],
     "電気カーペット": [
       [
-        "carpet",
         "electric-carpet"
       ],
       [
-        "carpet",
         "electric-carpet"
       ]
     ],
@@ -3559,11 +3529,9 @@
     ],
     "電気毛布": [
       [
-        "futon",
         "electric-blanket"
       ],
       [
-        "futon",
         "electric-blanket"
       ]
     ],
@@ -3617,11 +3585,9 @@
     ],
     "風呂いす": [
       [
-        "chair",
         "bath-stool"
       ],
       [
-        "chair",
         "bath-stool"
       ]
     ],

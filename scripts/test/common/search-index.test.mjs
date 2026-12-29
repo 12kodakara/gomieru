@@ -89,6 +89,43 @@ describe("検索の中核(架空の2自治体)", () => {
   });
 });
 
+describe("検索語の扱い(架空の自治体)", () => {
+  const idx = core.createSearchIndex(header("term-city"), [
+    item("electric-table", { name: "電動テーブル" }), item("table", { name: "テーブル" }), item("gas-table", { name: "コンロ", aliases: ["ガステーブル"] }),
+    item("bike", { name: "自転車", aliases: ["自転車の処分"] }), item("waste", { name: "生ごみ" }), item("can", { name: "アルミ缶", aliases: ["アルミ空き缶"] }),
+  ], [{ query: "テーブル", exclude_item_ids: ["electric-table"] }]);
+  const find = (w) => ids(core.searchIndex(idx, w, TODAY));
+  const suggest = (w) => ids(core.suggestFromIndex(idx, w, TODAY, 8));
+
+  test("末尾の「の捨て方」「の処分方法」などは、品目名だけのときと同じ結果になる(除外条件も同じ)", () => {
+    for (const w of ["テーブル", "ガステーブル", "空き缶", "生ごみ"]) {
+      for (const suffix of ["の捨て方", "捨て方", "の処分方法", "処分方法", "の出し方", " の捨て方"]) {
+        assert.deepEqual(find(w + suffix), find(w), w + suffix);
+        assert.deepEqual(suggest(w + suffix), suggest(w), w + suffix);
+      }
+    }
+    assert.deepEqual(find("テーブルの捨て方"), ["table", "gas-table"]);
+  });
+
+  test("別名そのもの・末尾だけの語は、そのまま照合する", () => {
+    assert.deepEqual(find("自転車の処分"), ["bike"]);
+    for (const w of ["の捨て方", "ごみの分別", "そんざいしない品目の捨て方", ""]) assert.deepEqual(find(w), [], w);
+  });
+
+  test("長い名前の中の短い名前だけで一致した品目は出さない(外側にもあれば出す)", () => {
+    assert.deepEqual(find("ガステーブル"), ["gas-table"]);
+    assert.deepEqual(find("ガステーブルとテーブル").sort(), ["gas-table", "table"]);
+  });
+
+  test("品目名の完全一致、別名の完全一致、部分一致の順に並べる", () => {
+    const order = core.createSearchIndex(header("rank-city"), [
+      item("part", { name: "子供ベッド" }), item("alias", { name: "寝台", aliases: ["ベッド"] }), item("exact", { name: "ベッド" }),
+    ], []);
+    assert.deepEqual(ids(core.searchIndex(order, "ベッド", TODAY)), ["exact", "alias", "part"]);
+    assert.deepEqual(ids(core.suggestFromIndex(order, "ベッド", TODAY, 8)), ["exact", "alias", "part"]);
+  });
+});
+
 describe("登録データから作る索引", () => {
   const published = pub.getPublishedMunicipalities();
 

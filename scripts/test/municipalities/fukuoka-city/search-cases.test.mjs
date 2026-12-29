@@ -35,3 +35,18 @@ for (const [w, must] of MANY) test(`「${w}」は複数件で ${must.join("・")
   const r = ids(w); assert.ok(r.length > 1 && must.every((id) => r.includes(id)), `[${r.join(",")}]`);
 });
 for (const [w, id] of EXCLUDED) test(`「${w}」に ${id} が混ざらない(除外条件)`, () => assert.ok(!ids(w).includes(id), `[${ids(w).join(",")}]`));
+
+// 「の捨て方」などを付けても品目名だけと同じ結果になり、短い名前への誤誘導がないこと
+const SAME_WITH_SUFFIX = [
+  ["電動自転車のバッテリー", ["e-bike-battery"]], ["車のバッテリー", ["car-battery"]], ["ガステーブル", ["gas-stove"]],
+  ["ガスボンベ", ["gas-cylinder"]], ["カセットボンベ", ["spray-can"]], ["車いす", ["wheelchair", "electric-wheelchair"]],
+  ["電動車いす", ["electric-wheelchair"]], ["ピアノ", ["piano", "electronic-piano"]], ["電子ピアノ", ["electronic-piano"]],
+  ["割れたびん", ["glass"]], ["薬品のびん", ["glass"]], ["ガラスびん", ["glass-bottle"]], ["空き缶", ["aluminum-can", "steel-can"]],
+  ["アルミ缶", ["aluminum-can"]], ["スチール缶", ["steel-can"]], ["コイン電池", ["coin-battery"]], ["ボタン電池", ["button-battery"]],
+  ["注射針", ["syringe-needle"]],
+];
+for (const [w, expected] of SAME_WITH_SUFFIX) {
+  test(`「${w}」は語尾を付けても ${expected.join("・")}`, () => {
+    for (const q of [w, `${w}の捨て方`, `${w}の処分方法`]) assert.deepEqual(ids(q), expected, q);
+  });
+}

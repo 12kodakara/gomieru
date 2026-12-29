@@ -84,19 +84,45 @@ function candidatesOf(item: SearchIndexItem): string[] {
   return [item.name, ...item.aliases].map(normalizeQuery);
 }
 
+/** 区切り(空白・読点・中黒など)ごとの語。末尾の言い回しは外す */
+function toQueryTokens(rawQuery: string): string[] {
+  return rawQuery
+    .normalize("NFKC")
+    .split(/[\s、,・/]+/)
+    .map((token) => normalizeQuery(token).replace(QUERY_SUFFIX, ""))
+    .filter((token) => token !== "");
+}
+
+/** 2文字のかな(正規化後)。別の語の中にも現れやすい(例:「おいしい」の中の「いし」) */
+const SHORT_KANA = /^[ぁ-ゖー]{2}$/;
+
+/**
+ * 短いかなの別名が、検索語の中の「調べたい物」の位置にあるか。
+ * 語の末尾(「パイプいす」)か、直後が「を」「は」「って」(「かさは何ごみ」)の場合だけ。
+ */
+function containsShortAlias(term: string, tokens: string[], alias: string): boolean {
+  if (tokens.some((token) => token.endsWith(alias)) || term.endsWith(alias)) return true;
+  return ["を", "は", "って"].some((particle) => term.startsWith(alias + particle));
+}
+
 /**
  * 1文字(品目名またはalias)は完全一致の場合だけマッチさせる。
  * 「石」が「石油ファンヒーター」のような無関係な複合語に部分一致してしまう
  * ような誤誘導を防ぐための一般ルール。特定の品目名をハードコードするのでは
  * なく、候補の文字数だけで判定するため、将来1文字の品目・aliasが増えても
- * 自動的に適用される。2文字以上の候補は従来通り双方向の部分一致を許可する。
+ * 自動的に適用される。2文字以上の候補は双方向の部分一致を許可する。
+ * ただし2文字のかなの別名が検索語に含まれるだけの場合は、位置も確認する。
+ * 品目名と、漢字・英数字の別名には、この条件を付けない。
  */
-function matchedCandidates(item: SearchIndexItem, term: string): string[] {
-  return candidatesOf(item).filter((candidate) => {
+function matchedCandidates(item: SearchIndexItem, term: string, tokens: string[]): string[] {
+  return candidatesOf(item).filter((candidate, position) => {
     if (Array.from(candidate).length === 1) {
       return candidate === term;
     }
-    return candidate.includes(term) || term.includes(candidate);
+    if (candidate.includes(term)) return true;
+    if (!term.includes(candidate)) return false;
+    // 先頭は品目名、以降が別名
+    return position === 0 || !SHORT_KANA.test(candidate) || containsShortAlias(term, tokens, candidate);
   });
 }
 
@@ -142,9 +168,10 @@ export function searchIndex(index: SearchIndex, rawQuery: string, today: string)
   const query = normalizeQuery(rawQuery);
   if (!query) return [];
   const term = toSearchTerm(index, rawQuery);
+  const tokens = toQueryTokens(rawQuery);
   const matches = index.items
     .filter((item) => !isExcluded(index, item.id, query, term))
-    .map((item) => ({ item, candidates: matchedCandidates(item, term) }))
+    .map((item) => ({ item, candidates: matchedCandidates(item, term, tokens) }))
     .filter((match) => match.candidates.length > 0);
   const contained = matches.flatMap((match) => match.candidates.filter((candidate) => term.includes(candidate)));
   // 短い名前が、長い名前の外側にも現れる場合は残す

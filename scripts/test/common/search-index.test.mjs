@@ -126,6 +126,30 @@ describe("検索語の扱い(架空の自治体)", () => {
   });
 });
 
+describe("2文字のかなの別名(架空の自治体)", () => {
+  const idx = core.createSearchIndex(header("kana-city"), [
+    item("stone", { name: "石", aliases: ["いし"] }), item("bottle", { name: "ガラスびん", aliases: ["びん"] }),
+    item("chair", { name: "椅子", aliases: ["イス"] }), item("short-name", { name: "のり" }), item("kanji", { name: "敷物", aliases: ["畳表", "CD"] }),
+  ], []);
+  const find = (w) => ids(core.searchIndex(idx, w, TODAY));
+
+  test("別の語の途中や先頭にあるだけでは一致しない", () => {
+    for (const w of ["おいしいもの", "そんざいしない", "おいしい", "いすカバー", "びんせん"]) assert.deepEqual(find(w), [], w);
+  });
+
+  test("別名そのもの・語の末尾・区切りの末尾・直後が助詞の場合は一致する", () => {
+    for (const w of ["いし", "いしの捨て方", "庭のいし", "いしを捨てたい", "いしは何ごみ", "庭いし 何ごみ"]) assert.deepEqual(find(w), ["stone"], w);
+    for (const w of ["一升びん", "びん・缶", "ビールびんの処分方法"]) assert.deepEqual(find(w), ["bottle"], w);
+    assert.deepEqual(find("パイプイス"), ["chair"]);
+    assert.deepEqual(find("いす 粗大ごみ"), ["chair"]);
+  });
+
+  test("品目名と、漢字・英数字の別名には条件を付けない", () => {
+    assert.deepEqual(find("のりの容器"), ["short-name"]);
+    for (const w of ["畳表の切れ端", "CDケース"]) assert.deepEqual(find(w), ["kanji"], w);
+  });
+});
+
 describe("登録データから作る索引", () => {
   const published = pub.getPublishedMunicipalities();
 

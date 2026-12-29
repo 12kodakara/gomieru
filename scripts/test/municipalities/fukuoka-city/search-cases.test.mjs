@@ -73,3 +73,17 @@ for (const [w, expected] of ONLY_THESE) {
     for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), expected, q);
   });
 }
+
+// 2文字のかなの別名(いし・かさ・くつ・さら 等)は、別の語の一部としては一致させない
+for (const w of ["おいしいもの", "かさたて", "くつした", "そんざいしない", "くつ箱", "さらしあめ", "びんせん"]) {
+  test(`「${w}」は短い別名の品目を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [], q);
+  });
+}
+for (const [w, expected] of [
+  ["いし", ["stone"]], ["かさ", ["umbrella"]], ["くつ", ["shoes"]], ["さら", ["plate"]],
+  ["いしの捨て方", ["stone"]], ["かさの捨て方", ["umbrella"]], ["くつの処分方法", ["shoes"]], ["さらの出し方", ["plate"]],
+  ["かさは何ごみ", ["umbrella"]], ["いす 粗大ごみ", ["chair"]], ["一升びん", ["glass-bottle"]],
+]) {
+  test(`短い別名「${w}」は ${expected.join("・")}`, () => assert.deepEqual(ids(w), expected));
+}

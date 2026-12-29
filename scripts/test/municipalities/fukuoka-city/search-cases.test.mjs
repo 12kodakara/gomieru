@@ -87,3 +87,29 @@ for (const [w, expected] of [
 ]) {
   test(`短い別名「${w}」は ${expected.join("・")}`, () => assert.deepEqual(ids(w), expected));
 }
+
+// 別名の追加: 正しい品目だけを出す。短い語は限定した別名の部分一致で案内する
+const ADDED = [
+  ["殺虫剤の缶", "spray-can"], ["卓上コンロ", "cassette-stove"], ["コード", "charger"], ["プラグ", "charger"], ["バリカン", "electric-shaver"],
+  ["アルミ箔", "aluminum-foil"], ["缶詰の缶", "steel-can"], ["卵の殻", "kitchen-waste"], ["貝殻", "kitchen-waste"], ["ハガキ", "mixed-paper"],
+  ["書類", "mixed-paper"], ["トイレットペーパーの芯", "mixed-paper"], ["ラップの芯", "mixed-paper"], ["ティッシュの箱", "mixed-paper"],
+  ["パンフレット", "mixed-paper"], ["ディスプレイ", "pc"], ["ケチャップの容器", "plastic-container"], ["シャンプーのボトル", "plastic-container"],
+  ["剪定樹木", "pruned-branches"], ["室外機", "air-conditioner"],
+];
+for (const [w, id] of ADDED) {
+  test(`別名「${w}」は ${id} だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+// 追加した別名の一部にすぎない語では、その品目を出さない
+const NOT_ADDED = [
+  ["レコード盤", "charger"], ["レコードプレーヤー", "charger"], ["コードレス掃除機", "charger"], ["圧着ハガキ", "mixed-paper"], ["書類ケース", "mixed-paper"],
+  ["給湯器の室外機", "air-conditioner"], ["ラップ", "mixed-paper"], ["トイレ", "mixed-paper"], ["トイレットペーパー", "mixed-paper"], ["ペーパー", "mixed-paper"],
+  ["ティッシュ", "mixed-paper"], ["パン", "mixed-paper"], ["郵便", "mixed-paper"], ["プラ", "charger"], ["カン", "electric-shaver"], ["ボトル", "plastic-container"],
+];
+for (const [w, id] of NOT_ADDED) {
+  test(`「${w}」に ${id} を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), `${q}: ${ids(q)}`);
+  });
+}

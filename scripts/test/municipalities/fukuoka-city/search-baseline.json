@@ -751,6 +751,14 @@
         "aluminum-can"
       ]
     ],
+    "アルミ箔": [
+      [
+        "aluminum-foil"
+      ],
+      [
+        "aluminum-foil"
+      ]
+    ],
     "アルミ缶": [
       [
         "aluminum-can"
@@ -794,6 +802,14 @@
       ]
     ],
     "エアコン": [
+      [
+        "air-conditioner"
+      ],
+      [
+        "air-conditioner"
+      ]
+    ],
+    "エアコンの室外機": [
       [
         "air-conditioner"
       ],
@@ -1071,6 +1087,14 @@
         "piano"
       ]
     ],
+    "ケチャップの容器": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
     "ケトル": [
       [
         "kettle"
@@ -1185,6 +1209,22 @@
       ],
       [
         "clothing"
+      ]
+    ],
+    "シャンプーのボトル": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "シャンプー・リンスのボトル": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
       ]
     ],
     "シューズ": [
@@ -1425,6 +1465,14 @@
         "bicycle"
       ]
     ],
+    "ティッシュの箱": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
+    ],
     "ティッシュペーパー": [
       [
         "tissue-paper"
@@ -1487,6 +1535,14 @@
       ],
       [
         "pc"
+      ]
+    ],
+    "トイレットペーパーの芯": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "トースター": [
@@ -1601,6 +1657,14 @@
         "bag"
       ]
     ],
+    "バリカン": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
     "バレーボール": [
       [
         "volleyball"
@@ -1615,6 +1679,22 @@
       ],
       [
         "pc"
+      ]
+    ],
+    "パソコンのディスプレイ": [
+      [
+        "pc"
+      ],
+      [
+        "pc"
+      ]
+    ],
+    "パンフレット": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "ヒーター": [
@@ -2016,8 +2096,12 @@
       []
     ],
     "ラップの芯": [
-      [],
-      []
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
     ],
     "ラップトップ": [
       [
@@ -2251,6 +2335,14 @@
         "pruned-branches"
       ]
     ],
+    "剪定樹木": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
+      ]
+    ],
     "割れたびん": [
       [
         "glass"
@@ -2315,6 +2407,14 @@
         "mixed-paper"
       ]
     ],
+    "卓上コンロ": [
+      [
+        "cassette-stove"
+      ],
+      [
+        "cassette-stove"
+      ]
+    ],
     "単1電池": [
       [
         "dry-battery"
@@ -2377,6 +2477,14 @@
       ],
       [
         "plastic-container"
+      ]
+    ],
+    "卵の殻": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
       ]
     ],
     "卵パック": [
@@ -2733,6 +2841,14 @@
         "cardboard"
       ]
     ],
+    "殺虫剤の缶": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
+      ]
+    ],
     "毛布": [
       [
         "futon",
@@ -3029,6 +3145,14 @@
         "diaper"
       ]
     ],
+    "紙の書類": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
+    ],
     "紙パック": [
       [
         "milk-carton"
@@ -3067,6 +3191,14 @@
       ],
       [
         "window-screen"
+      ]
+    ],
+    "缶詰の缶": [
+      [
+        "steel-can"
+      ],
+      [
+        "steel-can"
       ]
     ],
     "置き時計": [
@@ -3285,6 +3417,14 @@
         "pot"
       ]
     ],
+    "貝殻": [
+      [
+        "kitchen-waste"
+      ],
+      [
+        "kitchen-waste"
+      ]
+    ],
     "車いす": [
       [
         "wheelchair",
@@ -3335,6 +3475,14 @@
       ],
       [
         "books"
+      ]
+    ],
+    "郵便ハガキ": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "針金ハンガー": [
@@ -3619,6 +3767,22 @@
         "rechargeable-battery",
         "button-battery",
         "coin-battery"
+      ]
+    ],
+    "電源コード": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
+    "電源プラグ": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
       ]
     ],
     "電球": [

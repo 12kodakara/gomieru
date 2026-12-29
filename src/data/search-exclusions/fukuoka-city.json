@@ -5,7 +5,7 @@
     { "query": "デスクトップパソコン", "exclude_item_ids": ["desk"] },
     { "query": "ノート", "exclude_item_ids": ["pc"] },
     { "query": "ノートパソコン", "exclude_item_ids": ["notebook"] },
-    { "query": "ラップ", "exclude_item_ids": ["pc"], "reason": "「ラップ」は食品用ラップ等を探す語で、パソコンのalias「ラップトップ」への部分一致は誤誘導になる。" },
+    { "query": "ラップ", "exclude_item_ids": ["pc", "mixed-paper"], "reason": "「ラップ」は食品用ラップ等を探す語で、パソコンのalias「ラップトップ」への部分一致は誤誘導になる。" },
     { "query": "鏡", "exclude_item_ids": ["glasses"], "reason": "1文字の正式品目「鏡」の検索で、メガネのalias「眼鏡」に部分一致させない。" },
     { "query": "サングラス", "exclude_item_ids": ["cup"], "reason": "「サングラス」がコップのalias「グラス」に部分一致しないようにする(サングラスの公式品目はない)。" },
     { "query": "グラスファイバー", "exclude_item_ids": ["cup"], "reason": "「グラスファイバー」も同様(公式ではグラスファイバー製品は燃えないごみだが、コップとは別の品目)。" },
@@ -78,7 +78,7 @@
     { "query": "手押し車", "exclude_item_ids": ["electric-wheelchair"] },
     { "query": "網", "exclude_item_ids": ["window-screen"] },
     { "query": "あみ", "exclude_item_ids": ["window-screen"] },
-    { "query": "卵", "exclude_item_ids": ["plastic-container"] },
+    { "query": "卵", "exclude_item_ids": ["plastic-container", "kitchen-waste"] },
     { "query": "食品", "exclude_item_ids": ["plastic-container"] },
     { "query": "紙コップ・紙皿", "exclude_item_ids": ["cup"] },
     { "query": "紙コップ", "exclude_item_ids": ["cup"] },
@@ -97,6 +97,15 @@
     { "query": "こたつ", "exclude_item_ids": ["futon"] },
     { "query": "灯油", "exclude_item_ids": ["poly-tank"] },
     { "query": "油", "exclude_item_ids": ["poly-tank"] },
-    { "query": "パック", "exclude_item_ids": ["plastic-container"] }
+    { "query": "パック", "exclude_item_ids": ["plastic-container"] },
+    { "query": "トイレ", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "トイレットペーパー", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "ペーパー", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "ティッシュ", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "パン", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "郵便", "exclude_item_ids": ["mixed-paper"] },
+    { "query": "プラ", "exclude_item_ids": ["charger"] },
+    { "query": "カン", "exclude_item_ids": ["electric-shaver"] },
+    { "query": "ボトル", "exclude_item_ids": ["plastic-container"] }
   ]
 }

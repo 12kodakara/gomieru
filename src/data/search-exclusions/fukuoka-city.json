@@ -96,7 +96,7 @@
     { "query": "針金", "exclude_item_ids": ["hanger"] },
     { "query": "こたつ", "exclude_item_ids": ["futon"] },
     { "query": "灯油", "exclude_item_ids": ["poly-tank"] },
-    { "query": "油", "exclude_item_ids": ["poly-tank"] },
+    { "query": "油", "exclude_item_ids": ["poly-tank", "gasoline-diesel", "non-recyclable-paper"] },
     { "query": "パック", "exclude_item_ids": ["plastic-container"] },
     { "query": "トイレ", "exclude_item_ids": ["mixed-paper"] },
     { "query": "トイレットペーパー", "exclude_item_ids": ["mixed-paper"] },
@@ -106,6 +106,23 @@
     { "query": "郵便", "exclude_item_ids": ["mixed-paper"] },
     { "query": "プラ", "exclude_item_ids": ["charger"] },
     { "query": "カン", "exclude_item_ids": ["electric-shaver"] },
-    { "query": "ボトル", "exclude_item_ids": ["plastic-container"] }
+    { "query": "ボトル", "exclude_item_ids": ["plastic-container"] },
+    { "query": "紙箱", "exclude_item_ids": ["non-recyclable-paper"] },
+    { "query": "着物", "exclude_item_ids": ["non-recyclable-paper"] },
+    { "query": "ハガキ", "exclude_item_ids": ["non-recyclable-paper"] },
+    { "query": "ビニール", "exclude_item_ids": ["non-recyclable-paper"] },
+    { "query": "薬", "exclude_item_ids": ["hazardous-chemicals"] },
+    { "query": "コップ", "exclude_item_ids": ["paper-cup-plate"] },
+    { "query": "皿", "exclude_item_ids": ["paper-cup-plate"] },
+    { "query": "かさ", "exclude_item_ids": ["lamp-shade"] },
+    { "query": "ランプ", "exclude_item_ids": ["lamp-shade"] },
+    { "query": "土", "exclude_item_ids": ["diatomite-bath-mat"] },
+    { "query": "マット", "exclude_item_ids": ["diatomite-bath-mat"] },
+    { "query": "バスマット", "exclude_item_ids": ["diatomite-bath-mat"] },
+    { "query": "温度計", "exclude_item_ids": ["mercury-thermometer"] },
+    { "query": "テープ", "exclude_item_ids": ["cassette-video-tape"] },
+    { "query": "ビデオ", "exclude_item_ids": ["cassette-video-tape"] },
+    { "query": "ライト", "exclude_item_ids": ["lighting-fixture"] },
+    { "query": "空気", "exclude_item_ids": ["air-purifier-dehumidifier"] }
   ]
 }

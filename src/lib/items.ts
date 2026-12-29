@@ -122,6 +122,14 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["pruned-branches", "weeds"],
   // 消火器(簡易型は分別が違う)
   ["fire-extinguisher", "simple-extinguisher"],
+  // 紙でも出し方が分かれるもの
+  ["mixed-paper", "non-recyclable-paper", "paper-cup-plate"],
+  // 市で収集しない燃料
+  ["gasoline-diesel", "kerosene"],
+  // 照明器具とそのかさ
+  ["lighting-fixture", "lamp-shade", "desk-lamp"],
+  // 室内の空気を整える家電
+  ["air-purifier-dehumidifier", "humidifier"],
 ];
 
 const relatedClusterByItemId = new Map<string, string[]>();

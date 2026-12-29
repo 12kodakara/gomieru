@@ -818,16 +818,26 @@
   {
     "id": "mercury-thermometer",
     "name": "体温計(水銀式)",
-    "aliases": ["水銀体温計"],
+    "aliases": ["水銀体温計", "水銀温度計"],
     "category": "moenai",
     "disposal_method": "燃えないごみ",
     "municipality_id": "fukuoka-city",
     "description": "「燃えないごみ」として出せます。",
-    "notes": "薬局や公共施設等でも回収しています。水銀を含むため、そちらへの持ち込みにご協力ください。",
+    "notes": "水銀式の温度計も「燃えないごみ」です。\n水銀を含むため、薬局や公共施設等の回収に持ち込みにご協力ください。購入時のケースに入れたまま、またはビニール袋に入れて持ち込みます。体温計は回収ボックスへ入れ、温度計は受付や係員に直接渡してください。",
     "source_title": "体温計｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%BD%93%E6%B8%A9%E8%A8%88",
-    "source_checked_at": "2026-09-12",
-    "data_status": "verified"
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified",
+    "related_links": [
+      {
+        "title": "水銀を使った体温計・温度計・血圧計の回収 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/suiginn_1_1.html"
+      },
+      {
+        "title": "温度計の出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%B8%A9%E5%BA%A6%E8%A8%88"
+      }
+    ]
   },
   {
     "id": "electronic-thermometer",
@@ -3987,6 +3997,309 @@
     "source_title": "雑草｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%9B%91%E8%8D%89",
     "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "hazardous-chemicals",
+    "name": "農薬・劇薬などの薬品",
+    "aliases": ["農薬", "劇薬", "劇物", "薬品類"],
+    "category": "not-collected",
+    "disposal_method": "販売店へご相談ください",
+    "municipality_id": "fukuoka-city",
+    "description": "農薬や、劇物・劇薬などの薬品は「市で収集しないごみ」です。ごみ袋には入れず、販売店へご相談ください。",
+    "notes": "中身が残っているものは、ごみステーションに出せません。\n市の品目検索では、体に有害なものが入っていた「薬品のびん」は「燃えないごみ」です。割れたものや割れやすいものは、厚い紙で包んで「危険」と表示してください。びん以外の容器の扱いは、販売店に確認してください。",
+    "related_links": [
+      {
+        "title": "農薬の出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%BE%B2%E8%96%AC"
+      },
+      {
+        "title": "市で収集しないごみ - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/collect"
+      }
+    ],
+    "meta_description": "福岡市では農薬・劇薬・劇物などの薬品は市で収集しないごみです。ごみ袋に入れず、販売店へご相談ください。体に有害なものが入っていた空のびんの扱いもあわせて案内します。",
+    "source_title": "薬品｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%96%AC%E5%93%81",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "gasoline-diesel",
+    "name": "ガソリン・軽油",
+    "aliases": ["ガソリン", "軽油"],
+    "category": "not-collected",
+    "disposal_method": "販売店へご相談ください",
+    "municipality_id": "fukuoka-city",
+    "description": "ガソリンと軽油は「市で収集しないごみ」です。ごみ袋には入れず、販売店へご相談ください。",
+    "notes": "灯油も市では収集しません。くわしくは「灯油」のページを確認してください。",
+    "related_links": [
+      {
+        "title": "軽油の出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%BB%BD%E6%B2%B9"
+      },
+      {
+        "title": "市で収集しないごみ - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/collect"
+      }
+    ],
+    "meta_description": "福岡市ではガソリン・軽油は市で収集しないごみです。ごみ袋に入れたり、ごみステーションに出したりせず、販売店へご相談ください。",
+    "source_title": "ガソリン｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "diatomite-bath-mat",
+    "name": "珪藻土バスマット",
+    "aliases": ["珪藻土のバスマット", "けいそうどバスマット", "珪藻土マット"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "石綿(アスベスト)を含む自主回収の対象製品の場合",
+        "disposal_method": "市の収集に出さず、メーカー・販売者の回収へ"
+      },
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "出す前に、石綿(アスベスト)を含む自主回収の対象製品でないか確認してください。対象でないものは「燃えないごみ」です。",
+    "steps": [
+      "下の福岡市のページで、自主回収の対象製品でないか確認する",
+      "対象製品の場合は、市のごみ収集に出さず、メーカー・販売者に連絡する",
+      "対象でないものは、福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "対象製品は、市のごみ収集には絶対に出さないでください。削れたり割れたりすると石綿が飛散するおそれがあるため、袋に入れるために割ったり削ったりしないでください。",
+    "related_links": [
+      {
+        "title": "石綿(アスベスト)を含むバスマット等の廃棄について - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/asubesuto_keisoudo_kaisyu.html"
+      },
+      {
+        "title": "石綿含有品の販売に関する注意喚起 - 厚生労働省",
+        "url": "https://www.mhlw.go.jp/stf/newpage_43586.html"
+      }
+    ],
+    "meta_description": "福岡市では珪藻土バスマットは燃えないごみです。ただし石綿(アスベスト)を含む自主回収の対象製品は市の収集に出せません。確認先と出し方を案内します。",
+    "source_title": "珪藻土｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%8F%AA%E8%97%BB%E5%9C%9F",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "non-recyclable-paper",
+    "name": "リサイクルできない紙",
+    "aliases": ["汚れた紙", "紙くず", "レシート", "感熱紙", "カーボン紙", "圧着ハガキ", "油のついた紙", "においのついた紙", "粘着物がついた紙", "ビニールコーティングされた紙", "線香の紙箱"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "汚れた紙やレシート、感熱紙などは、古紙回収ではなく「燃えるごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えるごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えるごみ」の収集日に出す"
+    ],
+    "notes": "紙箱や包装紙などのリサイクルできる紙は「雑がみ」として古紙回収へ出してください。",
+    "related_links": [
+      {
+        "title": "紙くずの出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%B4%99%E3%81%8F%E3%81%9A"
+      },
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では汚れた紙・レシート・感熱紙・カーボン紙・圧着ハガキなどのリサイクルできない紙は燃えるごみです。雑がみとの違いを案内します。",
+    "source_title": "レシート｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "ice-pack-desiccant",
+    "name": "保冷剤・乾燥剤",
+    "aliases": ["保冷剤", "乾燥剤", "シリカゲル"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "保冷剤と乾燥剤(シリカゲルを含む)は「燃えるごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えるごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えるごみ」の収集日に出す"
+    ],
+    "notes": "使い捨てカイロは区分が異なり、「燃えないごみ」です。",
+    "related_links": [
+      {
+        "title": "乾燥剤の出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%B9%BE%E7%87%A5%E5%89%A4"
+      },
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では保冷剤・乾燥剤(シリカゲル)は燃えるごみです。指定袋に入れて出します。使い捨てカイロとの区分の違いも案内します。",
+    "source_title": "保冷剤｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%BF%9D%E5%86%B7%E5%89%A4",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "paper-cup-plate",
+    "name": "紙コップ・紙皿",
+    "aliases": ["紙コップ", "紙皿"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "紙コップと紙皿は「燃えるごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えるごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えるごみ」の収集日に出す"
+    ],
+    "notes": "同じ紙でも、紙箱や包装紙などの「雑がみ」とは区分が違います。古紙回収には出さないでください。",
+    "related_links": [
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では紙コップ・紙皿は燃えるごみです。雑がみのように古紙回収には出さず、指定袋に入れて出します。",
+    "source_title": "紙コップ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%B4%99%E3%82%B3%E3%83%83%E3%83%97",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "lighting-fixture",
+    "name": "照明器具",
+    "aliases": ["しょうめいきぐ", "シーリングライト"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "照明器具は「燃えないごみ」です。指定袋に入らない大きさ・重さのものは「粗大ごみ」です。",
+    "steps": [
+      "取り外せる電球や蛍光管は外し、それぞれの出し方を確認する",
+      "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "木製・プラスチック製の照明器具のかさは、別の品目で「燃えるごみ」です。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では照明器具は燃えないごみで、指定袋に入らないものは粗大ごみです。電球・蛍光管やかさの扱いとの違いを案内します。",
+    "source_title": "照明器具｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%85%A7%E6%98%8E%E5%99%A8%E5%85%B7",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "lamp-shade",
+    "name": "照明器具のかさ(木製・プラスチック製)",
+    "aliases": ["照明器具のかさ", "照明のかさ", "ランプシェード"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "木製・プラスチック製の照明器具のかさは「燃えるごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えるごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えるごみ」の収集日に出す"
+    ],
+    "notes": "金属製やガラス製のかさは、この案内の対象外です。出し方を福岡市に確認してください。",
+    "related_links": [
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では木製・プラスチック製の照明器具のかさは燃えるごみで、指定袋に入らないものは粗大ごみです。素材による違いを案内します。",
+    "source_title": "照明器具｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%85%A7%E6%98%8E%E5%99%A8%E5%85%B7",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "air-purifier-dehumidifier",
+    "name": "空気清浄機・除湿機",
+    "aliases": ["空気清浄機", "除湿機", "除湿器"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "空気清浄機と除湿機は「燃えないごみ」です。指定袋に入らない大きさ・重さのものは「粗大ごみ」です。",
+    "steps": [
+      "水がたまっている場合は捨てる",
+      "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "指定袋に入れて口が結べず、または重さで袋が破ける場合は、粗大ごみとして申し込んでください。",
+    "related_links": [
+      {
+        "title": "除湿器の出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%99%A4%E6%B9%BF"
+      },
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では空気清浄機・除湿機は燃えないごみで、指定袋に入らない大きさ・重さのものは粗大ごみです。出し方を案内します。",
+    "source_title": "空気清浄機｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%A9%BA%E6%B0%97%E6%B8%85%E6%B5%84%E6%A9%9F",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "cassette-video-tape",
+    "name": "カセットテープ・ビデオテープ",
+    "aliases": ["カセットテープ", "ビデオテープ"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "カセットテープとビデオテープは「燃えるごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えるごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えるごみ」の収集日に出す"
+    ],
+    "notes": "再生する機器(カセットデッキ・ビデオデッキ)は区分が違います。「CD・DVDプレーヤー・ラジカセ」のページや福岡市の品目検索で確認してください。",
+    "related_links": [
+      {
+        "title": "ビデオテープの出し方(品目検索) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%93%E3%83%87%E3%82%AA%E3%83%86%E3%83%BC%E3%83%97"
+      },
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市ではカセットテープ・ビデオテープは燃えるごみです。指定袋に入れて出します。ケースや再生機器との違いも案内します。",
+    "source_title": "カセットテープ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%AB%E3%82%BB%E3%83%83%E3%83%88%E3%83%86%E3%83%BC%E3%83%97",
+    "source_checked_at": "2026-12-30",
     "data_status": "verified"
   }
 ]

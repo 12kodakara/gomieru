@@ -617,6 +617,50 @@
         "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
         "source_checked_at": "2026-12-29"
       }
+    },
+    "lamp-shade": {
+      "kind": "changed",
+      "before": "「燃えるごみ」",
+      "after": "「プラスチック」（プラスチックだけでできた、一辺50cm未満のもの）",
+      "patch": {
+        "conditions": [
+          {
+            "condition": "プラスチックだけでできていて、一辺の長さが50cm未満の場合",
+            "disposal_method": "プラスチック",
+            "note": "市の一般条件による案内です(品目としては木製・プラスチック製を合わせて「燃えるごみ」と記載されています)。5mm以上の厚みがあって固いもの、汚れが取れないものは出せません。"
+          },
+          {
+            "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+            "disposal_method": "粗大ごみ",
+            "note": "事前の申し込みが必要です。"
+          }
+        ],
+        "description": "プラスチックだけでできた一辺50cm未満のかさは「プラスチック」、木製などは「燃えるごみ」です。",
+        "steps": [
+          "素材と大きさを確認する",
+          "「プラスチック」の対象は「プラスチック」の指定袋、それ以外は「燃えるごみ用」の指定袋に入れて出す"
+        ],
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-30"
+      }
+    },
+    "cassette-video-tape": {
+      "kind": "changed",
+      "before": "「燃えるごみ」",
+      "after": "テープは「燃えるごみ」、プラスチックだけでできたケースは市の一般条件により「プラスチック」",
+      "patch": {
+        "conditions": [
+          {
+            "condition": "プラスチックだけでできたケース",
+            "disposal_method": "プラスチック",
+            "note": "市の資料にテープのケースという品目の記載はなく、一般条件による案内です。一辺50cm未満が対象で、5mm以上の厚みがあって固いもの、汚れがひどいものは出せません。"
+          }
+        ],
+        "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
+        "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
+        "source_checked_at": "2026-12-30"
+      }
     }
   }
 }

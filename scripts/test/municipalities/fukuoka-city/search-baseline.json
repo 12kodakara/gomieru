@@ -335,6 +335,14 @@
         "fluorescent-tube"
       ]
     ],
+    "けいそうどバスマット": [
+      [
+        "diatomite-bath-mat"
+      ],
+      [
+        "diatomite-bath-mat"
+      ]
+    ],
     "こたつ": [
       [
         "kotatsu"
@@ -365,6 +373,14 @@
       ],
       [
         "magazine"
+      ]
+    ],
+    "しょうめいきぐ": [
+      [
+        "lighting-fixture"
+      ],
+      [
+        "lighting-fixture"
       ]
     ],
     "しょっき": [
@@ -575,6 +591,14 @@
       ],
       [
         "kitchen-waste"
+      ]
+    ],
+    "においのついた紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "ぬいぐるみ": [
@@ -905,6 +929,22 @@
         "cassette-stove"
       ]
     ],
+    "カセットテープ": [
+      [
+        "cassette-video-tape"
+      ],
+      [
+        "cassette-video-tape"
+      ]
+    ],
+    "カセットテープ・ビデオテープ": [
+      [
+        "cassette-video-tape"
+      ],
+      [
+        "cassette-video-tape"
+      ]
+    ],
     "カセットボンベ": [
       [
         "spray-can"
@@ -971,6 +1011,14 @@
         "electric-carpet"
       ]
     ],
+    "カーボン紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
+      ]
+    ],
     "ガスコンロ": [
       [
         "gas-stove"
@@ -1013,6 +1061,22 @@
       ],
       [
         "gas-stove"
+      ]
+    ],
+    "ガソリン": [
+      [
+        "gasoline-diesel"
+      ],
+      [
+        "gasoline-diesel"
+      ]
+    ],
+    "ガソリン・軽油": [
+      [
+        "gasoline-diesel"
+      ],
+      [
+        "gasoline-diesel"
       ]
     ],
     "ガラス": [
@@ -1233,6 +1297,22 @@
       ],
       [
         "shoes"
+      ]
+    ],
+    "シリカゲル": [
+      [
+        "ice-pack-desiccant"
+      ],
+      [
+        "ice-pack-desiccant"
+      ]
+    ],
+    "シーリングライト": [
+      [
+        "lighting-fixture"
+      ],
+      [
+        "lighting-fixture"
       ]
     ],
     "スカート": [
@@ -1709,6 +1789,22 @@
         "halogen-heater"
       ]
     ],
+    "ビデオテープ": [
+      [
+        "cassette-video-tape"
+      ],
+      [
+        "cassette-video-tape"
+      ]
+    ],
+    "ビニールコーティングされた紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
+      ]
+    ],
     "ビニール袋": [
       [
         "plastic-bag"
@@ -2119,6 +2215,22 @@
         "school-backpack"
       ]
     ],
+    "ランプシェード": [
+      [
+        "lamp-shade"
+      ],
+      [
+        "lamp-shade"
+      ]
+    ],
+    "リサイクルできない紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
+      ]
+    ],
     "リチウムイオン電池": [
       [
         "rechargeable-battery"
@@ -2133,6 +2245,14 @@
       ],
       [
         "remote-control"
+      ]
+    ],
+    "レシート": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "ワイシャツ": [
@@ -2207,6 +2327,14 @@
         "glass"
       ]
     ],
+    "乾燥剤": [
+      [
+        "ice-pack-desiccant"
+      ],
+      [
+        "ice-pack-desiccant"
+      ]
+    ],
     "乾電池": [
       [
         "dry-battery"
@@ -2261,6 +2389,22 @@
       ],
       [
         "diaper"
+      ]
+    ],
+    "保冷剤": [
+      [
+        "ice-pack-desiccant"
+      ],
+      [
+        "ice-pack-desiccant"
+      ]
+    ],
+    "保冷剤・乾燥剤": [
+      [
+        "ice-pack-desiccant"
+      ],
+      [
+        "ice-pack-desiccant"
       ]
     ],
     "傘": [
@@ -2365,6 +2509,22 @@
       ],
       [
         "glass"
+      ]
+    ],
+    "劇物": [
+      [
+        "hazardous-chemicals"
+      ],
+      [
+        "hazardous-chemicals"
+      ]
+    ],
+    "劇薬": [
+      [
+        "hazardous-chemicals"
+      ],
+      [
+        "hazardous-chemicals"
       ]
     ],
     "加湿器": [
@@ -2527,6 +2687,14 @@
         "soil"
       ]
     ],
+    "圧着ハガキ": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
+      ]
+    ],
     "塗料": [
       [
         "paint"
@@ -2597,6 +2765,14 @@
       ],
       [
         "plastic-container"
+      ]
+    ],
+    "感熱紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "扇風機": [
@@ -2867,12 +3043,28 @@
         "mercury-thermometer"
       ]
     ],
+    "水銀温度計": [
+      [
+        "mercury-thermometer"
+      ],
+      [
+        "mercury-thermometer"
+      ]
+    ],
     "水銀血圧計": [
       [
         "blood-pressure-monitor-mercury"
       ],
       [
         "blood-pressure-monitor-mercury"
+      ]
+    ],
+    "汚れた紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "油": [
@@ -2885,6 +3077,14 @@
         "kerosene",
         "cooking-oil",
         "kerosene-stove"
+      ]
+    ],
+    "油のついた紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "注射針": [
@@ -3017,6 +3217,40 @@
         "wifi-router"
       ]
     ],
+    "照明のかさ": [
+      [
+        "lamp-shade"
+      ],
+      [
+        "lamp-shade"
+      ]
+    ],
+    "照明器具": [
+      [
+        "lighting-fixture",
+        "lamp-shade"
+      ],
+      [
+        "lighting-fixture",
+        "lamp-shade"
+      ]
+    ],
+    "照明器具のかさ": [
+      [
+        "lamp-shade"
+      ],
+      [
+        "lamp-shade"
+      ]
+    ],
+    "照明器具のかさ(木製・プラスチック製)": [
+      [
+        "lamp-shade"
+      ],
+      [
+        "lamp-shade"
+      ]
+    ],
     "牛乳パック": [
       [
         "milk-carton"
@@ -3039,6 +3273,30 @@
       ],
       [
         "toy"
+      ]
+    ],
+    "珪藻土のバスマット": [
+      [
+        "diatomite-bath-mat"
+      ],
+      [
+        "diatomite-bath-mat"
+      ]
+    ],
+    "珪藻土バスマット": [
+      [
+        "diatomite-bath-mat"
+      ],
+      [
+        "diatomite-bath-mat"
+      ]
+    ],
+    "珪藻土マット": [
+      [
+        "diatomite-bath-mat"
+      ],
+      [
+        "diatomite-bath-mat"
       ]
     ],
     "生ごみ": [
@@ -3113,6 +3371,22 @@
         "glass-bottle"
       ]
     ],
+    "空気清浄機": [
+      [
+        "air-purifier-dehumidifier"
+      ],
+      [
+        "air-purifier-dehumidifier"
+      ]
+    ],
+    "空気清浄機・除湿機": [
+      [
+        "air-purifier-dehumidifier"
+      ],
+      [
+        "air-purifier-dehumidifier"
+      ]
+    ],
     "箪笥": [
       [
         "chest"
@@ -3137,12 +3411,28 @@
         "simple-extinguisher"
       ]
     ],
+    "粘着物がついた紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
+      ]
+    ],
     "紙おむつ": [
       [
         "diaper"
       ],
       [
         "diaper"
+      ]
+    ],
+    "紙くず": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "紙の書類": [
@@ -3153,12 +3443,36 @@
         "mixed-paper"
       ]
     ],
+    "紙コップ": [
+      [
+        "paper-cup-plate"
+      ],
+      [
+        "paper-cup-plate"
+      ]
+    ],
+    "紙コップ・紙皿": [
+      [
+        "paper-cup-plate"
+      ],
+      [
+        "paper-cup-plate"
+      ]
+    ],
     "紙パック": [
       [
         "milk-carton"
       ],
       [
         "milk-carton"
+      ]
+    ],
+    "紙皿": [
+      [
+        "paper-cup-plate"
+      ],
+      [
+        "paper-cup-plate"
       ]
     ],
     "紙箱": [
@@ -3191,6 +3505,14 @@
       ],
       [
         "window-screen"
+      ]
+    ],
+    "線香の紙箱": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "缶詰の缶": [
@@ -3319,6 +3641,14 @@
       ],
       [
         "glass"
+      ]
+    ],
+    "薬品類": [
+      [
+        "hazardous-chemicals"
+      ],
+      [
+        "hazardous-chemicals"
       ]
     ],
     "蛍光灯": [
@@ -3461,6 +3791,14 @@
         "electric-wheelchair"
       ]
     ],
+    "軽油": [
+      [
+        "gasoline-diesel"
+      ],
+      [
+        "gasoline-diesel"
+      ]
+    ],
     "辞典": [
       [
         "books"
@@ -3475,6 +3813,22 @@
       ],
       [
         "books"
+      ]
+    ],
+    "農薬": [
+      [
+        "hazardous-chemicals"
+      ],
+      [
+        "hazardous-chemicals"
+      ]
+    ],
+    "農薬・劇薬などの薬品": [
+      [
+        "hazardous-chemicals"
+      ],
+      [
+        "hazardous-chemicals"
       ]
     ],
     "郵便ハガキ": [
@@ -3523,6 +3877,22 @@
       ],
       [
         "mirror"
+      ]
+    ],
+    "除湿器": [
+      [
+        "air-purifier-dehumidifier"
+      ],
+      [
+        "air-purifier-dehumidifier"
+      ]
+    ],
+    "除湿機": [
+      [
+        "air-purifier-dehumidifier"
+      ],
+      [
+        "air-purifier-dehumidifier"
       ]
     ],
     "陶磁器": [

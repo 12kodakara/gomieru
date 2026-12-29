@@ -53,7 +53,7 @@ for (const [w, expected] of SAME_WITH_SUFFIX) {
 
 // 文字が重なるだけの別の品目は出さない
 const NOT_OTHER_ITEMS = [
-  "網", "あみ", "紙コップ", "紙コップ・紙皿", "ゴルフバッグ", "照明器具のかさ", "タイヤチェーン", "テーブルクロス",
+  "網", "あみ", "ゴルフバッグ", "タイヤチェーン", "テーブルクロス",
   "パソコン周辺機器", "布団乾燥機", "ほ乳びん", "グラスファイバー製品", "布", "針金", "卵",
 ];
 for (const w of NOT_OTHER_ITEMS) {
@@ -111,5 +111,35 @@ const NOT_ADDED = [
 for (const [w, id] of NOT_ADDED) {
   test(`「${w}」に ${id} を出さない`, () => {
     for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), `${q}: ${ids(q)}`);
+  });
+}
+
+// 正式品目の追加分は、その品目だけに案内する
+const NEW_ITEMS = [
+  ["農薬", "hazardous-chemicals"], ["薬品(劇物・劇薬)", "hazardous-chemicals"], ["薬品類", "hazardous-chemicals"],
+  ["ガソリン", "gasoline-diesel"], ["軽油", "gasoline-diesel"], ["水銀温度計", "mercury-thermometer"],
+  ["珪藻土のバスマット", "diatomite-bath-mat"], ["レシート", "non-recyclable-paper"], ["圧着ハガキ", "non-recyclable-paper"],
+  ["保冷剤", "ice-pack-desiccant"], ["乾燥剤", "ice-pack-desiccant"],
+  ["紙コップ", "paper-cup-plate"], ["紙コップ・紙皿", "paper-cup-plate"],
+  ["照明器具のかさ", "lamp-shade"], ["照明のかさ", "lamp-shade"],
+  ["空気清浄機", "air-purifier-dehumidifier"], ["除湿器", "air-purifier-dehumidifier"],
+  ["カセットテープ", "cassette-video-tape"], ["ビデオテープ", "cassette-video-tape"],
+];
+for (const [w, id] of NEW_ITEMS) {
+  test(`「${w}」は${id}だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+// 追加した品目が、区分の違う語の候補に出ないようにする
+const NOT_SHOWN = [
+  ["コップ", "paper-cup-plate"], ["皿", "paper-cup-plate"], ["かさ", "lamp-shade"], ["ランプ", "lamp-shade"],
+  ["薬", "hazardous-chemicals"], ["油", "gasoline-diesel"], ["油", "non-recyclable-paper"], ["着物", "non-recyclable-paper"],
+  ["紙箱", "non-recyclable-paper"], ["ハガキ", "non-recyclable-paper"], ["ビニール", "non-recyclable-paper"], ["土", "diatomite-bath-mat"],
+  ["バスマット", "diatomite-bath-mat"], ["温度計", "mercury-thermometer"], ["テープ", "cassette-video-tape"], ["ビデオ", "cassette-video-tape"],
+];
+for (const [w, id] of NOT_SHOWN) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
   });
 }

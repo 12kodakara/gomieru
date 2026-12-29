@@ -50,3 +50,26 @@ for (const [w, expected] of SAME_WITH_SUFFIX) {
     for (const q of [w, `${w}の捨て方`, `${w}の処分方法`]) assert.deepEqual(ids(q), expected, q);
   });
 }
+
+// 文字が重なるだけの別の品目は出さない
+const NOT_OTHER_ITEMS = [
+  "網", "あみ", "紙コップ", "紙コップ・紙皿", "ゴルフバッグ", "照明器具のかさ", "タイヤチェーン", "テーブルクロス",
+  "パソコン周辺機器", "布団乾燥機", "ほ乳びん", "グラスファイバー製品", "布", "針金", "卵",
+];
+for (const w of NOT_OTHER_ITEMS) {
+  test(`「${w}」は別の品目を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [], q);
+  });
+}
+
+// 別名や除外データで、正しい品目だけに案内する
+const ONLY_THESE = [
+  ["こたつ", ["kotatsu"]], ["こたつ布団", ["futon"]], ["灯油", ["kerosene"]], ["灯油用ポリタンク", ["poly-tank"]],
+  ["乳白色のびん", ["glass"]], ["自転車のタイヤ", ["tire"]], ["食品", ["kitchen-waste"]], ["パック", ["milk-carton"]],
+  ["卵パック", ["plastic-container"]], ["食品トレイ", ["plastic-container"]], ["マヨネーズの容器", ["plastic-container"]],
+];
+for (const [w, expected] of ONLY_THESE) {
+  test(`「${w}」は ${expected.join("・")} だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), expected, q);
+  });
+}

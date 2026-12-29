@@ -343,6 +343,14 @@
         "kotatsu"
       ]
     ],
+    "こたつ布団": [
+      [
+        "futon"
+      ],
+      [
+        "futon"
+      ]
+    ],
     "さら": [
       [
         "plate"
@@ -1931,6 +1939,14 @@
         "mattress"
       ]
     ],
+    "マヨネーズの容器": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
     "ミシン": [
       [
         "sewing-machine"
@@ -2097,6 +2113,14 @@
       ],
       [
         "baby-carriage"
+      ]
+    ],
+    "乳白色のびん": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
       ]
     ],
     "乾電池": [
@@ -2347,6 +2371,22 @@
         "dry-battery"
       ]
     ],
+    "卵のパック": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "卵パック": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
     "収納ケース": [
       [
         "clothes-storage-case"
@@ -2441,6 +2481,14 @@
       ],
       [
         "lumber"
+      ]
+    ],
+    "弁当のトレイ": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
       ]
     ],
     "扇風機": [
@@ -2819,6 +2867,14 @@
       ],
       [
         "kerosene"
+      ]
+    ],
+    "灯油用ポリタンク": [
+      [
+        "poly-tank"
+      ],
+      [
+        "poly-tank"
       ]
     ],
     "炊飯ジャー": [
@@ -3621,6 +3677,22 @@
       ],
       [
         "kitchen-waste"
+      ]
+    ],
+    "食品トレイ": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
+      ]
+    ],
+    "食品トレー": [
+      [
+        "plastic-container"
+      ],
+      [
+        "plastic-container"
       ]
     ],
     "食品用ラップ": [

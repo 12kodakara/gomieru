@@ -50,7 +50,7 @@
   {
     "id": "futon",
     "name": "布団",
-    "aliases": ["ふとん", "掛け布団", "敷布団", "毛布"],
+    "aliases": ["ふとん", "掛け布団", "敷布団", "毛布", "こたつ布団"],
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",
@@ -469,7 +469,7 @@
     "disposal_method": "空きびん・ペットボトル",
     "municipality_id": "fukuoka-city",
     "description": "キャップを外して「空きびん・ペットボトル」の収集日に出してください。対象は飲料・酒類・調味料などのガラスびん、化粧品のガラスびんです。",
-    "notes": "割れたびんは「燃えないごみ」として出してください。",
+    "notes": "割れたびんは「燃えないごみ」として出してください。自分で漬けた梅酒などの果実酒のびんは「燃えないごみ」です。",
     "source_title": "空きびん・ペットボトル｜福岡市ごみと資源の分け方・出し方情報サイト",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/bottles",
     "source_checked_at": "2026-09-12",
@@ -610,7 +610,7 @@
   {
     "id": "plastic-container",
     "name": "プラスチック製容器",
-    "aliases": ["プラ容器", "プラスチック容器包装"],
+    "aliases": ["プラ容器", "プラスチック容器包装", "卵パック", "卵のパック", "食品トレイ", "食品トレー", "弁当のトレイ", "マヨネーズの容器"],
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",
@@ -643,7 +643,8 @@
       "板ガラス",
       "割れたびん",
       "割れた瓶",
-      "薬品のびん"
+      "薬品のびん",
+      "乳白色のびん"
     ],
     "category": "moenai",
     "disposal_method": "燃えないごみ",
@@ -2977,7 +2978,7 @@
   {
     "id": "poly-tank",
     "name": "ポリタンク",
-    "aliases": [],
+    "aliases": ["灯油用ポリタンク"],
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",

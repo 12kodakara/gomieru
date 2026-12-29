@@ -96,7 +96,7 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   // パソコン本体と周辺機器(パソコンはnot-collected、他はmoenai/kogata-kadenとカテゴリをまたぐ)
   ["pc", "printer", "usb-memory", "wifi-router"],
   // 電池類(乾電池はmoenai、充電式電池・ボタン電池はnot-collectedで処分方法が異なるため併記が特に有用)
-  ["dry-battery", "rechargeable-battery", "button-battery"],
+  ["dry-battery", "rechargeable-battery", "button-battery", "coin-battery"],
   // 音響・楽器機器(エレキギター/お風呂のふた等と同じsodaiだが、用途が近いものだけを厳選)
   ["electric-guitar", "audio-rack", "amplifier"],
   // 照明(電球・LED電球はmoenai同士で名称も一部重なるが、蛍光管も含めて明示的にまとめる)
@@ -111,6 +111,10 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["aluminum-can", "steel-can"],
   // 光ディスク(分別が同じで、まとめて処分することが多い)
   ["cd", "dvd"],
+  // こんろ(カセットボンベの扱いが違うため、併記する)
+  ["gas-stove", "cassette-stove"],
+  // 消火器(簡易型は分別が違う)
+  ["fire-extinguisher", "simple-extinguisher"],
 ];
 
 const relatedClusterByItemId = new Map<string, string[]>();

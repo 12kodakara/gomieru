@@ -5,6 +5,14 @@
     "2027-02-01"
   ],
   "words": {
+    "ACアダプター": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
     "CD": [
       [
         "cd"
@@ -21,6 +29,62 @@
         "cd"
       ]
     ],
+    "CDプレイヤー": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
+    "CDプレーヤー": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
+    "CDラジカセ": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
+    "CD・DVDプレーヤー・ラジカセ": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
+    "CR2016": [
+      [
+        "coin-battery"
+      ],
+      [
+        "coin-battery"
+      ]
+    ],
+    "CR2025": [
+      [
+        "coin-battery"
+      ],
+      [
+        "coin-battery"
+      ]
+    ],
+    "CR2032": [
+      [
+        "coin-battery"
+      ],
+      [
+        "coin-battery"
+      ]
+    ],
     "DVD": [
       [
         "dvd"
@@ -35,6 +99,22 @@
       ],
       [
         "dvd"
+      ]
+    ],
+    "DVDプレイヤー": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
+    "DVDプレーヤー": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
       ]
     ],
     "LEDランプ": [
@@ -85,6 +165,14 @@
       ],
       [
         "tv"
+      ]
+    ],
+    "Tシャツ": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
       ]
     ],
     "USBメモリ": [
@@ -577,6 +665,14 @@
         "ironing-board"
       ]
     ],
+    "アダプター": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
     "アルミかん": [
       [
         "aluminum-can"
@@ -715,6 +811,14 @@
         "microwave"
       ]
     ],
+    "カイロ": [
+      [
+        "disposable-warmer"
+      ],
+      [
+        "disposable-warmer"
+      ]
+    ],
     "カウチ": [
       [
         "sofa"
@@ -779,6 +883,14 @@
         "car-navi"
       ]
     ],
+    "カーバッテリー": [
+      [
+        "car-battery"
+      ],
+      [
+        "car-battery"
+      ]
+    ],
     "カーペット": [
       [
         "carpet",
@@ -789,9 +901,33 @@
         "electric-carpet"
       ]
     ],
+    "ガスコンロ": [
+      [
+        "gas-stove"
+      ],
+      [
+        "gas-stove"
+      ]
+    ],
     "ガスストーブ": [
       [],
       []
+    ],
+    "ガステーブル": [
+      [
+        "gas-stove"
+      ],
+      [
+        "gas-stove"
+      ]
+    ],
+    "ガスレンジ": [
+      [
+        "gas-stove"
+      ],
+      [
+        "gas-stove"
+      ]
     ],
     "ガラス": [
       [
@@ -869,6 +1005,14 @@
         "kettle"
       ]
     ],
+    "ケーブル": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
     "ゲーム機": [
       [
         "game-console"
@@ -877,12 +1021,44 @@
         "game-console"
       ]
     ],
+    "コイン型電池": [
+      [
+        "coin-battery"
+      ],
+      [
+        "coin-battery"
+      ]
+    ],
+    "コイン電池": [
+      [
+        "coin-battery"
+      ],
+      [
+        "coin-battery"
+      ]
+    ],
     "コップ": [
       [
         "cup"
       ],
       [
         "cup"
+      ]
+    ],
+    "コピー用紙": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
+    ],
+    "コート": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
       ]
     ],
     "ゴルフクラブ": [
@@ -929,12 +1105,28 @@
       [],
       []
     ],
+    "シャツ": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
     "シューズ": [
       [
         "shoes"
       ],
       [
         "shoes"
+      ]
+    ],
+    "スカート": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
       ]
     ],
     "スキー板": [
@@ -1021,6 +1213,16 @@
         "spray-can"
       ]
     ],
+    "スプレー式消火器": [
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ],
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ]
+    ],
     "スプレー缶": [
       [
         "spray-can"
@@ -1045,12 +1247,38 @@
         "mobile-phone"
       ]
     ],
+    "スーツ": [
+      [
+        "clothing",
+        "suitcase"
+      ],
+      [
+        "clothing",
+        "suitcase"
+      ]
+    ],
     "スーツケース": [
       [
         "suitcase"
       ],
       [
         "suitcase"
+      ]
+    ],
+    "ズボン": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
+    "セーター": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
       ]
     ],
     "ソファ": [
@@ -1285,6 +1513,14 @@
         "hanger"
       ]
     ],
+    "バイクのバッテリー": [
+      [
+        "car-battery"
+      ],
+      [
+        "car-battery"
+      ]
+    ],
     "バッグ": [
       [
         "bag"
@@ -1513,6 +1749,14 @@
         "paint"
       ]
     ],
+    "ホッカイロ": [
+      [
+        "disposable-warmer"
+      ],
+      [
+        "disposable-warmer"
+      ]
+    ],
     "ホットカーペット": [
       [
         "carpet",
@@ -1659,6 +1903,14 @@
         "radio"
       ]
     ],
+    "ラジカセ": [
+      [
+        "cd-dvd-player"
+      ],
+      [
+        "cd-dvd-player"
+      ]
+    ],
     "ラップ": [
       [],
       []
@@ -1699,6 +1951,14 @@
         "remote-control"
       ]
     ],
+    "ワイシャツ": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
     "ワイファイルーター": [
       [
         "wifi-router"
@@ -1729,6 +1989,14 @@
       ],
       [
         "tricycle"
+      ]
+    ],
+    "下着": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
       ]
     ],
     "下駄箱": [
@@ -1779,6 +2047,14 @@
         "bathroom-scale"
       ]
     ],
+    "使い捨てカイロ": [
+      [
+        "disposable-warmer"
+      ],
+      [
+        "disposable-warmer"
+      ]
+    ],
     "使い捨てライター": [
       [
         "lighter"
@@ -1801,6 +2077,30 @@
       ],
       [
         "umbrella"
+      ]
+    ],
+    "充電ケーブル": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
+    "充電器": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
+      ]
+    ],
+    "充電器・ACアダプター": [
+      [
+        "charger"
+      ],
+      [
+        "charger"
       ]
     ],
     "充電式電池": [
@@ -1865,6 +2165,14 @@
       ],
       [
         "kitchen-knife"
+      ]
+    ],
+    "包装紙": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "単1電池": [
@@ -2003,6 +2311,14 @@
       ],
       [
         "electric-fan"
+      ]
+    ],
+    "手持ち花火": [
+      [
+        "fireworks"
+      ],
+      [
+        "fireworks"
       ]
     ],
     "折込チラシ": [
@@ -2277,6 +2593,16 @@
         "bathtub-lid"
       ]
     ],
+    "消火器": [
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ],
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ]
+    ],
     "液晶テレビ": [
       [
         "tv"
@@ -2381,6 +2707,14 @@
         "glasses"
       ]
     ],
+    "着物": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
     "石": [
       [
         "stone"
@@ -2413,6 +2747,28 @@
         "chest"
       ]
     ],
+    "簡易消火器": [
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ],
+      [
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ]
+    ],
+    "簡易消火器(スプレー缶タイプ)": [
+      [
+        "spray-can",
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ],
+      [
+        "spray-can",
+        "fire-extinguisher",
+        "simple-extinguisher"
+      ]
+    ],
     "紙おむつ": [
       [
         "diaper"
@@ -2427,6 +2783,22 @@
       ],
       [
         "milk-carton"
+      ]
+    ],
+    "紙箱": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
+    ],
+    "紙袋": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "絨毯": [
@@ -2461,6 +2833,14 @@
         "glasses"
       ]
     ],
+    "肌着": [
+      [
+        "clothing"
+      ],
+      [
+        "clothing"
+      ]
+    ],
     "脚立": [
       [
         "step-ladder"
@@ -2477,6 +2857,14 @@
         "tire"
       ]
     ],
+    "自動車のバッテリー": [
+      [
+        "car-battery"
+      ],
+      [
+        "car-battery"
+      ]
+    ],
     "自転車": [
       [
         "bicycle"
@@ -2491,6 +2879,14 @@
       ],
       [
         "bicycle"
+      ]
+    ],
+    "花火": [
+      [
+        "fireworks"
+      ],
+      [
+        "fireworks"
       ]
     ],
     "花瓶": [
@@ -2617,6 +3013,14 @@
         "tire"
       ]
     ],
+    "車のバッテリー": [
+      [
+        "car-battery"
+      ],
+      [
+        "car-battery"
+      ]
+    ],
     "針金ハンガー": [
       [
         "hanger"
@@ -2663,6 +3067,22 @@
       ],
       [
         "rice-bowl"
+      ]
+    ],
+    "雑がみ": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
+      ]
+    ],
+    "雑紙": [
+      [
+        "mixed-paper"
+      ],
+      [
+        "mixed-paper"
       ]
     ],
     "雑誌": [
@@ -2715,10 +3135,12 @@
     ],
     "電動自転車のバッテリー": [
       [
-        "bicycle"
+        "bicycle",
+        "car-battery"
       ],
       [
-        "bicycle"
+        "bicycle",
+        "car-battery"
       ]
     ],
     "電卓": [
@@ -2821,12 +3243,14 @@
       [
         "dry-battery",
         "rechargeable-battery",
-        "button-battery"
+        "button-battery",
+        "coin-battery"
       ],
       [
         "dry-battery",
         "rechargeable-battery",
-        "button-battery"
+        "button-battery",
+        "coin-battery"
       ]
     ],
     "電球": [

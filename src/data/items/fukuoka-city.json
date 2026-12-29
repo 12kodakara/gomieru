@@ -523,15 +523,32 @@
   {
     "id": "clothing",
     "name": "衣類",
-    "aliases": ["古着", "洋服"],
+    "aliases": [
+      "古着",
+      "洋服",
+      "シャツ",
+      "ワイシャツ",
+      "Tシャツ",
+      "下着",
+      "肌着",
+      "ズボン",
+      "スカート",
+      "セーター",
+      "コート",
+      "スーツ",
+      "着物"
+    ],
     "category": "moeru",
     "disposal_method": "燃えるごみ",
     "municipality_id": "fukuoka-city",
     "description": "「布くず」として「燃えるごみ」に出せます。",
-    "notes": "まだ着られる衣類は、市内の古着・古布回収ボックス(一部の資源物回収ボックス設置施設)や3Rステーションでのリユース提供も可能です。",
+    "notes": "まだ着られる衣類は、市内の古着・古布回収ボックス(一部の資源物回収ボックス設置施設)や3Rステーションでのリユース提供も可能です。\n古着の回収ボックスへは、洗濯して乾かし、ビニール袋に入れて出してください。ニット、着物、ダウンジャケット、フリース、ジャージ、革・合皮製のものなどは回収できません。",
     "source_title": "使わなくなった古着を回収しています - 福岡市",
     "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/furugikaishu_001.html",
-    "source_checked_at": "2026-09-12",
+    "related_links": [
+      { "title": "衣類の出し方(品目検索) - 福岡市", "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%B7%E3%83%A3%E3%83%84" }
+    ],
+    "source_checked_at": "2026-12-29",
     "data_status": "verified"
   },
   {
@@ -3353,6 +3370,301 @@
     "source_title": "石油ストーブ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%9F%B3%E6%B2%B9%E3%82%B9%E3%83%88%E3%83%BC%E3%83%96",
     "source_checked_at": "2026-12-20",
+    "data_status": "verified"
+  },
+  {
+    "id": "coin-battery",
+    "name": "コイン電池",
+    "aliases": [
+      "コイン型電池",
+      "CR2032",
+      "CR2025",
+      "CR2016"
+    ],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "コイン電池(型式CR・BRで始まるもの)は、端子部分にテープを貼って「燃えないごみ」に出せます。",
+    "notes": "形が似ていても、型式がSR・LR・PRで始まるものは「ボタン電池」です。ボタン電池は「燃えないごみ」に出せないため、回収ボックスへ持ち込んでください。\nコイン電池は、乾電池回収ボックスや資源物回収ボックスで資源物としても回収しています。",
+    "steps": [
+      "型式がCRまたはBRで始まることを確認する",
+      "絶縁のため、端子部分にテープを貼る(電池全体は覆わない)",
+      "福岡市指定の「燃えないごみ用」袋に入れて出す"
+    ],
+    "related_links": [
+      {
+        "title": "蛍光管・電池類の回収場所 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/keikoukankandenchi.html"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "source_title": "コイン型電池｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%B3%E3%82%A4%E3%83%B3%E5%9E%8B%E9%9B%BB%E6%B1%A0",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "gas-stove",
+    "name": "ガスコンロ",
+    "aliases": [
+      "ガステーブル",
+      "ガスレンジ"
+    ],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋の口が結べない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "ガスコンロは、指定袋に入れて口が結べる大きさで、重さで袋が破けないものは「燃えないごみ」です。",
+    "notes": "カセットボンベを使う卓上のコンロは「カセットコンロ」の出し方を確認してください。\n取り外したカセットボンベは、使い切ってから「スプレー缶」の出し方で出します。LPガスのボンベは市で収集しないため、販売店へご相談ください。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      }
+    ],
+    "source_title": "ガスコンロ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%AC%E3%82%B9%E3%82%B3%E3%83%B3%E3%83%AD",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "charger",
+    "name": "充電器・ACアダプター",
+    "aliases": [
+      "充電器",
+      "ACアダプター",
+      "アダプター",
+      "ケーブル",
+      "充電ケーブル"
+    ],
+    "category": "kogata-kaden",
+    "disposal_method": "小型家電回収ボックスへ",
+    "conditions": [
+      {
+        "condition": "回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ"
+      }
+    ],
+    "municipality_rule_refs": [
+      "smallApplianceBox"
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "充電器・ACアダプター・ケーブル類は「小型家電」として、区役所や公民館等の回収ボックスへ出してください。",
+    "notes": "モバイルバッテリーは電池を内蔵しているため、同じ出し方はできません。ごみ袋には入れず、「モバイルバッテリー」の出し方を確認してください。",
+    "related_links": [
+      {
+        "title": "小型電子機器と小型充電式電池の回収 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "source_title": "充電器｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E5%85%85%E9%9B%BB%E5%99%A8",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "cd-dvd-player",
+    "name": "CD・DVDプレーヤー・ラジカセ",
+    "aliases": [
+      "CDプレーヤー",
+      "CDプレイヤー",
+      "DVDプレーヤー",
+      "DVDプレイヤー",
+      "ラジカセ",
+      "CDラジカセ"
+    ],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋の口が結べない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "CDプレーヤー・DVDプレーヤー・ラジカセは、指定袋に入れて口が結べる大きさで、重さで袋が破けないものは「燃えないごみ」です。",
+    "notes": "取り出したディスクは「CD」「DVD」の出し方を確認してください。\n充電式電池は「燃えないごみ」に出せません。取り外せる場合は外して回収場所へ、取り外せない場合は無理に分解せず、本体ごと資源物回収ボックスか小型電子機器回収ボックスへ持ち込んでください。",
+    "related_links": [
+      {
+        "title": "市で収集しないごみ(充電式電池を含む機器) - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/collect"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "source_title": "ラジカセ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%A9%E3%82%B8%E3%82%AB%E3%82%BB",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "car-battery",
+    "name": "車のバッテリー",
+    "aliases": [
+      "自動車のバッテリー",
+      "カーバッテリー",
+      "バイクのバッテリー"
+    ],
+    "category": "not-collected",
+    "disposal_method": "販売店へご相談ください",
+    "municipality_id": "fukuoka-city",
+    "description": "車やバイクのバッテリーは市で収集しません。メーカーや販売店による回収を利用してください。",
+    "notes": "ごみ袋には入れないでください。小型充電式電池回収ペール缶にも出せません。\n電動自転車のバッテリーは、自転車販売店などの回収を利用してください。",
+    "related_links": [
+      {
+        "title": "市で収集しないごみ - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/collect"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "source_title": "バッテリー｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "disposable-warmer",
+    "name": "使い捨てカイロ",
+    "aliases": [
+      "カイロ",
+      "ホッカイロ"
+    ],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "使用後の使い捨てカイロは「燃えないごみ」です。",
+    "notes": "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出してください。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      }
+    ],
+    "source_title": "使い捨てカイロ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%BD%BF%E3%81%84%E6%8D%A8%E3%81%A6%E3%82%AB%E3%82%A4%E3%83%AD",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "fireworks",
+    "name": "花火",
+    "aliases": [
+      "手持ち花火"
+    ],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "花火は、水に浸して湿らせた状態で「燃えるごみ」に出してください。",
+    "notes": "乾いたままの花火は、そのまま出さないでください。使い残した花火も、火薬部分を水に浸してから出してください。",
+    "steps": [
+      "火薬部分をしばらく水に浸す",
+      "濡らした新聞紙などで包み、湿らせた状態にする",
+      "福岡市指定の「燃えるごみ用」袋に入れて出す"
+    ],
+    "source_title": "花火｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%8A%B1%E7%81%AB",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "fire-extinguisher",
+    "name": "消火器",
+    "aliases": [],
+    "category": "not-collected",
+    "disposal_method": "メーカー等へご相談ください",
+    "municipality_id": "fukuoka-city",
+    "description": "消火器は市で収集しません。製造メーカーに相談するか、(株)消火器リサイクル推進センターで指定引取場所などを確認してください。",
+    "notes": "ごみ袋には入れないでください。\nスプレー缶タイプの簡易消火器は出し方が違います。「簡易消火器(スプレー缶タイプ)」を確認してください。",
+    "related_links": [
+      {
+        "title": "消火器リサイクル推進センター",
+        "url": "http://www.ferpc.jp/"
+      },
+      {
+        "title": "市で収集しないごみ - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/collect"
+      }
+    ],
+    "source_title": "消火器｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%B6%88%E7%81%AB%E5%99%A8",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "simple-extinguisher",
+    "name": "簡易消火器(スプレー缶タイプ)",
+    "aliases": [
+      "簡易消火器",
+      "スプレー式消火器"
+    ],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "スプレー缶タイプの簡易消火器は、中身を使い切ってから「燃えないごみ」に出してください。",
+    "notes": "ガス抜きは、必ず火の気のない風通しのよい場所で行ってください。空になった缶に穴を開ける必要はありません。\nスプレー缶タイプではない消火器は、市で収集しません。「消火器」を確認してください。",
+    "steps": [
+      "中身を使い切る",
+      "ガス抜きキャップがある場合は、缶に書かれた方法でガスを出し切る。ない場合は、ノズルを硬い地面に押し当てて出し切る",
+      "福岡市指定の「燃えないごみ用」袋に入れて出す"
+    ],
+    "source_title": "消火器｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%B6%88%E7%81%AB%E5%99%A8",
+    "source_checked_at": "2026-12-29",
+    "data_status": "verified"
+  },
+  {
+    "id": "mixed-paper",
+    "name": "雑がみ",
+    "aliases": [
+      "雑紙",
+      "紙箱",
+      "紙袋",
+      "包装紙",
+      "コピー用紙"
+    ],
+    "category": "koshi",
+    "disposal_method": "古紙回収へ",
+    "conditions": [
+      {
+        "condition": "汚れやにおいがついた紙、感熱紙、カーボン紙、圧着はがきなど、リサイクルできない紙の場合",
+        "disposal_method": "燃えるごみ"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "紙箱・紙袋・包装紙などの雑がみは、地域集団回収か資源物回収拠点へ出してください。",
+    "notes": "段ボール・新聞紙とは分けて、ひもで十字にしばります。小さいものは紙袋に入れ、紙袋ごとしばってください。\n紙袋の取っ手が紙以外の場合は、外してください。",
+    "related_links": [
+      {
+        "title": "古紙の品目一覧 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/division:5"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "source_title": "紙箱｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E7%B4%99%E7%AE%B1",
+    "source_checked_at": "2026-12-29",
     "data_status": "verified"
   }
 ]

@@ -7,6 +7,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   trailingSlash: true,
   output: "export",
+  // next dev / build の「アップグレード通知」を止め、AGENTS.md への追記を防ぐ。
+  // 脆弱性は CI の npm audit で確認する。
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;

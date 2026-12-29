@@ -143,6 +143,14 @@
         "led-bulb"
       ]
     ],
+    "LPガスボンベ": [
+      [
+        "gas-cylinder"
+      ],
+      [
+        "gas-cylinder"
+      ]
+    ],
     "PC": [
       [
         "pc"
@@ -353,6 +361,16 @@
         "magazine"
       ]
     ],
+    "しょっき": [
+      [
+        "cupboard",
+        "tableware"
+      ],
+      [
+        "cupboard",
+        "tableware"
+      ]
+    ],
     "しょっきだな": [
       [
         "cupboard"
@@ -423,6 +441,14 @@
       ],
       [
         "electric-fan"
+      ]
+    ],
+    "せん定枝": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
       ]
     ],
     "そうじき": [
@@ -673,6 +699,14 @@
         "charger"
       ]
     ],
+    "アップライトピアノ": [
+      [
+        "piano"
+      ],
+      [
+        "piano"
+      ]
+    ],
     "アルミかん": [
       [
         "aluminum-can"
@@ -745,6 +779,14 @@
       ],
       [
         "earphone"
+      ]
+    ],
+    "インスリンの針": [
+      [
+        "syringe-needle"
+      ],
+      [
+        "syringe-needle"
       ]
     ],
     "エアコン": [
@@ -825,6 +867,14 @@
       ],
       [
         "sofa"
+      ]
+    ],
+    "カセットガスボンベ": [
+      [
+        "spray-can"
+      ],
+      [
+        "spray-can"
       ]
     ],
     "カセットコンロ": [
@@ -921,6 +971,22 @@
         "gas-stove"
       ]
     ],
+    "ガスボンベ": [
+      [
+        "gas-cylinder"
+      ],
+      [
+        "gas-cylinder"
+      ]
+    ],
+    "ガスボンベ(LPガス)": [
+      [
+        "gas-cylinder"
+      ],
+      [
+        "gas-cylinder"
+      ]
+    ],
     "ガスレンジ": [
       [
         "gas-stove"
@@ -996,6 +1062,14 @@
     "グラスファイバー": [
       [],
       []
+    ],
+    "グランドピアノ": [
+      [
+        "piano"
+      ],
+      [
+        "piano"
+      ]
     ],
     "ケトル": [
       [
@@ -1565,6 +1639,16 @@
         "plastic-bag"
       ]
     ],
+    "ピアノ": [
+      [
+        "electronic-piano",
+        "piano"
+      ],
+      [
+        "electronic-piano",
+        "piano"
+      ]
+    ],
     "ファンヒーター": [
       [
         "fan-heater"
@@ -1643,6 +1727,14 @@
       ],
       [
         "plate"
+      ]
+    ],
+    "プロパンガスボンベ": [
+      [
+        "gas-cylinder"
+      ],
+      [
+        "gas-cylinder"
       ]
     ],
     "ヘッドホン": [
@@ -1747,6 +1839,14 @@
       ],
       [
         "paint"
+      ]
+    ],
+    "ペン型注射器の針": [
+      [
+        "syringe-needle"
+      ],
+      [
+        "syringe-needle"
       ]
     ],
     "ホッカイロ": [
@@ -2127,7 +2227,39 @@
         "refrigerator"
       ]
     ],
+    "刈草": [
+      [
+        "weeds"
+      ],
+      [
+        "weeds"
+      ]
+    ],
+    "剪定枝": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
+      ]
+    ],
+    "割れたびん": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
+      ]
+    ],
     "割れたガラス": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
+      ]
+    ],
+    "割れた瓶": [
       [
         "glass"
       ],
@@ -2247,12 +2379,28 @@
         "clothing"
       ]
     ],
+    "図鑑": [
+      [
+        "books"
+      ],
+      [
+        "books"
+      ]
+    ],
     "土": [
       [
         "soil"
       ],
       [
         "soil"
+      ]
+    ],
+    "塗料": [
+      [
+        "paint"
+      ],
+      [
+        "paint"
       ]
     ],
     "寝台": [
@@ -2297,6 +2445,14 @@
         "floor-chair"
       ]
     ],
+    "庭木": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
+      ]
+    ],
     "廃材": [
       [
         "lumber"
@@ -2311,6 +2467,14 @@
       ],
       [
         "electric-fan"
+      ]
+    ],
+    "手動車いす": [
+      [
+        "wheelchair"
+      ],
+      [
+        "wheelchair"
       ]
     ],
     "手持ち花火": [
@@ -2369,6 +2533,14 @@
         "mobile-phone"
       ]
     ],
+    "教科書": [
+      [
+        "books"
+      ],
+      [
+        "books"
+      ]
+    ],
     "敷布団": [
       [
         "futon"
@@ -2409,6 +2581,22 @@
         "bookshelf"
       ]
     ],
+    "書籍": [
+      [
+        "books"
+      ],
+      [
+        "books"
+      ]
+    ],
+    "木の枝": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
+      ]
+    ],
     "木材": [
       [
         "lumber"
@@ -2419,10 +2607,18 @@
     ],
     "本": [
       [
-        "bookshelf"
+        "books"
       ],
       [
-        "bookshelf"
+        "books"
+      ]
+    ],
+    "本・辞書": [
+      [
+        "books"
+      ],
+      [
+        "books"
       ]
     ],
     "本棚": [
@@ -2455,6 +2651,22 @@
       ],
       [
         "glass"
+      ]
+    ],
+    "枯れ木": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
+      ]
+    ],
+    "枯れ枝": [
+      [
+        "pruned-branches"
+      ],
+      [
+        "pruned-branches"
       ]
     ],
     "椅子": [
@@ -2527,6 +2739,14 @@
         "kerosene",
         "cooking-oil",
         "kerosene-stove"
+      ]
+    ],
+    "注射針": [
+      [
+        "syringe-needle"
+      ],
+      [
+        "syringe-needle"
       ]
     ],
     "洋服": [
@@ -2865,6 +3085,14 @@
         "car-battery"
       ]
     ],
+    "自己注射の針": [
+      [
+        "syringe-needle"
+      ],
+      [
+        "syringe-needle"
+      ]
+    ],
     "自転車": [
       [
         "bicycle"
@@ -2903,6 +3131,30 @@
       ],
       [
         "rice-bowl"
+      ]
+    ],
+    "草": [
+      [
+        "weeds"
+      ],
+      [
+        "weeds"
+      ]
+    ],
+    "落ち葉": [
+      [
+        "weeds"
+      ],
+      [
+        "weeds"
+      ]
+    ],
+    "薬品のびん": [
+      [
+        "glass"
+      ],
+      [
+        "glass"
       ]
     ],
     "蛍光灯": [
@@ -3005,6 +3257,16 @@
         "pot"
       ]
     ],
+    "車いす": [
+      [
+        "wheelchair",
+        "electric-wheelchair"
+      ],
+      [
+        "wheelchair",
+        "electric-wheelchair"
+      ]
+    ],
     "車のタイヤ": [
       [
         "tire"
@@ -3019,6 +3281,32 @@
       ],
       [
         "car-battery"
+      ]
+    ],
+    "車椅子": [
+      [
+        "wheelchair",
+        "electric-wheelchair"
+      ],
+      [
+        "wheelchair",
+        "electric-wheelchair"
+      ]
+    ],
+    "辞典": [
+      [
+        "books"
+      ],
+      [
+        "books"
+      ]
+    ],
+    "辞書": [
+      [
+        "books"
+      ],
+      [
+        "books"
       ]
     ],
     "針金ハンガー": [
@@ -3085,6 +3373,14 @@
         "mixed-paper"
       ]
     ],
+    "雑草": [
+      [
+        "weeds"
+      ],
+      [
+        "weeds"
+      ]
+    ],
     "雑誌": [
       [
         "magazine"
@@ -3101,12 +3397,28 @@
         "umbrella"
       ]
     ],
+    "電動アシスト自転車のバッテリー": [
+      [
+        "e-bike-battery"
+      ],
+      [
+        "e-bike-battery"
+      ]
+    ],
     "電動シェーバー": [
       [
         "electric-shaver"
       ],
       [
         "electric-shaver"
+      ]
+    ],
+    "電動シルバーカー": [
+      [
+        "electric-wheelchair"
+      ],
+      [
+        "electric-wheelchair"
       ]
     ],
     "電動マッサージ器": [
@@ -3127,20 +3439,52 @@
     ],
     "電動自転車": [
       [
-        "bicycle"
+        "bicycle",
+        "e-bike-battery"
       ],
       [
-        "bicycle"
+        "bicycle",
+        "e-bike-battery"
       ]
     ],
     "電動自転車のバッテリー": [
       [
-        "bicycle",
-        "car-battery"
+        "e-bike-battery"
       ],
       [
-        "bicycle",
-        "car-battery"
+        "e-bike-battery"
+      ]
+    ],
+    "電動自転車バッテリー": [
+      [
+        "e-bike-battery"
+      ],
+      [
+        "e-bike-battery"
+      ]
+    ],
+    "電動自転車用バッテリー": [
+      [
+        "e-bike-battery"
+      ],
+      [
+        "e-bike-battery"
+      ]
+    ],
+    "電動車いす": [
+      [
+        "electric-wheelchair"
+      ],
+      [
+        "electric-wheelchair"
+      ]
+    ],
+    "電動車椅子": [
+      [
+        "electric-wheelchair"
+      ],
+      [
+        "electric-wheelchair"
       ]
     ],
     "電卓": [
@@ -3316,6 +3660,14 @@
     "食品用ラップ": [
       [],
       []
+    ],
+    "食器": [
+      [
+        "tableware"
+      ],
+      [
+        "tableware"
+      ]
     ],
     "食器棚": [
       [

@@ -113,6 +113,13 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["cd", "dvd"],
   // こんろ(カセットボンベの扱いが違うため、併記する)
   ["gas-stove", "cassette-stove"],
+  // 名前が似ていて分別が違うもの
+  ["piano", "electronic-piano"],
+  ["wheelchair", "electric-wheelchair"],
+  ["bicycle", "e-bike-battery"],
+  ["gas-cylinder", "spray-can"],
+  // 庭の手入れで出るもの
+  ["pruned-branches", "weeds"],
   // 消火器(簡易型は分別が違う)
   ["fire-extinguisher", "simple-extinguisher"],
 ];

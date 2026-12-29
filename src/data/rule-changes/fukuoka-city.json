@@ -587,6 +587,36 @@
     "bag": {
       "kind": "excluded",
       "note": "かばんは、金属など他の素材を含むため「プラスチック」の対象外です。これまでどおりの分別で出してください。"
+    },
+    "tableware": {
+      "kind": "changed",
+      "before": "プラスチック製は「燃えるごみ」",
+      "after": "プラスチックだけでできた、一辺50cm未満のものは「プラスチック」",
+      "patch": {
+        "description": "金属製・ガラス製・陶器製の食器は「燃えないごみ」です。プラスチックだけでできた一辺50cm未満の食器は「プラスチック」、紙製・木製の食器は「燃えるごみ」です。",
+        "conditions": [
+          {
+            "condition": "紙製・木製の場合",
+            "disposal_method": "燃えるごみ"
+          },
+          {
+            "condition": "プラスチックだけでできていて、一辺の長さが50cm未満の場合",
+            "disposal_method": "プラスチック",
+            "note": "5mm以上の厚みがあって固いものや、汚れが取れないものは出せません。"
+          },
+          {
+            "condition": "プラスチック製で、一辺の長さが50cm以上の場合、5mm以上の厚みがあって固い場合、固形物などの汚れが取れない場合",
+            "disposal_method": "燃えるごみ"
+          },
+          {
+            "condition": "主にプラスチック製で、ゴムや金属などほかの素材が付いている場合",
+            "disposal_method": "燃えるごみ"
+          }
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-29"
+      }
     }
   }
 }

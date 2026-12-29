@@ -58,8 +58,8 @@
 ## 5. 検証
 
 - ビルド時の検証（`src/lib/validateMunicipalities.ts`）：IDやコードの重複、必須データの欠落、自治体どうしのデータの混在、存在しない区分・品目・出典への参照、出典とライセンスの不備があると、ビルドを止めます。
-- 自動テスト：`npm run build`の後に`npm test`を実行します（Node.js 24以上）。内容は`scripts/test/README.md`にあります。
-- GitHub Actions（Node.js 20）は、`npm ci`と`npm run build`を実行して公開します。
+- 自動テスト：`npm run build`の後に`npm test`を実行します（Node.js 26を推奨、24以上）。内容は`scripts/test/README.md`にあります。
+- Node.jsの版は`.nvmrc`（26系）で指定し、GitHub Actionsも同じファイルを参照します。公開用の`deploy.yml`（`main`のみ）は`npm ci`と`npm run build`を実行して公開し、検証専用の`ci.yml`（開発ブランチ）は型チェック・lint・build・テスト・`npm audit`を実行します。
 - 公開の前に、`npx tsc --noEmit`、`npm run lint`、`npm run build`、`npm test`が成功することを確認します。
 
 ## 6. 自治体を追加する手順

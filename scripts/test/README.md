@@ -2,7 +2,7 @@
 
 追加ライブラリなしで、Node.js 標準のテストランナー(`node --test`)と TypeScript の型除去を使う。
 
-**Node.js 24 以上が必要**(動作確認: 24.19.0)。GitHub Actions のビルドは Node.js 20 のままで、テストはCIでは実行しない(ローカルで実行する)。
+**Node.js 24 以上が必要**(推奨は `.nvmrc` の 26 系。24.19.0 でも動作確認済み)。開発ブランチへの push では、検証専用の CI(`.github/workflows/ci.yml`)もテストを実行する。公開用の `deploy.yml` はテストを実行しない。
 `src/lib` のモジュールを直接読み込んで検査するため、Next.js のビルドとは独立して実行できる。
 
 ## 実行

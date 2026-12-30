@@ -270,3 +270,23 @@ for (const [w, id] of NOT_SHOWN_6) {
 test("「チラシ」は新聞紙だけを出す(新聞折り込み以外は、ページの注意点で雑がみを案内する)", () => {
   assert.deepEqual(ids("チラシ"), ["newspaper"]);
 });
+
+// 内蔵電池のある製品などを、電池の注意がないページへ案内しない
+const DEVICE_WORDS = [
+  ["電気かみそり", ["electric-shaver"]], ["電動カミソリ", ["electric-shaver"]], ["充電式かみそり", ["electric-shaver"]],
+  ["電気シェーバー", ["electric-shaver"]], ["電動シェーバー", ["electric-shaver"]], ["電気ひげそり", ["electric-shaver"]],
+  ["充電式カイロ", ["rechargeable-battery"]], ["電子カイロ", ["rechargeable-battery"]], ["USBカイロ", ["rechargeable-battery"]],
+  ["充電式ホッカイロ", ["rechargeable-battery"]], ["USB充電式カイロ", ["rechargeable-battery"]],
+  ["USBライター", ["rechargeable-battery"]], ["充電式ライター", ["rechargeable-battery"]], ["プラズマライター", ["rechargeable-battery"]],
+  ["灯油ストーブ", ["kerosene-stove"]],
+  ["電子辞書", []], ["電子辞典", []], ["電子書籍", []], ["オイルライター", []], ["薬", []],
+  // これまでの案内を変えない
+  ["カミソリ", ["razor"]], ["カイロ", ["disposable-warmer"]], ["ホッカイロ", ["disposable-warmer"]], ["使い捨てカイロ", ["disposable-warmer"]],
+  ["ライター", ["lighter"]], ["使い捨てライター", ["lighter"]], ["辞書", ["books"]], ["灯油", ["kerosene"]], ["石油ストーブ", ["kerosene-stove"]],
+  ["薬品", ["hazardous-chemicals"]], ["注射針", ["syringe-needle"]],
+];
+for (const [w, expected] of DEVICE_WORDS) {
+  test(`「${w}」の案内先`, () => {
+    for (const q of [w, `${w}の捨て方`, `${w}の処分方法`]) assert.deepEqual(ids(q), expected, q);
+  });
+}

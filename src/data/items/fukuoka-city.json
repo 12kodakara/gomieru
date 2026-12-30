@@ -469,7 +469,7 @@
     "disposal_method": "空きびん・ペットボトル",
     "municipality_id": "fukuoka-city",
     "description": "キャップを外して「空きびん・ペットボトル」の収集日に出してください。対象は飲料・酒類・調味料などのガラスびん、化粧品のガラスびんです。",
-    "notes": "割れたびんは「燃えないごみ」として出してください。自分で漬けた梅酒などの果実酒のびんは「燃えないごみ」です。",
+    "notes": "割れたびんは「燃えないごみ」として出してください。自分で漬けた梅酒などの果実酒のびんは「燃えないごみ」です。風邪薬や栄養剤などの、のみ薬のびんは「空きびん・ペットボトル」です。体に有害な薬品が入っていたびんは「燃えないごみ」です。",
     "source_title": "空きびん・ペットボトル｜福岡市ごみと資源の分け方・出し方情報サイト",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/bottles",
     "source_checked_at": "2026-09-12",
@@ -757,6 +757,13 @@
     "aliases": ["使い捨てライター"],
     "category": "moeru",
     "disposal_method": "燃えるごみ",
+    "conditions": [
+      {
+        "condition": "充電式(USB充電など)で、電気で火をつけるライターの場合",
+        "disposal_method": "資源物回収ボックスか小型電子機器回収ボックスへ",
+        "note": "ごみ袋には出せません。分解せず本体ごと持ち込んでください。小型電子機器回収ボックスは投入口(ヨコ25cm×タテ8.5cm)に入るものが対象で、膨張・液漏れ・破損があるものは資源物回収ボックスのみです。市の資料に品目名の記載はなく、充電式電池を含む小型電子機器の一般ルールによる案内です。"
+      }
+    ],
     "municipality_id": "fukuoka-city",
     "description": "使い捨てライターは「燃えるごみ」として出してください。",
     "steps": [
@@ -769,7 +776,11 @@
     "notes": "この手順は使い捨てライターのものです。ガスを注入して使うライターは、ガスの抜き方が異なります。\nガスの抜き方は、福岡市が案内している日本喫煙具協会のページで確認できます。",
     "related_links": [
       { "title": "ライターの正しい捨て方 - 日本喫煙具協会", "url": "http://jsaca.or.jp/knowledge/throwaway/" },
-      { "title": "燃えるごみの出し方 - 福岡市", "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage" }
+      { "title": "燃えるごみの出し方 - 福岡市", "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage" },
+      {
+        "title": "充電式電池を含む小型電子機器の出し方 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html"
+      }
     ],
     "source_title": "ライター｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%A9%E3%82%A4%E3%82%BF%E3%83%BC",
@@ -1952,14 +1963,25 @@
   {
     "id": "rechargeable-battery",
     "name": "充電式電池",
-    "aliases": ["ニカド電池", "ニッケル水素電池", "リチウムイオン電池"],
+    "aliases": ["ニカド電池", "ニッケル水素電池", "リチウムイオン電池", "充電式カイロ", "充電カイロ", "電子カイロ", "電気カイロ", "USBカイロ", "充電式ホッカイロ", "充電式のカイロ", "充電式ライター", "充電ライター", "USBライター", "プラズマライター", "充電式のライター"],
     "category": "not-collected",
     "disposal_method": "小型充電式電池回収へ",
+    "conditions": [
+      {
+        "condition": "充電式電池を取り外せない電子機器(充電式のカイロ・ライターなど)の場合",
+        "disposal_method": "資源物回収ボックスか小型電子機器回収ボックスへ",
+        "note": "ごみ袋には出せません。分解せず本体ごと持ち込んでください。小型電子機器回収ボックスは投入口(ヨコ25cm×タテ8.5cm)に入るものが対象で、膨張・液漏れ・破損があるものは資源物回収ボックスのみです。市の資料に品目名の記載はなく、充電式電池を含む小型電子機器の一般ルールによる案内です。"
+      }
+    ],
     "municipality_id": "fukuoka-city",
     "description": "火災事故の原因となるため、ごみ袋では出さないでください。市内の家電量販店や公共施設等で資源物として回収しています。",
     "notes": "端子部分にテープを貼って絶縁し、区役所や一部の公民館などの「小型充電式電池回収ペール缶」に入れてください。膨張・液漏れ・破損があるものは「資源物回収ボックス」でのみ受け付けています。回収場所は、下の公式情報の一覧で確認できます。",
     "related_links": [
-      { "title": "小型充電式電池の回収場所一覧 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" }
+      { "title": "小型充電式電池の回収場所一覧 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/raremetals.html" },
+      {
+        "title": "充電式電池を含む小型電子機器の出し方 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html"
+      }
     ],
     "source_title": "ニカド電池｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%8B%E3%82%AB%E3%83%89%E9%9B%BB%E6%B1%A0",
@@ -3210,7 +3232,7 @@
   {
     "id": "electric-shaver",
     "name": "電動シェーバー",
-    "aliases": ["バリカン"],
+    "aliases": ["バリカン", "電気かみそり", "電動かみそり", "充電式かみそり", "電気シェーバー", "シェーバー", "電気ひげそり", "電動ひげそり", "充電式シェーバー"],
     "category": "kogata-kaden",
     "disposal_method": "小型家電回収ボックスへ",
     "conditions": [
@@ -3218,12 +3240,17 @@
         "condition": "充電式電池が膨張・液漏れ・破損している場合",
         "disposal_method": "資源物回収ボックスへ",
         "note": "小型家電回収ボックスには入れず、資源物回収ボックスのスタッフに声をかけてください。"
+      },
+      {
+        "condition": "充電式電池を含まないもの(乾電池式など)で、回収ボックスに持ち込めない場合や、投入口(ヨコ25cm×タテ8.5cm)に入らない大きさの場合",
+        "disposal_method": "燃えないごみ",
+        "note": "乾電池は外して、「乾電池」の出し方で出してください。"
       }
     ],
     "municipality_rule_refs": ["smallApplianceBox"],
     "municipality_id": "fukuoka-city",
     "description": "電動シェーバーは「小型家電」として区役所や公民館等の回収ボックスへ出してください。",
-    "notes": "充電式電池を含むものは、ごみ袋では出せません。電池を取り外せない場合は、分解せずに本体ごと出してください。電動ではないカミソリは、本体の素材によって「燃えるごみ」か「燃えないごみ」になります。バリカンも「小型家電」です。",
+    "notes": "充電式電池を含むものは、ごみ袋では出せません。電池を取り外せない場合は、分解せずに本体ごと出してください。取り外した充電式電池は、端子にテープを貼って、資源物回収ボックスや小型充電式電池回収ペール缶へ出してください。電動ではないカミソリは、本体の素材によって「燃えるごみ」か「燃えないごみ」になります。バリカンも「小型家電」です。",
     "related_links": [
       { "title": "充電式電池を含む小型電子機器の出し方 - 福岡市", "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html" }
     ],
@@ -3394,7 +3421,7 @@
   {
     "id": "kerosene-stove",
     "name": "石油ストーブ",
-    "aliases": [],
+    "aliases": ["灯油ストーブ"],
     "category": "sodai",
     "disposal_method": "粗大ごみ",
     "conditions": [
@@ -3602,6 +3629,13 @@
     ],
     "category": "moenai",
     "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "使い捨てではなく、充電式電池で温まるカイロの場合",
+        "disposal_method": "資源物回収ボックスか小型電子機器回収ボックスへ",
+        "note": "ごみ袋には出せません。分解せず本体ごと持ち込んでください。小型電子機器回収ボックスは投入口(ヨコ25cm×タテ8.5cm)に入るものが対象で、膨張・液漏れ・破損があるものは資源物回収ボックスのみです。市の資料に品目名の記載はなく、充電式電池を含む小型電子機器の一般ルールによる案内です。"
+      }
+    ],
     "municipality_id": "fukuoka-city",
     "description": "使用後の使い捨てカイロは「燃えないごみ」です。",
     "notes": "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出してください。",
@@ -3609,6 +3643,10 @@
       {
         "title": "燃えないごみの出し方 - 福岡市",
         "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "充電式電池を含む小型電子機器の出し方 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html"
       }
     ],
     "source_title": "使い捨てカイロ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
@@ -3935,6 +3973,11 @@
       {
         "condition": "汚れた紙やにおいがついた紙など、リサイクルできない紙の場合",
         "disposal_method": "燃えるごみ"
+      },
+      {
+        "condition": "電子辞書などの電子機器の場合(紙の辞書ではありません)",
+        "disposal_method": "古紙には出せません",
+        "note": "充電式電池を含むものはごみ袋に出さず、取り外せない場合は本体ごと資源物回収ボックスか小型電子機器回収ボックスへ持ち込んでください。そのほかの電子辞書の分け方は、市の品目検索に記載がないため、市へ確認してください。"
       }
     ],
     "municipality_id": "fukuoka-city",
@@ -3944,6 +3987,10 @@
       {
         "title": "古紙の品目一覧 - 福岡市",
         "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/division:5"
+      },
+      {
+        "title": "充電式電池を含む小型電子機器の出し方 - 福岡市",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/kogatajuudennshikidennchi_syobun.html"
       }
     ],
     "source_title": "辞書｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",

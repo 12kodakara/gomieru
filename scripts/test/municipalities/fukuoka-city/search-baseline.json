@@ -197,6 +197,14 @@
         "clothing"
       ]
     ],
+    "USBカイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
     "USBメモリ": [
       [
         "usb-memory"
@@ -211,6 +219,14 @@
       ],
       [
         "usb-memory"
+      ]
+    ],
+    "USBライター": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
       ]
     ],
     "Wi-Fiルーター": [
@@ -1499,6 +1515,14 @@
       [],
       []
     ],
+    "シェーバー": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
     "シャツ": [
       [
         "clothing"
@@ -2225,6 +2249,14 @@
       ],
       [
         "plastic-container"
+      ]
+    ],
+    "プラズマライター": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
       ]
     ],
     "プランター": [
@@ -2971,12 +3003,28 @@
         "umbrella"
       ]
     ],
+    "充電カイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
     "充電ケーブル": [
       [
         "charger"
       ],
       [
         "charger"
+      ]
+    ],
+    "充電ライター": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
       ]
     ],
     "充電器": [
@@ -2993,6 +3041,62 @@
       ],
       [
         "charger"
+      ]
+    ],
+    "充電式かみそり": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "充電式のカイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "充電式のライター": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "充電式カイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "充電式シェーバー": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "充電式ホッカイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
+    "充電式ライター": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
       ]
     ],
     "充電式電池": [
@@ -4013,6 +4117,14 @@
         "kerosene"
       ]
     ],
+    "灯油ストーブ": [
+      [
+        "kerosene-stove"
+      ],
+      [
+        "kerosene-stove"
+      ]
+    ],
     "灯油用ポリタンク": [
       [
         "poly-tank"
@@ -5003,6 +5115,22 @@
         "umbrella"
       ]
     ],
+    "電動かみそり": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "電動ひげそり": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
     "電動アシスト自転車のバッテリー": [
       [
         "e-bike-battery"
@@ -5109,6 +5237,14 @@
         "heated-tobacco"
       ]
     ],
+    "電子カイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
     "電子ピアノ": [
       [
         "electronic-piano"
@@ -5133,12 +5269,44 @@
         "electronic-thermometer"
       ]
     ],
+    "電気かみそり": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "電気ひげそり": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
+      ]
+    ],
+    "電気カイロ": [
+      [
+        "rechargeable-battery"
+      ],
+      [
+        "rechargeable-battery"
+      ]
+    ],
     "電気カーペット": [
       [
         "electric-carpet"
       ],
       [
         "electric-carpet"
+      ]
+    ],
+    "電気シェーバー": [
+      [
+        "electric-shaver"
+      ],
+      [
+        "electric-shaver"
       ]
     ],
     "電気スタンド": [

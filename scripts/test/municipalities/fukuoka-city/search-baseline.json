@@ -391,6 +391,22 @@
         "kotatsu"
       ]
     ],
+    "こたつのヒーター": [
+      [
+        "kotatsu-heater"
+      ],
+      [
+        "kotatsu-heater"
+      ]
+    ],
+    "こたつヒーター": [
+      [
+        "kotatsu-heater"
+      ],
+      [
+        "kotatsu-heater"
+      ]
+    ],
     "こたつ布団": [
       [
         "futon"
@@ -797,6 +813,14 @@
       [
         "iron",
         "ironing-board"
+      ]
+    ],
+    "アイロンプリント紙": [
+      [
+        "non-recyclable-paper"
+      ],
+      [
+        "non-recyclable-paper"
       ]
     ],
     "アイロン台": [
@@ -1731,10 +1755,12 @@
     ],
     "タイヤ": [
       [
-        "tire"
+        "tire",
+        "bicycle-tire"
       ],
       [
-        "tire"
+        "tire",
+        "bicycle-tire"
       ]
     ],
     "タイヤチェーン": [
@@ -2077,12 +2103,14 @@
       [
         "oil-heater",
         "fan-heater",
-        "halogen-heater"
+        "halogen-heater",
+        "kotatsu-heater"
       ],
       [
         "oil-heater",
         "fan-heater",
-        "halogen-heater"
+        "halogen-heater",
+        "kotatsu-heater"
       ]
     ],
     "ビデオテープ": [
@@ -2695,6 +2723,14 @@
         "remote-control"
       ]
     ],
+    "リヤカーのタイヤ": [
+      [
+        "bicycle-tire"
+      ],
+      [
+        "bicycle-tire"
+      ]
+    ],
     "ルームランナー": [
       [
         "training-machine"
@@ -2773,6 +2809,14 @@
       ],
       [
         "18l-can"
+      ]
+    ],
+    "一輪車のタイヤ": [
+      [
+        "bicycle-tire"
+      ],
+      [
+        "bicycle-tire"
       ]
     ],
     "三輪車": [
@@ -4451,12 +4495,36 @@
         "bicycle"
       ]
     ],
+    "自転車のタイヤ": [
+      [
+        "bicycle-tire"
+      ],
+      [
+        "bicycle-tire"
+      ]
+    ],
     "自転車の処分": [
       [
         "bicycle"
       ],
       [
         "bicycle"
+      ]
+    ],
+    "自転車タイヤ": [
+      [
+        "bicycle-tire"
+      ],
+      [
+        "bicycle-tire"
+      ]
+    ],
+    "自転車用タイヤ": [
+      [
+        "bicycle-tire"
+      ],
+      [
+        "bicycle-tire"
       ]
     ],
     "芝生": [

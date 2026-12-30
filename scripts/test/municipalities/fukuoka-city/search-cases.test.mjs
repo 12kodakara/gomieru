@@ -245,3 +245,28 @@ for (const w of ["プランターの土", "植木鉢の土"]) {
 test("土の別名を入力する途中の語には、土を出さない", () => {
   for (const q of ["プラ", "ぷら", "プランター", "植木", "植木鉢", "鉢", "の"]) assert.ok(!ids(q).includes("soil"), q);
 });
+
+// 区分が異なる品目は、専用の品目に案内する
+const DEDICATED = [
+  ["自転車のタイヤ", "bicycle-tire"], ["自転車タイヤ", "bicycle-tire"], ["自転車用タイヤ", "bicycle-tire"],
+  ["こたつのヒーター", "kotatsu-heater"], ["こたつヒーター", "kotatsu-heater"], ["アイロンプリント紙", "non-recyclable-paper"],
+];
+for (const [w, id] of DEDICATED) {
+  test(`「${w}」は${id}だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+const NOT_SHOWN_6 = [
+  ["車のタイヤ", "bicycle-tire"], ["自転車", "bicycle-tire"], ["一輪車", "bicycle-tire"], ["リヤカー", "bicycle-tire"],
+  ["こたつ", "kotatsu-heater"], ["アイロン", "non-recyclable-paper"], ["自転車のチューブ", "bicycle"],
+];
+for (const [w, id] of NOT_SHOWN_6) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
+  });
+}
+
+test("「チラシ」は新聞紙だけを出す(新聞折り込み以外は、ページの注意点で雑がみを案内する)", () => {
+  assert.deepEqual(ids("チラシ"), ["newspaper"]);
+});

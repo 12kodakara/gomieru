@@ -116,7 +116,8 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   // 名前が似ていて分別が違うもの
   ["piano", "electronic-piano"],
   ["wheelchair", "electric-wheelchair", "silver-car"],
-  ["bicycle", "e-bike-battery"],
+  ["bicycle", "e-bike-battery", "bicycle-tire"],
+  ["kotatsu", "kotatsu-heater"],
   ["gas-cylinder", "spray-can"],
   // 庭の手入れで出るもの
   ["pruned-branches", "weeds"],

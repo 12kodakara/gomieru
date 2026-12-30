@@ -53,8 +53,8 @@ for (const [w, expected] of SAME_WITH_SUFFIX) {
 
 // 文字が重なるだけの別の品目は出さない
 const NOT_OTHER_ITEMS = [
-  "網", "あみ", "ゴルフバッグ", "タイヤチェーン", "テーブルクロス",
-  "パソコン周辺機器", "布団乾燥機", "ほ乳びん", "グラスファイバー製品", "布", "針金", "卵",
+  "網", "あみ", "テーブルクロス",
+  "パソコン周辺機器", "グラスファイバー製品", "布", "針金", "卵",
 ];
 for (const w of NOT_OTHER_ITEMS) {
   test(`「${w}」は別の品目を出さない`, () => {
@@ -169,6 +169,33 @@ const NOT_SHOWN_BY_ALIAS = [
   ["電話", "books"], ["鳥", "pet-house"], ["茶碗", "tableware"],
 ];
 for (const [w, id] of NOT_SHOWN_BY_ALIAS) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
+  });
+}
+
+// 正式品目の追加分(第4弾)は、その品目だけに案内する
+const NEW_ITEMS_4 = [
+  ["ペットのトイレ砂", "pet-toilet-sand"], ["猫砂", "pet-toilet-sand"], ["哺乳瓶", "baby-bottle"], ["ほ乳びん", "baby-bottle"],
+  ["布団乾燥機", "futon-dryer"], ["ホース", "garden-hose"], ["インクカートリッジ", "ink-cartridge"], ["畳", "tatami"],
+  ["ゴルフバッグ", "golf-bag"], ["タイヤチェーン", "tire-chain"], ["釣り針", "fishing-hook-line"], ["釣り糸", "fishing-hook-line"],
+  ["補聴器", "hearing-aid"], ["デジタルオーディオプレーヤー", "digital-audio-player"], ["電話機", "telephone"], ["マウス", "computer-mouse"],
+  ["外付けHDD", "external-drive"], ["外付けドライブ（ＣＤ，ＤＶＤなど）", "external-drive"], ["犬の死体", "animal-carcass"], ["ペットの死体", "animal-carcass"],
+];
+for (const [w, id] of NEW_ITEMS_4) {
+  test(`「${w}」は${id}だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+const NOT_SHOWN_4 = [
+  ["タイヤ", "tire-chain"], ["布団", "futon-dryer"], ["布", "futon-dryer"], ["乾燥機", "futon-dryer"], ["ペット", "animal-carcass"], ["ペット", "pet-toilet-sand"],
+  ["猫", "animal-carcass"], ["犬", "animal-carcass"], ["動物", "animal-carcass"], ["砂", "pet-toilet-sand"], ["トイレ", "pet-toilet-sand"],
+  ["バッグ", "golf-bag"], ["ゴルフ", "golf-bag"], ["びん", "baby-bottle"], ["プリンター", "ink-cartridge"], ["プレーヤー", "digital-audio-player"],
+  ["オーディオ", "digital-audio-player"], ["デジタル", "digital-audio-player"], ["釣り", "fishing-hook-line"], ["針", "fishing-hook-line"], ["糸", "fishing-hook-line"],
+  ["チェーン", "tire-chain"], ["ディスク", "external-drive"], ["マウスピース", "computer-mouse"], ["ホースリール", "garden-hose"],
+];
+for (const [w, id] of NOT_SHOWN_4) {
   test(`「${w}」に${id}を出さない`, () => {
     for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
   });

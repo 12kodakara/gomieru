@@ -94,7 +94,7 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   // キッチン家電(いずれもmoenai。調理・食卓まわりの電化製品としてまとめて処分を検討しやすい)
   ["microwave", "rice-cooker", "toaster", "hot-plate"],
   // パソコン本体と周辺機器(パソコンはnot-collected、他はmoenai/kogata-kadenとカテゴリをまたぐ)
-  ["pc", "printer", "usb-memory", "wifi-router"],
+  ["pc", "printer", "usb-memory", "wifi-router", "external-drive", "computer-mouse", "ink-cartridge"],
   // 電池類(乾電池はmoenai、充電式電池・ボタン電池はnot-collectedで処分方法が異なるため併記が特に有用)
   ["dry-battery", "rechargeable-battery", "button-battery", "coin-battery"],
   // 音響・楽器機器(エレキギター/お風呂のふた等と同じsodaiだが、用途が近いものだけを厳選)
@@ -130,6 +130,16 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["lighting-fixture", "lamp-shade", "desk-lamp"],
   // 室内の空気を整える家電
   ["air-purifier-dehumidifier", "humidifier"],
+  // 趣味の道具と、その収納・部品
+  ["fishing-hook-line", "fishing-rod"],
+  ["golf-bag", "golf-club"],
+  // 車まわり
+  ["tire-chain", "tire"],
+  // ペット
+  ["pet-toilet-sand", "pet-house", "animal-carcass"],
+  // 携帯する機器
+  ["digital-audio-player", "earphone"],
+  ["telephone", "mobile-phone"],
 ];
 
 const relatedClusterByItemId = new Map<string, string[]>();

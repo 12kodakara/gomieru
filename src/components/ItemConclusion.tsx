@@ -113,7 +113,7 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
 
       <section className="mt-6 space-y-6">
         <div>
-          <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">出し方</h2>
+          <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">{item.page_title ? "対応方法" : "出し方"}</h2>
           {item.steps && item.steps.length > 0 ? (
             <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
               {item.steps.map((step, index) => (

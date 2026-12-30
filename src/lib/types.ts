@@ -374,6 +374,11 @@ export interface WasteItem {
    * 未設定の品目は共通テンプレートの文章のまま。公式情報で確認できる内容だけを書くこと。
    */
   meta_description?: string;
+  /**
+   * 品目ページの見出しと title を「〜の捨て方」以外にする場合だけ設定する(任意)。
+   * 「捨てる」という表現がふさわしくない品目に使う。品目名・URL・検索には影響しない。
+   */
+  page_title?: string;
   /** @deprecated source_url を優先。既存データ互換のため残置 */
   official_url?: string;
   /** @deprecated source_checked_at を優先。既存データ互換のため残置 */

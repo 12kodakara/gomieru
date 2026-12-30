@@ -665,6 +665,14 @@
         "futon"
       ]
     ],
+    "ふとん乾燥機": [
+      [
+        "futon-dryer"
+      ],
+      [
+        "futon-dryer"
+      ]
+    ],
     "ほうちょう": [
       [
         "kitchen-knife"
@@ -673,12 +681,36 @@
         "kitchen-knife"
       ]
     ],
+    "ほちょうき": [
+      [
+        "hearing-aid"
+      ],
+      [
+        "hearing-aid"
+      ]
+    ],
+    "ほにゅうびん": [
+      [
+        "baby-bottle"
+      ],
+      [
+        "baby-bottle"
+      ]
+    ],
     "ほんだな": [
       [
         "bookshelf"
       ],
       [
         "bookshelf"
+      ]
+    ],
+    "ほ乳びん": [
+      [
+        "baby-bottle"
+      ],
+      [
+        "baby-bottle"
       ]
     ],
     "まっとれす": [
@@ -847,6 +879,14 @@
       ],
       [
         "earphone"
+      ]
+    ],
+    "インクカートリッジ": [
+      [
+        "ink-cartridge"
+      ],
+      [
+        "ink-cartridge"
       ]
     ],
     "インスリンの針": [
@@ -1163,6 +1203,14 @@
         "mixed-paper"
       ]
     ],
+    "キャディバッグ": [
+      [
+        "golf-bag"
+      ],
+      [
+        "golf-bag"
+      ]
+    ],
     "クリーナー": [
       [
         "vacuum-cleaner"
@@ -1293,6 +1341,14 @@
       ],
       [
         "golf-club"
+      ]
+    ],
+    "ゴルフバッグ": [
+      [
+        "golf-bag"
+      ],
+      [
+        "golf-bag"
       ]
     ],
     "ゴルフボール": [
@@ -1569,6 +1625,14 @@
         "tire"
       ]
     ],
+    "タイヤチェーン": [
+      [
+        "tire-chain"
+      ],
+      [
+        "tire-chain"
+      ]
+    ],
     "タオル": [
       [
         "towel"
@@ -1657,6 +1721,14 @@
         "table"
       ]
     ],
+    "デジタルオーディオプレーヤー": [
+      [
+        "digital-audio-player"
+      ],
+      [
+        "digital-audio-player"
+      ]
+    ],
     "デジタル体温計": [
       [
         "electronic-thermometer"
@@ -1671,6 +1743,14 @@
       ],
       [
         "blood-pressure-monitor-electric"
+      ]
+    ],
+    "デジタル音楽プレーヤー": [
+      [
+        "digital-audio-player"
+      ],
+      [
+        "digital-audio-player"
       ]
     ],
     "デスク": [
@@ -1991,6 +2071,14 @@
         "printer"
       ]
     ],
+    "プリンターのインク": [
+      [
+        "ink-cartridge"
+      ],
+      [
+        "ink-cartridge"
+      ]
+    ],
     "プレート": [
       [
         "plate"
@@ -2091,6 +2179,46 @@
         "belt"
       ]
     ],
+    "ペットのふん": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
+    "ペットのトイレ砂": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
+    "ペットのトイレ砂・ふん": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
+    "ペットの死体": [
+      [
+        "animal-carcass"
+      ],
+      [
+        "animal-carcass"
+      ]
+    ],
+    "ペットの糞": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
     "ペットフード": [
       [
         "kitchen-waste"
@@ -2163,6 +2291,14 @@
         "whiteboard"
       ]
     ],
+    "ホース": [
+      [
+        "garden-hose"
+      ],
+      [
+        "garden-hose"
+      ]
+    ],
     "ボタン型電池": [
       [
         "button-battery"
@@ -2193,6 +2329,14 @@
       ],
       [
         "plastic-bag"
+      ]
+    ],
+    "マウス": [
+      [
+        "computer-mouse"
+      ],
+      [
+        "computer-mouse"
       ]
     ],
     "マスク": [
@@ -2703,6 +2847,30 @@
         "kitchen-waste"
       ]
     ],
+    "動物の死体": [
+      [
+        "animal-carcass"
+      ],
+      [
+        "animal-carcass"
+      ]
+    ],
+    "動物の死体(犬・猫などのペット)": [
+      [
+        "animal-carcass"
+      ],
+      [
+        "animal-carcass"
+      ]
+    ],
+    "動物の糞": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
     "包丁": [
       [
         "kitchen-knife"
@@ -2839,12 +3007,36 @@
         "mixed-paper"
       ]
     ],
+    "哺乳びん": [
+      [
+        "baby-bottle"
+      ],
+      [
+        "baby-bottle"
+      ]
+    ],
+    "哺乳瓶": [
+      [
+        "baby-bottle"
+      ],
+      [
+        "baby-bottle"
+      ]
+    ],
     "図鑑": [
       [
         "books"
       ],
       [
         "books"
+      ]
+    ],
+    "固定電話": [
+      [
+        "telephone"
+      ],
+      [
+        "telephone"
       ]
     ],
     "土": [
@@ -2887,6 +3079,38 @@
         "vase"
       ]
     ],
+    "外付けHDD": [
+      [
+        "external-drive"
+      ],
+      [
+        "external-drive"
+      ]
+    ],
+    "外付けドライブ": [
+      [
+        "external-drive"
+      ],
+      [
+        "external-drive"
+      ]
+    ],
+    "外付けハードディスク": [
+      [
+        "external-drive"
+      ],
+      [
+        "external-drive"
+      ]
+    ],
+    "外付けハードディスク・ドライブ": [
+      [
+        "external-drive"
+      ],
+      [
+        "external-drive"
+      ]
+    ],
     "寝台": [
       [
         "bed"
@@ -2925,6 +3149,14 @@
       ],
       [
         "futon"
+      ]
+    ],
+    "布団乾燥機": [
+      [
+        "futon-dryer"
+      ],
+      [
+        "futon-dryer"
       ]
     ],
     "座椅子": [
@@ -3039,12 +3271,28 @@
         "mobile-phone"
       ]
     ],
+    "携帯音楽プレーヤー": [
+      [
+        "digital-audio-player"
+      ],
+      [
+        "digital-audio-player"
+      ]
+    ],
     "教科書": [
       [
         "books"
       ],
       [
         "books"
+      ]
+    ],
+    "散水ホース": [
+      [
+        "garden-hose"
+      ],
+      [
+        "garden-hose"
       ]
     ],
     "敷布団": [
@@ -3483,6 +3731,30 @@
         "laundry-pole"
       ]
     ],
+    "犬の死体": [
+      [
+        "animal-carcass"
+      ],
+      [
+        "animal-carcass"
+      ]
+    ],
+    "猫の死体": [
+      [
+        "animal-carcass"
+      ],
+      [
+        "animal-carcass"
+      ]
+    ],
+    "猫砂": [
+      [
+        "pet-toilet-sand"
+      ],
+      [
+        "pet-toilet-sand"
+      ]
+    ],
     "玩具": [
       [
         "toy"
@@ -3529,6 +3801,14 @@
       ],
       [
         "pruned-branches"
+      ]
+    ],
+    "畳": [
+      [
+        "tatami"
+      ],
+      [
+        "tatami"
       ]
     ],
     "発泡スチロール": [
@@ -3995,6 +4275,14 @@
         "iron"
       ]
     ],
+    "補聴器": [
+      [
+        "hearing-aid"
+      ],
+      [
+        "hearing-aid"
+      ]
+    ],
     "複合機": [
       [
         "printer"
@@ -4143,12 +4431,52 @@
         "fishing-rod"
       ]
     ],
+    "釣り糸": [
+      [
+        "fishing-hook-line"
+      ],
+      [
+        "fishing-hook-line"
+      ]
+    ],
+    "釣り針": [
+      [
+        "fishing-hook-line"
+      ],
+      [
+        "fishing-hook-line"
+      ]
+    ],
+    "釣り針・釣り糸": [
+      [
+        "fishing-hook-line"
+      ],
+      [
+        "fishing-hook-line"
+      ]
+    ],
     "釣竿": [
       [
         "fishing-rod"
       ],
       [
         "fishing-rod"
+      ]
+    ],
+    "釣糸": [
+      [
+        "fishing-hook-line"
+      ],
+      [
+        "fishing-hook-line"
+      ]
+    ],
+    "釣針": [
+      [
+        "fishing-hook-line"
+      ],
+      [
+        "fishing-hook-line"
       ]
     ],
     "鍋": [
@@ -4453,12 +4781,28 @@
         "led-bulb"
       ]
     ],
+    "電話の子機": [
+      [
+        "telephone"
+      ],
+      [
+        "telephone"
+      ]
+    ],
     "電話帳": [
       [
         "books"
       ],
       [
         "books"
+      ]
+    ],
+    "電話機": [
+      [
+        "telephone"
+      ],
+      [
+        "telephone"
       ]
     ],
     "靴": [

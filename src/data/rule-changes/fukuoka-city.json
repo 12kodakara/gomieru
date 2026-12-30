@@ -661,6 +661,32 @@
         "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
         "source_checked_at": "2026-12-30"
       }
+    },
+    "baby-bottle": {
+      "kind": "changed",
+      "before": "プラスチック製は「燃えるごみ」",
+      "after": "本体がプラスチックだけでできた、一辺50cm未満のものは、市の一般条件により「プラスチック」",
+      "patch": {
+        "description": "ガラス製のほ乳びんは「燃えないごみ」です。プラスチックだけでできた本体は「プラスチック」、ゴムなど他の素材の部分は「燃えるごみ」です。",
+        "conditions": [
+          {
+            "condition": "本体がプラスチックだけでできていて、一辺の長さが50cm未満の場合",
+            "disposal_method": "プラスチック",
+            "note": "市の資料にほ乳びんという品目の記載はなく、一般条件による案内です。5mm以上の厚みがあって固いもの、汚れがひどいものは出せません。"
+          },
+          {
+            "condition": "乳首など、ゴムなどプラスチック以外の素材の部分や、上の条件に当てはまらないプラスチック製",
+            "disposal_method": "燃えるごみ"
+          }
+        ],
+        "steps": [
+          "本体と乳首などの部品を分け、素材を確認する",
+          "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-30"
+      }
     }
   }
 }

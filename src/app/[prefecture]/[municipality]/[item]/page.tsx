@@ -39,7 +39,8 @@ export async function generateMetadata({ params }: ItemPageProps): Promise<Metad
   // 品目ページ本文の「結論」欄と同じ考え方で、disposal_methodがあればそちらを優先する
   // (categoryの名称より具体的なため)。H1と同じ語順にすることでtitle/H1の一貫性を保つ。
   const conclusionText = item.disposal_method ?? category?.name ?? "分類情報準備中";
-  const title = `${item.name}の捨て方（${municipality.name}）`;
+  const heading = item.page_title ?? `${item.name}の捨て方`;
+  const title = `${heading}（${municipality.name}）`;
   // 分別が変わる品目は新旧を日付つきで併記する。descriptionはビルド時に固定されるため、
   // 施行日をまたいでも再ビルドなしで誤りにならない文章にしておく。
   // 制度変更の機能(rule-changes)が有効な自治体だけ
@@ -87,7 +88,7 @@ export default async function ItemPage({ params }: ItemPageProps) {
         />
         <p className="mt-3 text-sm text-gray-500">{municipality.name}のごみ分別</p>
         <h1 className="mt-1 text-xl font-bold text-gray-900 sm:text-2xl">
-          {item.name}の捨て方（{municipality.name}）
+          {item.page_title ? <>{item.page_title}（{municipality.name}）</> : <>{item.name}の捨て方（{municipality.name}）</>}
         </h1>
 
         <div className="mt-5">

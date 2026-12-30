@@ -65,7 +65,7 @@ for (const w of NOT_OTHER_ITEMS) {
 // 別名や除外データで、正しい品目だけに案内する
 const ONLY_THESE = [
   ["こたつ", ["kotatsu"]], ["こたつ布団", ["futon"]], ["灯油", ["kerosene"]], ["灯油用ポリタンク", ["poly-tank"]],
-  ["乳白色のびん", ["glass"]], ["自転車のタイヤ", ["tire"]], ["食品", ["kitchen-waste"]], ["パック", ["milk-carton"]],
+  ["乳白色のびん", ["glass"]], ["食品", ["kitchen-waste"]], ["パック", ["milk-carton"]],
   ["卵パック", ["plastic-container"]], ["食品トレイ", ["plastic-container"]], ["マヨネーズの容器", ["plastic-container"]],
 ];
 for (const [w, expected] of ONLY_THESE) {
@@ -223,3 +223,25 @@ for (const [w, id] of NOT_SHOWN_5) {
     for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
   });
 }
+
+// 複合語で、修飾語の側の品目だけが出ないようにする
+// 「自転車のタイヤ」は、タイヤのページの結論(販売店へ相談)が自転車に当てはまらないため0件にする(専用の品目を追加するまで)
+const COMPOUND_MISMATCH = [
+  ["アイロンプリント紙", "iron"], ["こたつのヒーター", "kotatsu"], ["自転車のタイヤ", "tire"], ["自転車のタイヤ", "bicycle"], ["かがみもち", "mirror"],
+  ["子供用レゴブロック", "brick-block"], ["子供用ロードバイク", "motorcycle"], ["子供用バイク", "motorcycle"], ["電動マウンテンバイク", "motorcycle"],
+];
+for (const [w, id] of COMPOUND_MISMATCH) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
+  });
+}
+
+for (const w of ["プランターの土", "植木鉢の土"]) {
+  test(`「${w}」は土だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), ["soil"], q);
+  });
+}
+
+test("土の別名を入力する途中の語には、土を出さない", () => {
+  for (const q of ["プラ", "ぷら", "プランター", "植木", "植木鉢", "鉢", "の"]) assert.ok(!ids(q).includes("soil"), q);
+});

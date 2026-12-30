@@ -1412,7 +1412,7 @@
   {
     "id": "soil",
     "name": "土",
-    "aliases": ["つち", "土砂"],
+    "aliases": ["つち", "土砂", "プランターの土", "植木鉢の土"],
     "category": "moenai",
     "disposal_method": "燃えないごみ",
     "municipality_id": "fukuoka-city",

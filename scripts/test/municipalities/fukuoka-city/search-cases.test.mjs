@@ -143,3 +143,33 @@ for (const [w, id] of NOT_SHOWN) {
     for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
   });
 }
+
+// 別名の追加分は、対応する品目だけに案内する
+const ADDED_ALIASES = [
+  ["あんま機", "massage-device"], ["OAチェア", "chair"], ["牡蠣殻", "kitchen-waste"], ["動物のエサ", "kitchen-waste"], ["ペットフード", "kitchen-waste"],
+  ["角材", "lumber"], ["木くず", "lumber"], ["合板", "lumber"], ["ベニヤ板", "lumber"],
+  ["カセットデッキ", "cd-dvd-player"], ["ビデオデッキ", "cd-dvd-player"], ["レコードプレーヤー", "cd-dvd-player"],
+  ["紙の芯", "mixed-paper"], ["キッチンペーパーの芯", "mixed-paper"], ["付箋", "mixed-paper"], ["名刺", "mixed-paper"], ["メモ紙", "mixed-paper"],
+  ["岩石", "stone"], ["ゴム靴", "shoes"], ["スキー靴", "shoes"], ["芝生", "weeds"], ["石油缶", "18l-can"], ["壺", "vase"],
+  ["電話帳", "books"], ["百科事典", "books"], ["土砂", "soil"], ["鳥小屋", "pet-house"], ["生木", "pruned-branches"],
+  ["ニット素材の服", "clothing"], ["PHS", "mobile-phone"], ["漂白剤の容器", "detergent-container"], ["薬味のチューブ容器", "plastic-container"],
+  ["よしず", "bamboo-blind"], ["エレクトーン", "electronic-piano"], ["プラスチック製の茶碗", "tableware"], ["茶碗類（プラスチック製）", "tableware"],
+];
+for (const [w, id] of ADDED_ALIASES) {
+  test(`「${w}」は${id}だけを案内する`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+const NOT_SHOWN_BY_ALIAS = [
+  ["コード", "cd-dvd-player"], ["レコード", "cd-dvd-player"], ["ビデオ", "cd-dvd-player"], ["デッキ", "cd-dvd-player"],
+  ["石", "18l-can"], ["石油", "18l-can"], ["油", "18l-can"], ["薬", "plastic-container"], ["チューブ", "plastic-container"],
+  ["板", "lumber"], ["生", "pruned-branches"], ["生", "weeds"], ["ゴム", "shoes"], ["スキー", "shoes"],
+  ["ペット", "kitchen-waste"], ["フード", "kitchen-waste"], ["動物", "kitchen-waste"], ["漂白剤", "detergent-container"],
+  ["電話", "books"], ["鳥", "pet-house"], ["茶碗", "tableware"],
+];
+for (const [w, id] of NOT_SHOWN_BY_ALIAS) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
+  });
+}

@@ -60,7 +60,7 @@
           }
         ],
         "description": "プラスチック製の洗剤容器は「プラスチック」として出してください。",
-        "notes": "中身を使い切り、軽くすすぐなどしてから出してください。詰め替えパウチなど銀色の部分があるものも、プラマークが付いていれば対象です。",
+        "notes": "中身を使い切り、軽くすすぐなどしてから出してください。詰め替えパウチなど銀色の部分があるものも、プラマークが付いていれば対象です。\n漂白剤の容器(プラスチック製)も同じ扱いです。",
         "source_title": "福岡市 プラスチック分別収集 特設ホームページ",
         "source_url": "https://plastics-bunbetsu-fukuoka-city.jp/",
         "source_checked_at": "2026-12-28"
@@ -303,7 +303,7 @@
             "disposal_method": "燃えるごみ"
           }
         ],
-        "notes": "割れたもの・割れやすいものは厚い紙で包み、「危険」と表示してから出してください。",
+        "notes": "割れたもの・割れやすいものは厚い紙で包み、「危険」と表示してから出してください。\n壺も「燃えないごみ」です。",
         "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
         "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
         "source_checked_at": "2026-12-28"

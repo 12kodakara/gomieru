@@ -687,6 +687,90 @@
         "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
         "source_checked_at": "2026-12-30"
       }
+    },
+    "artificial-flower": {
+      "kind": "changed",
+      "before": "プラスチックだけでできた造花は「燃えるごみ」",
+      "after": "プラスチックだけでできた、一辺50cm未満のものは、市の一般条件により「プラスチック」",
+      "patch": {
+        "description": "造花は「燃えるごみ」です。プラスチックだけでできた一辺50cm未満のものは「プラスチック」、ワイヤー入りのものや金属製のものは「燃えないごみ」です。",
+        "conditions": [
+          {
+            "condition": "プラスチックだけでできていて、一辺の長さが50cm未満の場合",
+            "disposal_method": "プラスチック",
+            "note": "市の資料に造花をプラスチックとする記載はなく、一般条件による案内です。布などが混ざるもの、汚れがひどいものは出せません。"
+          },
+          {
+            "condition": "ワイヤー入りのものや、金属製のものの場合",
+            "disposal_method": "燃えないごみ"
+          }
+        ],
+        "steps": [
+          "素材と、ワイヤーや金属が使われているかを確認する",
+          "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-30"
+      }
+    },
+    "toilet-seat": {
+      "kind": "changed",
+      "before": "電気を使わないプラスチック製の便座は「燃えるごみ」",
+      "after": "市の一般条件に当てはまるものは「プラスチック」。温水洗浄便座・暖房便座は「燃えないごみ」のまま",
+      "patch": {
+        "description": "温水洗浄便座と暖房便座は「燃えないごみ」です。電気を使わないプラスチック製の便座は、条件に当てはまれば「プラスチック」、当てはまらなければ「燃えるごみ」です。",
+        "conditions": [
+          {
+            "condition": "電気を使わない便座で、プラスチックだけでできていて、一辺の長さが50cm未満の場合",
+            "disposal_method": "プラスチック",
+            "note": "市の資料に便座をプラスチックとする記載はなく、一般条件による案内です。5mm以上の厚みがあって固いもの、汚れがひどいものは出せません。"
+          },
+          {
+            "condition": "電気を使わないプラスチック製で、上の条件に当てはまらない場合や、判断できない場合",
+            "disposal_method": "燃えるごみ"
+          },
+          {
+            "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+            "disposal_method": "粗大ごみ",
+            "note": "事前の申し込みが必要です。"
+          }
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-30"
+      }
+    },
+    "blind": {
+      "kind": "changed",
+      "before": "プラスチック製は「燃えるごみ」",
+      "after": "プラスチックだけでできた、一辺50cm未満のものは、市の一般条件により「プラスチック」",
+      "patch": {
+        "description": "金属製のブラインドは「燃えないごみ」、木製は「燃えるごみ」です。プラスチック製は、条件に当てはまれば「プラスチック」、当てはまらなければ「燃えるごみ」です。",
+        "conditions": [
+          {
+            "condition": "プラスチックだけでできていて、一辺の長さが50cm未満(切って50cm未満にしたものを含む)の場合",
+            "disposal_method": "プラスチック",
+            "note": "市の資料にブラインドをプラスチックとする記載はなく、一般条件による案内です。ひもや金具など他の素材が付いた部分、5mm以上の厚みがあって固いもの、汚れがひどいものは出せません。"
+          },
+          {
+            "condition": "木製の場合や、上の条件に当てはまらないプラスチック製、判断できない場合",
+            "disposal_method": "燃えるごみ"
+          },
+          {
+            "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+            "disposal_method": "粗大ごみ",
+            "note": "事前の申し込みが必要です。"
+          }
+        ],
+        "steps": [
+          "羽根の素材と、ひもや金具の有無を確認する",
+          "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+        ],
+        "source_title": "福岡市 家庭ごみルールブック(PDF) 5・12ページ",
+        "source_url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf",
+        "source_checked_at": "2026-12-30"
+      }
     }
   }
 }

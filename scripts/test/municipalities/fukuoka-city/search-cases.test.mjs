@@ -200,3 +200,26 @@ for (const [w, id] of NOT_SHOWN_4) {
     for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
   });
 }
+
+const NEW_ITEMS_5 = [
+  ["バイク", "motorcycle"], ["スクーター", "motorcycle"], ["原付", "motorcycle"], ["車のシート", "car-parts"], ["車のホイール", "car-parts"],
+  ["レンガ", "brick-block"], ["ブロック", "brick-block"], ["瓦", "brick-block"], ["温水便座", "toilet-seat"], ["暖房便座", "toilet-seat"],
+  ["ブラインド", "blind"], ["額縁", "picture-frame"], ["ランニングマシン", "training-machine"], ["エアロバイク", "training-machine"],
+  ["食洗機", "dishwasher"], ["食器乾燥機", "dish-dryer"], ["手押し車", "silver-car"], ["水槽", "aquarium"], ["造花", "artificial-flower"], ["ウォーターサーバー", "water-server"],
+];
+for (const [w, id] of NEW_ITEMS_5) {
+  test(`「${w}」は${id}だけを出す`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.deepEqual(ids(q), [id], q);
+  });
+}
+
+const NOT_SHOWN_5 = [
+  ["自転車", "motorcycle"], ["マウンテンバイク", "motorcycle"], ["ロードバイク", "motorcycle"], ["キックバイク", "motorcycle"], ["バイクのタイヤ", "motorcycle"],
+  ["自転車のホイール", "car-parts"], ["自転車のシート", "car-parts"], ["車のシートカバー", "car-parts"], ["レゴブロック", "brick-block"], ["おもちゃのブロック", "brick-block"],
+  ["食器", "dishwasher"], ["食器", "dish-dryer"], ["電動シルバーカー", "silver-car"], ["ウォーターサーバーのボトル", "water-server"], ["温水器", "water-server"], ["わら", "brick-block"], ["子供用マウンテンバイク", "motorcycle"],
+];
+for (const [w, id] of NOT_SHOWN_5) {
+  test(`「${w}」に${id}を出さない`, () => {
+    for (const q of [w, `${w}の捨て方`]) assert.ok(!ids(q).includes(id), q);
+  });
+}

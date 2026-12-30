@@ -335,12 +335,28 @@
         "bag"
       ]
     ],
+    "かわら": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
+      ]
+    ],
     "かんでんち": [
       [
         "dry-battery"
       ],
       [
         "dry-battery"
+      ]
+    ],
+    "がくぶち": [
+      [
+        "picture-frame"
+      ],
+      [
+        "picture-frame"
       ]
     ],
     "くつ": [
@@ -447,6 +463,14 @@
       ],
       [
         "carpet"
+      ]
+    ],
+    "すいそう": [
+      [
+        "aquarium"
+      ],
+      [
+        "aquarium"
       ]
     ],
     "すいはんき": [
@@ -863,6 +887,14 @@
         "amplifier"
       ]
     ],
+    "アートフラワー": [
+      [
+        "artificial-flower"
+      ],
+      [
+        "artificial-flower"
+      ]
+    ],
     "イス": [
       [
         "chair",
@@ -897,6 +929,22 @@
         "syringe-needle"
       ]
     ],
+    "ウォシュレット": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
+      ]
+    ],
+    "ウォーターサーバー": [
+      [
+        "water-server"
+      ],
+      [
+        "water-server"
+      ]
+    ],
     "エアコン": [
       [
         "air-conditioner"
@@ -919,6 +967,14 @@
       ],
       [
         "spray-can"
+      ]
+    ],
+    "エアロバイク": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
       ]
     ],
     "エアーコンディショナー": [
@@ -967,6 +1023,14 @@
       ],
       [
         "audio-rack"
+      ]
+    ],
+    "オートバイ": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
       ]
     ],
     "オーブンレンジ": [
@@ -1319,6 +1383,22 @@
         "mixed-paper"
       ]
     ],
+    "コンクリートブロック": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
+      ]
+    ],
+    "コンクリート塊": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
+      ]
+    ],
     "コート": [
       [
         "clothing"
@@ -1357,6 +1437,14 @@
       ],
       [
         "golf-ball"
+      ]
+    ],
+    "サイクリングマシン": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
       ]
     ],
     "サッカーボール": [
@@ -1427,6 +1515,22 @@
         "ice-pack-desiccant"
       ]
     ],
+    "シルバーカー": [
+      [
+        "silver-car"
+      ],
+      [
+        "silver-car"
+      ]
+    ],
+    "シルバーカー(手押し車)": [
+      [
+        "silver-car"
+      ],
+      [
+        "silver-car"
+      ]
+    ],
     "シーリングライト": [
       [
         "lighting-fixture"
@@ -1457,6 +1561,14 @@
       ],
       [
         "shoes"
+      ]
+    ],
+    "スクーター": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
       ]
     ],
     "スチロール": [
@@ -1777,6 +1889,14 @@
         "mixed-paper"
       ]
     ],
+    "トレーニングマシン": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
+      ]
+    ],
     "トースター": [
       [
         "toaster"
@@ -1879,6 +1999,22 @@
       ],
       [
         "hanger"
+      ]
+    ],
+    "バイク": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
+      ]
+    ],
+    "バイク(オートバイ・スクーター)": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
       ]
     ],
     "バイクのバッテリー": [
@@ -1999,6 +2135,14 @@
         "fan-heater"
       ]
     ],
+    "フィットネスバイク": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
+      ]
+    ],
     "フライパン": [
       [
         "frying-pan"
@@ -2013,6 +2157,22 @@
       ],
       [
         "usb-memory"
+      ]
+    ],
+    "ブラインド": [
+      [
+        "blind"
+      ],
+      [
+        "blind"
+      ]
+    ],
+    "ブロック": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
       ]
     ],
     "プラスチック容器包装": [
@@ -2479,6 +2639,22 @@
         "school-backpack"
       ]
     ],
+    "ランニングマシン": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
+      ]
+    ],
+    "ランニングマシーン": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
+      ]
+    ],
     "ランプシェード": [
       [
         "lamp-shade"
@@ -2511,6 +2687,14 @@
         "remote-control"
       ]
     ],
+    "ルームランナー": [
+      [
+        "training-machine"
+      ],
+      [
+        "training-machine"
+      ]
+    ],
     "レコードプレイヤー": [
       [
         "cd-dvd-player"
@@ -2533,6 +2717,22 @@
       ],
       [
         "non-recyclable-paper"
+      ]
+    ],
+    "レンガ": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
+      ]
+    ],
+    "レンガ・ブロック・瓦": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
       ]
     ],
     "ワイシャツ": [
@@ -2679,6 +2879,22 @@
         "diaper"
       ]
     ],
+    "便座": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
+      ]
+    ],
+    "便座(温水洗浄便座・暖房便座)": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
+      ]
+    ],
     "保冷剤": [
       [
         "ice-pack-desiccant"
@@ -2741,6 +2957,30 @@
       ],
       [
         "refrigerator"
+      ]
+    ],
+    "冷水器": [
+      [
+        "water-server"
+      ],
+      [
+        "water-server"
+      ]
+    ],
+    "冷温水器": [
+      [
+        "water-server"
+      ],
+      [
+        "water-server"
+      ]
+    ],
+    "冷温水器(ウォーターサーバー)": [
+      [
+        "water-server"
+      ],
+      [
+        "water-server"
       ]
     ],
     "冷蔵庫": [
@@ -2895,6 +3135,14 @@
         "cassette-stove"
       ]
     ],
+    "卓上冷温水器": [
+      [
+        "water-server"
+      ],
+      [
+        "water-server"
+      ]
+    ],
     "単1電池": [
       [
         "dry-battery"
@@ -2973,6 +3221,22 @@
       ],
       [
         "plastic-container"
+      ]
+    ],
+    "原付": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
+      ]
+    ],
+    "原付バイク": [
+      [
+        "motorcycle"
+      ],
+      [
+        "motorcycle"
       ]
     ],
     "収納ケース": [
@@ -3215,6 +3479,14 @@
         "wheelchair"
       ]
     ],
+    "手押し車": [
+      [
+        "silver-car"
+      ],
+      [
+        "silver-car"
+      ]
+    ],
     "手持ち花火": [
       [
         "fireworks"
@@ -3325,6 +3597,14 @@
       ],
       [
         "clock"
+      ]
+    ],
+    "暖房便座": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
       ]
     ],
     "書棚": [
@@ -3483,6 +3763,14 @@
         "electric-blanket"
       ]
     ],
+    "水槽": [
+      [
+        "aquarium"
+      ],
+      [
+        "aquarium"
+      ]
+    ],
     "水銀体温計": [
       [
         "mercury-thermometer"
@@ -3575,6 +3863,14 @@
         "detergent-container"
       ]
     ],
+    "洗浄便座": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
+      ]
+    ],
     "洗濯機": [
       [
         "washing-machine"
@@ -3623,6 +3919,22 @@
       ],
       [
         "tv"
+      ]
+    ],
+    "温水便座": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
+      ]
+    ],
+    "温水洗浄便座": [
+      [
+        "toilet-seat"
+      ],
+      [
+        "toilet-seat"
       ]
     ],
     "漂白剤の容器": [
@@ -3785,6 +4097,14 @@
       ],
       [
         "diatomite-bath-mat"
+      ]
+    ],
+    "瓦": [
+      [
+        "brick-block"
+      ],
+      [
+        "brick-block"
       ]
     ],
     "生ごみ": [
@@ -4341,6 +4661,14 @@
         "electric-wheelchair"
       ]
     ],
+    "車のシート": [
+      [
+        "car-parts"
+      ],
+      [
+        "car-parts"
+      ]
+    ],
     "車のタイヤ": [
       [
         "tire"
@@ -4349,12 +4677,36 @@
         "tire"
       ]
     ],
+    "車のドア": [
+      [
+        "car-parts"
+      ],
+      [
+        "car-parts"
+      ]
+    ],
     "車のバッテリー": [
       [
         "car-battery"
       ],
       [
         "car-battery"
+      ]
+    ],
+    "車のホイール": [
+      [
+        "car-parts"
+      ],
+      [
+        "car-parts"
+      ]
+    ],
+    "車の部品(シート・ドア・ホイール)": [
+      [
+        "car-parts"
+      ],
+      [
+        "car-parts"
       ]
     ],
     "車椅子": [
@@ -4405,6 +4757,14 @@
       ],
       [
         "hazardous-chemicals"
+      ]
+    ],
+    "造花": [
+      [
+        "artificial-flower"
+      ],
+      [
+        "artificial-flower"
       ]
     ],
     "郵便ハガキ": [
@@ -4813,6 +5173,22 @@
         "shoes"
       ]
     ],
+    "額": [
+      [
+        "picture-frame"
+      ],
+      [
+        "picture-frame"
+      ]
+    ],
+    "額縁": [
+      [
+        "picture-frame"
+      ],
+      [
+        "picture-frame"
+      ]
+    ],
     "風呂いす": [
       [
         "bath-stool"
@@ -4881,12 +5257,60 @@
         "tableware"
       ]
     ],
+    "食器乾燥器": [
+      [
+        "dish-dryer"
+      ],
+      [
+        "dish-dryer"
+      ]
+    ],
+    "食器乾燥機": [
+      [
+        "dish-dryer"
+      ],
+      [
+        "dish-dryer"
+      ]
+    ],
     "食器棚": [
       [
         "cupboard"
       ],
       [
         "cupboard"
+      ]
+    ],
+    "食器洗い乾燥機(食洗機)": [
+      [
+        "dishwasher"
+      ],
+      [
+        "dishwasher"
+      ]
+    ],
+    "食器洗い機": [
+      [
+        "dishwasher"
+      ],
+      [
+        "dishwasher"
+      ]
+    ],
+    "食器洗浄機": [
+      [
+        "dishwasher"
+      ],
+      [
+        "dishwasher"
+      ]
+    ],
+    "食洗機": [
+      [
+        "dishwasher"
+      ],
+      [
+        "dishwasher"
       ]
     ],
     "食用油": [

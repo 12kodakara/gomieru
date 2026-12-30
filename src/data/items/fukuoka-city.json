@@ -4876,5 +4876,437 @@
     "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%AD%BB%E4%BD%93",
     "source_checked_at": "2026-12-30",
     "data_status": "verified"
+  },
+  {
+    "id": "motorcycle",
+    "name": "バイク(オートバイ・スクーター)",
+    "aliases": ["バイク", "オートバイ", "スクーター", "原付", "原付バイク"],
+    "category": "not-collected",
+    "disposal_method": "販売店や指定引取窓口へ依頼してください",
+    "municipality_id": "fukuoka-city",
+    "description": "バイク(オートバイ・スクーター)は市で収集しません。販売店や指定引取窓口に依頼してください。",
+    "notes": "持込先は「二輪車リサイクルシステム」で検索できます(二輪車リサイクルコールセンター 050-3000-0727)。\n自転車は別の品目です。「自転車」のページを確認してください。",
+    "related_links": [
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市ではバイク・オートバイ・スクーターは市で収集しません。販売店や指定引取窓口など、相談先を案内します。",
+    "source_title": "バイク｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%90%E3%82%A4%E3%82%AF",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "car-parts",
+    "name": "車の部品(シート・ドア・ホイール)",
+    "aliases": ["車のシート", "車のドア", "車のホイール"],
+    "category": "not-collected",
+    "disposal_method": "販売店へ相談してください",
+    "municipality_id": "fukuoka-city",
+    "description": "車のシート・ドア・ホイールは市で収集しません。販売店へご相談ください。",
+    "notes": "この案内の対象は、シート・ドア・ホイールです。車のバンパーは「粗大ごみ」、車の窓ガラスは「燃えないごみ」と、部品によって扱いが異なります。\nタイヤと車のバッテリーは、それぞれのページを確認してください。",
+    "related_links": [
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では車のシート・ドア・ホイールは市で収集しません。相談先と、扱いが異なる部品を案内します。",
+    "source_title": "車の｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E8%BB%8A%E3%81%AE",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "brick-block",
+    "name": "レンガ・ブロック・瓦",
+    "aliases": ["レンガ", "ブロック", "コンクリートブロック", "コンクリート塊", "瓦", "かわら"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "家庭から出るレンガ・ブロック・瓦・コンクリート塊は「燃えないごみ」です。",
+    "steps": [
+      "袋の口が結べて、重さで袋が破けない量に分ける",
+      "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "量が多い場合は、袋の口が結べて、重さで袋が破けない程度に分けて出してください。\nこの案内は家庭から出るものが対象です。事業者に依頼した工事で出たものは、工事業者に確認してください。おもちゃのブロックは対象外です。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では家庭から出るレンガ・ブロック・瓦は燃えないごみです。量が多い場合の分け方を案内します。",
+    "source_title": "ブロック｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "toilet-seat",
+    "name": "便座(温水洗浄便座・暖房便座)",
+    "aliases": ["便座", "温水便座", "温水洗浄便座", "洗浄便座", "暖房便座", "ウォシュレット"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "電気を使わない、プラスチック製の便座の場合",
+        "disposal_method": "燃えるごみ"
+      },
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "温水洗浄便座と暖房便座は「燃えないごみ」です。電気を使わないプラスチック製の便座は「燃えるごみ」です。",
+    "steps": [
+      "電源と水道から取り外し、中の水を抜く",
+      "洗浄してから、福岡市指定の袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "洗浄便座(温水便座)は、洗浄してから出してください。\n大きさと重さの条件は、市の燃えないごみ・燃えるごみの一般条件による案内です。便器は別の扱いです。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では温水洗浄便座・暖房便座は燃えないごみです。プラスチック製便座との違いと出し方を案内します。",
+    "source_title": "便座｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E4%BE%BF%E5%BA%A7",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "blind",
+    "name": "ブラインド",
+    "aliases": [],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "木製・プラスチック製の場合",
+        "disposal_method": "燃えるごみ"
+      },
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "金属製のブラインドは「燃えないごみ」、木製・プラスチック製は「燃えるごみ」です。指定袋に入らないものは「粗大ごみ」です。",
+    "steps": [
+      "羽根の素材を確認する",
+      "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "大きさと重さの条件は、市の燃えないごみ・燃えるごみの一般条件による案内です。カーテンは別の品目です。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市ではブラインドは金属製が燃えないごみ、木製・プラスチック製が燃えるごみです。大きいものの扱いも案内します。",
+    "source_title": "ブラインド｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%96%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%89",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "picture-frame",
+    "name": "額縁",
+    "aliases": ["がくぶち", "額"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "conditions": [
+      {
+        "condition": "金属製の場合",
+        "disposal_method": "燃えないごみ"
+      },
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "木製の額縁は「燃えるごみ」、金属製は「燃えないごみ」です。",
+    "steps": [
+      "額の素材を確認し、外せるガラス板などは外して分ける",
+      "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "外したガラス板は「燃えないごみ」です。割れたものや割れやすいものは厚い紙で包み、「危険」と表示してください。\n大きさと重さの条件は、市の燃えないごみ・燃えるごみの一般条件による案内です。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では額縁は木製が燃えるごみ、金属製が燃えないごみです。ガラス板の扱いも案内します。",
+    "source_title": "額縁｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%A1%8D%E7%B8%81",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "training-machine",
+    "name": "トレーニングマシン",
+    "aliases": ["ランニングマシン", "ランニングマシーン", "ルームランナー", "サイクリングマシン", "エアロバイク", "フィットネスバイク"],
+    "category": "sodai",
+    "disposal_method": "粗大ごみ",
+    "municipality_id": "fukuoka-city",
+    "description": "ランニングマシンやサイクリングマシンなどのトレーニングマシンは「粗大ごみ」です。事前の申し込みが必要です。",
+    "steps": [
+      "粗大ごみ受付センター(092-731-1153)などで申し込み、料金と収集日を確認する",
+      "粗大ごみ処理券を購入して、受付番号か名前を書いて貼る",
+      "収集日の朝8時30分までに、指定された場所へ出す"
+    ],
+    "notes": "ダンベルなどの器具は、このページの対象外です。",
+    "related_links": [
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市ではランニングマシン・エアロバイクなどのトレーニングマシンは粗大ごみです。申し込み方法を案内します。",
+    "source_title": "マシ｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%83%9E%E3%82%B7",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "dishwasher",
+    "name": "食器洗い乾燥機(食洗機)",
+    "aliases": ["食洗機", "食器洗い機", "食器洗浄機"],
+    "category": "sodai",
+    "disposal_method": "粗大ごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入って口が結べる大きさで、重さで袋が破けない場合",
+        "disposal_method": "燃えないごみ"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "食器洗い乾燥機は「粗大ごみ」です。指定袋に入って口が結べる大きさで、重さで袋が破けないものは「燃えないごみ」で出せます。",
+    "steps": [
+      "粗大ごみ受付センター(092-731-1153)などで申し込み、料金と収集日を確認する",
+      "粗大ごみ処理券を購入して、受付番号か名前を書いて貼る",
+      "収集日の朝8時30分までに、指定された場所へ出す"
+    ],
+    "notes": "中に残った水や食器は取り除いてください。",
+    "related_links": [
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では食器洗い乾燥機(食洗機)は粗大ごみです。燃えないごみで出せる大きさの条件も案内します。",
+    "source_title": "食器｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%A3%9F%E5%99%A8",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "dish-dryer",
+    "name": "食器乾燥機",
+    "aliases": ["食器乾燥器"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "食器乾燥機は「燃えないごみ」です。指定袋に入れて口が結べないもの、重さで袋が破けるものは「粗大ごみ」です。",
+    "steps": [
+      "福岡市指定の「燃えないごみ用」袋に入れる",
+      "袋の口をしっかり結んで、「燃えないごみ」の収集日に出す"
+    ],
+    "notes": "食器洗い乾燥機(食洗機)は扱いが異なります。「食器洗い乾燥機(食洗機)」のページを確認してください。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では食器乾燥機は燃えないごみで、袋に入らないものは粗大ごみです。食洗機との違いも案内します。",
+    "source_title": "食器｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%A3%9F%E5%99%A8",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "silver-car",
+    "name": "シルバーカー(手押し車)",
+    "aliases": ["シルバーカー", "手押し車"],
+    "category": "sodai",
+    "disposal_method": "粗大ごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入って口が結べる大きさで、重さで袋が破けない場合",
+        "disposal_method": "燃えないごみ"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "シルバーカー(手押し車)は「粗大ごみ」です。指定袋に入って口が結べる大きさで、重さで袋が破けないものは「燃えないごみ」で出せます。",
+    "steps": [
+      "粗大ごみ受付センター(092-731-1153)などで申し込み、料金と収集日を確認する",
+      "粗大ごみ処理券を購入して、受付番号か名前を書いて貼る",
+      "収集日の朝8時30分までに、指定された場所へ出す"
+    ],
+    "notes": "電動のシルバーカーは市で収集しません。「電動車いす」のページを確認してください。",
+    "related_links": [
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市ではシルバーカー(手押し車)は粗大ごみです。燃えないごみで出せる条件と、電動の場合を案内します。",
+    "source_title": "シルバーカー｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E3%82%B7%E3%83%AB%E3%83%90%E3%83%BC%E3%82%AB%E3%83%BC",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "aquarium",
+    "name": "水槽",
+    "aliases": ["すいそう"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "水槽は「燃えないごみ」です。指定袋に入れて口が結べないもの、重さで袋が破けるものは「粗大ごみ」です。",
+    "steps": [
+      "水と中の物を取り出す",
+      "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "割れたものや割れやすいものは厚い紙で包み、「危険」と表示してください。\n土や石は、それぞれのページを確認してください。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では水槽は燃えないごみで、袋に入らないものは粗大ごみです。出す前の準備を案内します。",
+    "source_title": "水槽｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E6%B0%B4%E6%A7%BD",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "artificial-flower",
+    "name": "造花",
+    "aliases": ["アートフラワー"],
+    "category": "moeru",
+    "disposal_method": "燃えるごみ",
+    "conditions": [
+      {
+        "condition": "ワイヤー入りのものや、金属製のものの場合",
+        "disposal_method": "燃えないごみ"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "造花は「燃えるごみ」です。ワイヤー入りのものや金属製のものは「燃えないごみ」です。",
+    "steps": [
+      "ワイヤーや金属が使われているか確認する",
+      "素材に合った福岡市指定の袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "花びんは別の品目です。",
+    "related_links": [
+      {
+        "title": "燃えるごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/burnableGarbage"
+      },
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      }
+    ],
+    "meta_description": "福岡市では造花は燃えるごみ、ワイヤー入りや金属製のものは燃えないごみです。出す前の確認点を案内します。",
+    "source_title": "造花｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E9%80%A0%E8%8A%B1",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
+  },
+  {
+    "id": "water-server",
+    "name": "冷温水器(ウォーターサーバー)",
+    "aliases": ["冷温水器", "卓上冷温水器", "冷水器", "ウォーターサーバー"],
+    "category": "moenai",
+    "disposal_method": "燃えないごみ",
+    "conditions": [
+      {
+        "condition": "指定袋に入らない大きさや、重さで袋が破ける場合",
+        "disposal_method": "粗大ごみ",
+        "note": "事前の申し込みが必要です。"
+      }
+    ],
+    "municipality_id": "fukuoka-city",
+    "description": "冷温水器(冷水器を含む)は「燃えないごみ」です。指定袋に入れて口が結べないもの、重さで袋が破けるものは「粗大ごみ」です。",
+    "steps": [
+      "電源を抜き、中の水を抜く",
+      "福岡市指定の「燃えないごみ用」袋に入れ、口をしっかり結んで出す"
+    ],
+    "notes": "レンタル品の場合は、ごみに出さず契約先に確認してください。",
+    "related_links": [
+      {
+        "title": "燃えないごみの出し方 - 福岡市",
+        "url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/rule/unburnableGarbage"
+      },
+      {
+        "title": "福岡市 家庭ごみルールブック(PDF)",
+        "url": "https://www.city.fukuoka.lg.jp/kankyo/jigyokeigomi/life/katei-bunbetsu/documents/R9JapaneseRulebook.pdf"
+      }
+    ],
+    "meta_description": "福岡市では冷温水器(ウォーターサーバー)は燃えないごみで、大きいものは粗大ごみです。レンタル品の注意も案内します。",
+    "source_title": "冷温水｜福岡市ごみと資源の分け方・出し方情報サイト（品目検索）",
+    "source_url": "https://kateigomi-bunbetsu.city.fukuoka.lg.jp/items/index/keywords:%E5%86%B7%E6%B8%A9%E6%B0%B4",
+    "source_checked_at": "2026-12-30",
+    "data_status": "verified"
   }
 ]

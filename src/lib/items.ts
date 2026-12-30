@@ -115,7 +115,7 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["gas-stove", "cassette-stove"],
   // 名前が似ていて分別が違うもの
   ["piano", "electronic-piano"],
-  ["wheelchair", "electric-wheelchair"],
+  ["wheelchair", "electric-wheelchair", "silver-car"],
   ["bicycle", "e-bike-battery"],
   ["gas-cylinder", "spray-can"],
   // 庭の手入れで出るもの
@@ -134,7 +134,9 @@ const RELATED_ITEM_CLUSTERS: string[][] = [
   ["fishing-hook-line", "fishing-rod"],
   ["golf-bag", "golf-club"],
   // 車まわり
-  ["tire-chain", "tire"],
+  ["tire-chain", "tire", "car-parts", "motorcycle", "car-battery"],
+  // 台所の家電
+  ["dishwasher", "dish-dryer"],
   // ペット
   ["pet-toilet-sand", "pet-house", "animal-carcass"],
   // 携帯する機器

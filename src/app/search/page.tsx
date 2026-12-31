@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import FullPageNavigation from "@/components/FullPageNavigation";
 import PageShell from "@/components/PageShell";
 import SearchResults from "@/components/SearchResults";
 import { SEARCH_PAGE_MIN_HEIGHT } from "@/components/searchLayout";
+import { removePersonalInfo, sanitizeLocation } from "@/lib/privacy";
 import { getRegionLinks } from "@/lib/region";
 
 export const metadata: Metadata = {
   title: "検索結果",
   robots: { index: false, follow: true },
+  // このページのURLには入力した文字が入るため、移動先や外部に送る参照元はサイトの先頭だけにする
+  referrer: "origin",
 };
 
 function SearchFallback() {
@@ -27,6 +31,9 @@ export default function SearchPage() {
 
   return (
     <PageShell regionFromSearchParam>
+      {/* 画面の表示や解析より先に、URLの個人情報を取り除く */}
+      <script dangerouslySetInnerHTML={{ __html: `(${sanitizeLocation.toString()})(${removePersonalInfo.toString()});` }} />
+      <FullPageNavigation />
       <Suspense fallback={<SearchFallback />}>
         <SearchResults
           region={

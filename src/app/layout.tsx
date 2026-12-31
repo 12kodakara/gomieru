@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import AdSenseScript from "@/components/AdSenseScript";
 import Analytics from "@/components/Analytics";
 import Header from "@/components/Header";
 import { JapanDateProvider } from "@/components/JapanDateProvider";
@@ -63,12 +64,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja" className={`h-full ${logoFont.variable}`}>
       <head>
-        {/* Google AdSense（サイト所有権確認用）。全ページ共通のためルートレイアウトに置く。 */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076920165915227"
-          crossOrigin="anonymous"
-        ></script>
+        {/* Google AdSense（サイト所有権確認用）。検索結果ページ以外の全ページに置く。 */}
+        <AdSenseScript />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
         <div aria-hidden="true" className="site-decor">

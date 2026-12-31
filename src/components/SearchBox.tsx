@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useJapanToday } from "./JapanDateProvider";
 import { useCurrentSearchTarget, useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import { analytics } from "@/lib/analytics";
+import { isSearchPath, removePersonalInfo } from "@/lib/privacy";
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 import { suggestFromIndex, type IndexSearchResult } from "@/lib/searchCore";
 import { useSearchIndex } from "@/lib/searchIndexClient";
@@ -20,7 +21,7 @@ const MAX_SUGGESTIONS = 8;
 /** 検索結果ページのURL。既定の地域なら自治体を付けない(既存のURLのまま) */
 export function buildSearchUrl(query: string, municipalityId: string | undefined, defaultMunicipalityId: string | undefined): string {
   const m = municipalityId && municipalityId !== defaultMunicipalityId ? `&m=${encodeURIComponent(municipalityId)}` : "";
-  return `/search?q=${encodeURIComponent(query)}${m}`;
+  return `/search/?q=${encodeURIComponent(query)}${m}`;
 }
 
 export default function SearchBox({ placeholder, defaultValue, target: targetProp }: SearchBoxProps) {
@@ -49,17 +50,20 @@ export default function SearchBox({ placeholder, defaultValue, target: targetPro
       handleSelect(suggestions[activeIndex]);
       return;
     }
-    const query = value.trim();
-    if (!query) return;
+    const input = value.trim();
+    if (!input) return;
     setIsOpen(false);
-    router.push(buildSearchUrl(query, target?.municipalityId, defaultTarget?.municipalityId));
+    // 個人情報とみられる文字はURLに入れない。移動はページの全読み込みにする(検索ページでは広告コードを読み込まない)
+    window.location.assign(buildSearchUrl(removePersonalInfo(input), target?.municipalityId, defaultTarget?.municipalityId));
   }
 
   function handleSelect(suggestion: IndexSearchResult) {
     setIsOpen(false);
     setActiveIndex(-1);
     analytics.trackSelect("suggestion", suggestion.href);
-    router.push(suggestion.href);
+    // 検索ページからの移動も全読み込みにする(FullPageNavigation と同じ理由)
+    if (isSearchPath(window.location.pathname)) window.location.assign(suggestion.href);
+    else router.push(suggestion.href);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {

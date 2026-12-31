@@ -73,8 +73,8 @@ describe("SEO・公開設定(out/)", { skip: hasBuild ? false : "out/ があり�
     assert.equal(top?.potentialAction?.target?.urlTemplate, `${SITE_URL}/search/?q={search_term_string}`);
   });
 
-  test("全ページにAdSenseコード(パブリッシャーID)がある", () => {
-    assert.equal(listOf(pages.filter((f) => !head(f).ads)), "");
+  test("検索結果ページ以外の全ページにAdSenseコード(パブリッシャーID)がある", () => {
+    assert.equal(listOf(pages.filter((f) => f !== "search/index.html" && !head(f).ads)), "");
   });
 
   test("ads.txt がパブリッシャーIDと一致する", () => {

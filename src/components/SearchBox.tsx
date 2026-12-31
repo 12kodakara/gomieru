@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useJapanToday } from "./JapanDateProvider";
 import { useCurrentSearchTarget, useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
+import { analytics } from "@/lib/analytics";
 import { useId, useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 import { suggestFromIndex, type IndexSearchResult } from "@/lib/searchCore";
 import { useSearchIndex } from "@/lib/searchIndexClient";
@@ -45,8 +46,7 @@ export default function SearchBox({ placeholder, defaultValue, target: targetPro
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (activeIndex >= 0 && suggestions[activeIndex]) {
-      router.push(suggestions[activeIndex].href);
-      setIsOpen(false);
+      handleSelect(suggestions[activeIndex]);
       return;
     }
     const query = value.trim();
@@ -58,6 +58,7 @@ export default function SearchBox({ placeholder, defaultValue, target: targetPro
   function handleSelect(suggestion: IndexSearchResult) {
     setIsOpen(false);
     setActiveIndex(-1);
+    analytics.trackSelect("suggestion", suggestion.href);
     router.push(suggestion.href);
   }
 

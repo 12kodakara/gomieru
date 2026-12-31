@@ -226,7 +226,7 @@ export default function ItemConclusion({ item: rawItem, related, municipality, f
           <div>
             <h2 className="border-l-2 border-green-700 pl-2 text-base font-bold text-gray-900">関連する品目</h2>
             <div className="mt-2">
-              <ItemLinkGrid items={relatedItems} />
+              <ItemLinkGrid items={relatedItems} trackRelated />
             </div>
           </div>
         )}

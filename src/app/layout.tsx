@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 import Header from "@/components/Header";
 import { JapanDateProvider } from "@/components/JapanDateProvider";
 import { SearchIndexProvider } from "@/components/SearchIndexProvider";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="d2" />
           <span className="d3" />
         </div>
+        <Analytics />
         <Header />
         {/* <main> とフッターは各ページの PageShell が出す(フッターの地域を表示中の自治体にするため) */}
         <JapanDateProvider buildDate={todayInJapan()}>

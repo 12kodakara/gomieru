@@ -152,7 +152,7 @@ export default function PlasticChecker({ rule, municipality, effectiveFrom, item
             <div className="mt-3">
               <p className="text-xs font-semibold text-gray-500">関連する品目</p>
               <div className="mt-1">
-                <ItemLinkGrid items={resultItems} />
+                <ItemLinkGrid items={resultItems} trackRelated />
               </div>
             </div>
           )}

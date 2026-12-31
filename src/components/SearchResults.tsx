@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import ItemRow from "./ItemRow";
 import { useJapanToday } from "./JapanDateProvider";
 import SearchBox from "./SearchBox";
 import { SEARCH_PAGE_MIN_HEIGHT } from "./searchLayout";
 import { useDefaultSearchTarget, type SearchIndexTarget } from "./SearchIndexProvider";
 import type SearchResultDetailComponent from "./SearchResultDetail";
+import { analytics } from "@/lib/analytics";
 import { searchIndex } from "@/lib/searchCore";
 import { loadItemDetail, type ItemDetail } from "@/lib/itemDetailClient";
 import { useSearchIndex } from "@/lib/searchIndexClient";
@@ -96,6 +97,16 @@ export default function SearchResults({ region }: SearchResultsProps) {
   const index = indexState.status === "ready" ? indexState.index : undefined;
   const results = useMemo(() => (index && query ? searchIndex(index, query, today) : []), [index, query, today]);
   const singleResult = results.length === 1 ? results[0] : undefined;
+  // 検索結果の表示が確定したら1回だけ記録する。query は重複の判定にだけ使い、送らない
+  const trackedSearch = useRef("");
+  const searchMunicipalityId = index?.municipality.id;
+  useEffect(() => {
+    if (!searchMunicipalityId || !query) return;
+    const key = `${searchMunicipalityId}\n${query}`;
+    if (trackedSearch.current === key) return;
+    trackedSearch.current = key;
+    analytics.trackSearchResults({ municipalityId: searchMunicipalityId, resultCount: results.length, itemId: singleResult?.id });
+  }, [searchMunicipalityId, query, results, singleResult]);
   const [detailRetryCount, setDetailRetryCount] = useState(0);
   const detail = useResultDetail(index?.municipality.id, singleResult?.id, index?.detail_version, detailRetryCount);
   // 案内に出す地域は、検索している自治体(読み込んだ索引の自治体)。既定の地域なら layout 側の値と同じ
@@ -194,7 +205,11 @@ export default function SearchResults({ region }: SearchResultsProps) {
           )}
         </div>
         <p className="mt-4 text-sm">
-          <Link href={singleResult.href} className="text-green-700 underline underline-offset-2 hover:text-green-800">
+          <Link
+            href={singleResult.href}
+            onClick={() => analytics.trackSelect("result", singleResult.href)}
+            className="text-green-700 underline underline-offset-2 hover:text-green-800"
+          >
             この品目のページを見る
           </Link>
         </p>
@@ -216,6 +231,7 @@ export default function SearchResults({ region }: SearchResultsProps) {
               categoryColor={result.category?.color}
               disposalMethod={result.disposalMethod}
               municipalityName={result.municipalityName}
+              onSelect={() => analytics.trackSelect("result", result.href)}
             />
           ))}
         </ul>

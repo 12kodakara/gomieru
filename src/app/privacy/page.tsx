@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageShell from "@/components/PageShell";
+import { MEASUREMENT_ID } from "@/lib/analytics";
 import { SITE_NAME, buildOpenGraph } from "@/lib/site";
 
 const TITLE = "プライバシーポリシー";
@@ -41,9 +42,28 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-base font-bold text-gray-900">アクセス解析について</h2>
-          <p className="mt-2">
-            当サイトでは、サイトの改善を目的として、Google Analyticsなどのアクセス解析サービスを利用する場合があります。導入した場合、これらのサービスはCookie等を利用して、個人を特定しない形でアクセス状況（閲覧ページ、滞在時間、利用端末の種類など）を収集することがあります。取得されたデータの取り扱いについては、各サービス提供者のプライバシーポリシーをご確認ください。
-          </p>
+          {/* 計測を有効にしたビルドでだけ「利用している」と表示し、実際の動作と一致させる */}
+          {MEASUREMENT_ID ? (
+            <>
+              <p className="mt-2">
+                当サイトでは、利用状況を把握してサイトを改善する（品目の追加や検索の改善など）ために、Google LLCのアクセス解析サービス「Google Analytics」を利用しています。
+              </p>
+              <p className="mt-2">
+                Google Analyticsは、Cookie等を利用して、閲覧したページ、参照元のサイト、スクロールや外部サイトへのリンクのクリックなどの操作、検索結果の件数や選んだ品目、利用端末・ブラウザの情報、おおよその地域などを収集し、Googleに送信します。検索欄に入力した文字は、Google Analyticsに送信しません。収集された情報は、Googleのプライバシーポリシーに基づいて管理されます。
+              </p>
+              <p className="mt-2">
+                収集を無効にするには、ブラウザの設定でCookieを無効にするか、Googleが提供する
+                <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className="text-green-700 underline underline-offset-2 hover:text-green-800">
+                  Google アナリティクス オプトアウト アドオン
+                </a>
+                をご利用ください。
+              </p>
+            </>
+          ) : (
+            <p className="mt-2">
+              当サイトでは、サイトの改善を目的として、Google Analyticsなどのアクセス解析サービスを利用する場合があります。導入した場合、これらのサービスはCookie等を利用して、個人を特定しない形でアクセス状況（閲覧ページ、滞在時間、利用端末の種類など）を収集することがあります。取得されたデータの取り扱いについては、各サービス提供者のプライバシーポリシーをご確認ください。
+            </p>
+          )}
         </section>
 
         <section>

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { MEASUREMENT_ID } from "@/lib/analytics";
 import { isSearchPath } from "@/lib/privacy";
 
 /**
@@ -14,10 +15,15 @@ export default function AdSenseScript() {
   const [enabled] = useState(() => !isSearchPath(pathname));
   if (!enabled) return null;
   return (
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076920165915227"
-      crossOrigin="anonymous"
-    ></script>
+    <>
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076920165915227"
+        crossOrigin="anonymous"
+      ></script>
+      {/* 同意管理(プライバシーとメッセージ)のタグ。解析の同意状態を読むため、計測を有効にしたビルドだけで読み込む。
+          広告タグ任せでは、日本からの表示で読み込まれず「対象外」も確認できなかった(2026-12-31に確認) */}
+      {MEASUREMENT_ID && <script async src="https://fundingchoicesmessages.google.com/i/pub-7076920165915227?ers=1"></script>}
+    </>
   );
 }

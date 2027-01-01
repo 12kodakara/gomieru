@@ -56,7 +56,7 @@ describe("ビルド結果", { skip: hasBuild ? false : "out/ がありません"
 
   test("検索結果ページには広告コードも広告への事前接続もなく、参照元はサイトの先頭だけ", () => {
     const html = read();
-    assert.doesNotMatch(html, /<(script|link)[^>]*(adsbygoogle|googlesyndication|doubleclick)/);
+    assert.doesNotMatch(html, /<(script|link)[^>]*(adsbygoogle|googlesyndication|doubleclick|fundingchoices)/);
     assert.match(html, /<meta name="referrer" content="origin"/);
     const others = listHtml().filter((f) => f !== "search/index.html" && /<meta name="referrer"/.test(fs.readFileSync(path.join(OUT, f), "utf8")));
     assert.deepEqual(others, []);

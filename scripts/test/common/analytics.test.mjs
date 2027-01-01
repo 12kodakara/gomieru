@@ -7,6 +7,9 @@ import { createAnalytics, itemFromHref, parseMeasurementId, safePath, safeReferr
 
 const ID = "G-TEST000000";
 const ORIGIN = "https://gomieru.jp";
+// 同意済みの状態(同意の切り替えは consent.test.mjs)
+const granted = { state: () => "granted", subscribe: () => () => {} };
+const create = (id, getWindow) => createAnalytics(id, getWindow, granted);
 // 個人情報を模した架空の入力
 const SECRET = "架空太郎 090-0000-0000 taro@example.com";
 
@@ -49,29 +52,29 @@ test("測定IDがない・形式が違う・本番以外のホストでは何も
   ];
   for (const [id, url] of targets) {
     const win = fakeWindow(url);
-    const a = createAnalytics(id, () => win);
+    const a = create(id, () => win);
     a.syncPage();
     a.trackSearchResults({ municipalityId: "fukuoka-city", resultCount: 0 });
     a.trackSelect("related", "/fukuoka/fukuoka-city/pet-bottle/");
     assert.equal(win.dataLayer, undefined, url);
     assert.equal(win.scripts.length, 0, url);
   }
-  createAnalytics(ID, () => undefined).syncPage();
+  create(ID, () => undefined).syncPage();
 });
 
 test("読み込み: js より前の set で自動送信と広告向けの利用を止め、安全なURLを指定する", () => {
   const win = fakeWindow(`${ORIGIN}/search/?q=${encodeURIComponent(SECRET)}`, `https://www.google.com/search?q=${encodeURIComponent(SECRET)}`);
-  createAnalytics(ID, () => win).syncPage();
+  create(ID, () => win).syncPage();
   const list = commands(win);
-  assert.deepEqual(list.map((c) => c[0]), ["set", "js", "config", "event"]);
-  assert.deepEqual(list[0][1], {
+  assert.deepEqual(list.map((c) => c[0]), ["consent", "set", "js", "config", "set", "event"]);
+  assert.deepEqual(list[1][1], {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: `${ORIGIN}/search/`,
     page_referrer: "https://www.google.com/",
   });
-  assert.deepEqual(list[2], ["config", ID]);
+  assert.deepEqual(list[3], ["config", ID]);
   assert.equal(win.scripts.length, 1);
   assert.equal(win.scripts[0].src, `https://www.googletagmanager.com/gtag/js?id=${ID}`);
   assertNoSecret(win);
@@ -79,7 +82,7 @@ test("読み込み: js より前の set で自動送信と広告向けの利用�
 
 test("ページ表示: 同じURLは1回、タグの読み込みは1回、URLと参照元にクエリを入れない", () => {
   const win = fakeWindow(`${ORIGIN}/`);
-  const a = createAnalytics(ID, () => win);
+  const a = create(ID, () => win);
   a.syncPage();
   a.syncPage();
   win.go("/search/?q=" + encodeURIComponent(SECRET));
@@ -100,7 +103,7 @@ test("ページ表示: 同じURLは1回、タグの読み込みは1回、URLと�
 
 test("検索結果と選択: 件数・区分・登録済みのIDだけを送る", () => {
   const win = fakeWindow(`${ORIGIN}/search/?q=${encodeURIComponent(SECRET)}`);
-  const a = createAnalytics(ID, () => win);
+  const a = create(ID, () => win);
   a.trackSearchResults({ municipalityId: "fukuoka-city", resultCount: 0 });
   a.trackSearchResults({ municipalityId: "fukuoka-city", resultCount: 1, itemId: "pet-bottle" });
   a.trackSearchResults({ municipalityId: "fukuoka-city", resultCount: 3 });

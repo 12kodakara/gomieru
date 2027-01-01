@@ -1,6 +1,8 @@
 import Link from "next/link";
+import ConsentSettingsLink from "./ConsentSettingsLink";
 import Disclaimer from "./Disclaimer";
 import FooterRegionLinks from "./FooterRegionLinks";
+import { MEASUREMENT_ID } from "@/lib/analytics";
 import { SITE_NAME } from "@/lib/site";
 
 /**
@@ -35,6 +37,8 @@ export default function Footer() {
             ))}
           </nav>
         )}
+        {/* 解析を有効にしたビルドだけ。無効なら同意の状態を読まず、画面も変えない */}
+        {MEASUREMENT_ID && <ConsentSettingsLink />}
         <p className="text-xs text-gray-400">
           © {new Date().getFullYear()} {SITE_NAME}
         </p>

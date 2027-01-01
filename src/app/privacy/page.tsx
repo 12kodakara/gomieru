@@ -52,6 +52,12 @@ export default function PrivacyPage() {
                 Google Analyticsは、Cookie等を利用して、閲覧したページ、参照元のサイト、スクロールや外部サイトへのリンクのクリックなどの操作、検索結果の件数や選んだ品目、利用端末・ブラウザの情報、おおよその地域などを収集し、Googleに送信します。検索欄に入力した文字は、Google Analyticsに送信しません。収集された情報は、Googleのプライバシーポリシーに基づいて管理されます。
               </p>
               <p className="mt-2">
+                欧州経済領域・英国・スイスなど、同意が必要な地域から利用する場合は、同意の画面でアクセス解析を許可したときだけ情報を収集します。許可するまで、また拒否した場合は、Google Analyticsを読み込みません。同意はページ下部の「Cookieの同意設定を変更」からいつでも変更でき、変更の画面を開くと収集を止め、Google Analyticsが保存したCookieを削除します。同意の状態を確認できない場合も、情報を収集しません。
+              </p>
+              <p className="mt-2">
+                検索結果ページには同意の画面がないため、直前にほかのページで確認した同意の状態（このブラウザに保存し、30分を過ぎると使いません）に従います。
+              </p>
+              <p className="mt-2">
                 収集を無効にするには、ブラウザの設定でCookieを無効にするか、Googleが提供する
                 <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className="text-green-700 underline underline-offset-2 hover:text-green-800">
                   Google アナリティクス オプトアウト アドオン
